@@ -509,8 +509,8 @@ export function createRibbon(photos, options = {}) {
       : 1;
     item.frontFactor = lerp(front, haloFront, state.haloAmount);
 
-    // 背面不再做成半透明幽灵：最低 0.58，背光时是深色纸背而不是透视相框。
-    const baseAlpha = reveal * (0.58 + 0.42 * item.frontFactor);
+    // 背面不再做成半透明幽灵：提高不透明度，侧后方直接整张隐藏，避免透视相框。
+    const baseAlpha = reveal * (0.72 + 0.28 * item.frontFactor);
     const focusDim = state.focusIndex === -1 || state.focusIndex === item.index
       ? 1
       : 1 - focus * 0.92;
@@ -527,7 +527,7 @@ export function createRibbon(photos, options = {}) {
     item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24);
 
     // 背面卡片完全隐藏：宁可让用户转动镜头，也不留下半透明幽灵相框。
-    item.group.visible = isFocused || (item.reveal > 0.006 && item.opacity > 0.004 && item.frontFactor > 0.28);
+    item.group.visible = isFocused || (item.reveal > 0.006 && item.opacity > 0.004 && item.frontFactor > 0.38);
   }
 
   function cullCompactOverlaps(camera) {
@@ -537,7 +537,7 @@ export function createRibbon(photos, options = {}) {
     cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
     const accepted = [];
     const candidates = items
-      .filter((item) => item.group.visible && item.frontFactor > 0.24)
+      .filter((item) => item.group.visible && item.frontFactor > 0.32)
       .sort((a, b) => b.frontFactor - a.frontFactor);
     for (const item of candidates) {
       item.group.getWorldPosition(ndcCenter);
