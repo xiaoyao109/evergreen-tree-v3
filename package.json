@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",
+    "build:standalone": "node tools/build-inline.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "single": "npm run build && node tools/build-standalone.mjs",
+    "single": "npm run build:standalone && node tools/build-standalone.mjs",
     "test": "node --test tests/unit/*.test.js",
     "shots": "node tools/shoot.mjs",
     "e2e": "node tools/audit-tests.mjs",

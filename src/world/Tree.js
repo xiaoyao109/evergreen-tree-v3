@@ -3,12 +3,17 @@ import { config } from '../config.js';
 import { makeRandom, lerp, clamp } from '../utils/math.js';
 import { makeNeedleTexture } from '../utils/textures.js';
 import { TREE, profileRadius, yAt, radiusAtY } from './treeShape.js';
+import { buildNeedleTree } from './needleTree.js';
 
 /**
- * The tree is built from alpha-tested "sprig" cards. Cards are cheap, but at
- * the wrong size or density they read as confetti, so every card carries a
- * full twig silhouette and the tiers overlap into a continuous cone.
+ * V3 keeps two candidate canopies side by side:
+ *   - `needle` (default): the instanced-needle skeleton ported from version A,
+ *     which holds up at close range where the old cards read as flat decals.
+ *   - `card`: the v29 alpha-card canopy, kept as a working comparison baseline
+ *     (`?tree=card`). Both are real, running builds; the choice is documented
+ *     in docs/V3-FUSION-REPORT.md with matched screenshots.
  */
+
 
 function addQuad(buffers, pos, right, up, width, height, tint, ao, phase = 0) {
   const n = new THREE.Vector3().crossVectors(right, up).normalize();
@@ -40,7 +45,7 @@ function addQuad(buffers, pos, right, up, width, height, tint, ao, phase = 0) {
   }
 }
 
-function buildLightStrings(random) {
+function buildLightStrings(random, radiusScale = 1.03) {
   const lights = [];
   const strings = 3;
   const perString = 268;
@@ -56,7 +61,7 @@ function buildLightStrings(random) {
         t * Math.PI * 2 * turns +
         Math.sin(t * 7.4 + s * 1.7) * 0.09 +
         random.range(-0.05, 0.05);
-      const radius = radiusAtY(y) * 1.03 + 0.04 + random.range(-0.05, 0.06);
+      const radius = radiusAtY(y) * radiusScale + 0.04 + random.range(-0.05, 0.06);
       lights.push({
         position: new THREE.Vector3(
           Math.cos(angle) * radius,
@@ -73,7 +78,7 @@ function buildLightStrings(random) {
   return lights;
 }
 
-export function createTree(options = {}) {
+export function createCardTree(options = {}) {
   const density = clamp(options.density ?? 1, 0.5, 1.2);
   const random = makeRandom(11);
   const group = new THREE.Group();
@@ -307,6 +312,11 @@ export function createTree(options = {}) {
     branches,
     tips,
     lightPoints,
+    scheme: 'card',
+    setNeedleRatio() {},
+    setWave() {},
+    setWarm() {},
+    update() {},
     dispose() {
       geometry.dispose();
       coreGeometry.dispose();
@@ -317,4 +327,41 @@ export function createTree(options = {}) {
       needleTexture.dispose();
     },
   };
+}
+
+/** V3 默认树冠：实例化针叶 + 版本 B 的轮廓与配色。 */
+function createNeedleCanopy(options = {}) {
+  const random = makeRandom(11);
+  const density = clamp(options.density ?? 1, 0.4, 1.2);
+  const base = options.needleCount ?? 62000;
+  const tree = buildNeedleTree({
+    count: Math.round(base * density),
+    seed: options.seed ?? 20261225,
+  });
+
+  const lightPoints = buildLightStrings(random, 1.08);
+  for (let i = 0; i < 150; i += 1) {
+    const pick = tree.tips[random.int(0, tree.tips.length - 1)];
+    if (!pick) break;
+    lightPoints.push({
+      position: pick.position
+        .clone()
+        .add(new THREE.Vector3(random.range(-0.05, 0.05), random.range(-0.2, -0.05), random.range(-0.05, 0.05))),
+      phase: random.range(0, Math.PI * 2),
+      speed: random.range(0.5, 1.5),
+      warm: random.next(),
+    });
+  }
+
+  return {
+    ...tree,
+    lightPoints,
+    branches: tree.branches,
+    scheme: 'needle',
+  };
+}
+
+export function createTree(options = {}) {
+  if (options.scheme === 'card') return createCardTree(options);
+  return createNeedleCanopy(options);
 }

@@ -1,8 +1,20 @@
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
-export const smoothstep = (t) => {
-  const x = clamp(t, 0, 1);
-  return x * x * (3 - 2 * x);
+
+/**
+ * 与 GLSL 同名的 smoothstep。
+ * - smoothstep(x)：把 x 当已归一化的 0..1 值（v29 旧用法）
+ * - smoothstep(edge0, edge1, x)：GLSL 语义，先做区间映射
+ * 之前这里只实现了单参版本，但 V3 多处按 GLSL 传了三个参数，
+ * 结果 edge0 被当成 x、后两个参数被忽略，阈值全部退化为常数。
+ */
+export const smoothstep = (edge0, edge1, x) => {
+  if (x === undefined) {
+    const t = clamp(edge0, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  const t = clamp((x - edge0) / Math.max(1e-6, edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
 };
 
 export const easeInOutCubic = (t) =>

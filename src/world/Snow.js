@@ -67,8 +67,8 @@ function buildGeometry(count, seed, nearOnly = false) {
     position[i * 3 + 2] = Math.sin(angle) * radius;
     speed[i] = nearOnly ? random.range(0.18, 0.34) : random.range(0.22, 0.62);
     phase[i] = random.range(0, Math.PI * 2);
-    size[i] = nearOnly ? random.range(0.022, 0.05) : random.range(0.009, 0.026);
-    opacity[i] = nearOnly ? random.range(0.05, 0.1) : random.range(0.2, 0.55);
+    size[i] = nearOnly ? random.range(0.011, 0.024) : random.range(0.009, 0.026);
+    opacity[i] = nearOnly ? random.range(0.045, 0.085) : random.range(0.2, 0.55);
 
     const cold = new THREE.Color('#dfeef0');
     const warm = new THREE.Color(config.theme.warm);
@@ -93,7 +93,7 @@ export function createSnow(quality = 1) {
   group.name = 'snow';
 
   const count = Math.round(1250 * quality * (config.options.snow ?? 1));
-  const nearCount = Math.round(26 * quality);
+  const nearCount = Math.round(14 * quality);
 
   const geometry = buildGeometry(count, 61, false);
   const nearGeometry = buildGeometry(nearCount, 89, true);

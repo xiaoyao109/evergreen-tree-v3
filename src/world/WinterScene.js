@@ -53,56 +53,69 @@ export function createWinterScene() {
   const trunkGeo = new THREE.CylinderGeometry(0.07, 0.11, 1, 5);
   trunkGeo.translate(0, 0.5, 0);
 
+  // ---- distant pine line ------------------------------------------------
+  // v29 read as three identical cones per tree, evenly spaced: a paper cutout
+  // forest. V3 varies height, width, lean and spacing per layer and pushes two
+  // depth bands into the fog, so the treeline is irregular instead of tiled.
   const forest = new THREE.InstancedMesh(
     treeGeo,
-    new THREE.MeshStandardMaterial({
+    new THREE.MeshBasicMaterial({
       color: '#ffffff',
-      roughness: 0.88,
-      metalness: 0.03,
-      flatShading: true,
-      emissive: '#071917',
-      emissiveIntensity: 0.24,
+      fog: true,
     }),
-    26 * 3,
+    38 * 4,
   );
   forest.name = 'distant-pines';
   forest.frustumCulled = false;
-  const trunks = new THREE.InstancedMesh(trunkGeo, woodDark, 26);
+  const trunks = new THREE.InstancedMesh(trunkGeo, woodDark, 38);
   trunks.name = 'distant-pine-trunks';
   trunks.frustumCulled = false;
 
   const dummy = new THREE.Object3D();
-  const pineColors = ['#1a4036', '#204b3e', '#173b32', '#224c40'];
+  const pineColors = ['#1c3c36', '#22453d', '#183a33', '#264940', '#163530'];
   let foliageIndex = 0;
-  for (let i = 0; i < 26; i += 1) {
+  for (let i = 0; i < 38; i += 1) {
     // leave a small gap toward the camera so the clearing stays readable
-    const angle = 0.58 + (i / 26) * Math.PI * 2 * 0.91 + random.range(-0.035, 0.035);
-    const radius = random.range(12.5, 24.5);
+    const angle = 0.6 + (i / 38) * Math.PI * 2 * 0.9 + random.range(-0.05, 0.05);
+    const near = i % 4 === 0;
+    const radius = near ? random.range(16.4, 20.5) : random.range(23, 38);
     const x = Math.sin(angle) * radius;
     const z = Math.cos(angle) * radius;
-    const height = random.range(3.4, 6.6) * (radius > 19 ? 1.1 : 1);
-    const width = random.range(0.72, 1.42);
-    const baseY = -0.12;
+    const height = near ? random.range(3.0, 4.8) : random.range(4.4, 8.0);
+    const width = near ? random.range(0.58, 0.94) : random.range(0.6, 1.24);
+    const baseY = -0.14;
+    const ringPhase = random.range(0, Math.PI * 2);
 
-    const layers = [
-      [0.62, width, 0.0],
-      [0.5, width * 0.7, height * 0.28],
-      [0.4, width * 0.4, height * 0.57],
-    ];
-    for (const [layerHeight, layerRadius, offset] of layers) {
-      dummy.position.set(x, baseY + offset, z);
-      dummy.scale.set(layerRadius, height * layerHeight, layerRadius);
-      dummy.rotation.set(0, random.range(0, Math.PI), 0);
+    for (let layer = 0; layer < 4; layer += 1) {
+      const u = layer / 4;
+      const layerRadius = width * (1 - u * 0.66) * random.range(0.82, 1.12);
+      const layerHeight = height * (0.4 - u * 0.065) * random.range(0.9, 1.1);
+      const offset = height * u * 0.24;
+      dummy.position.set(
+        x + Math.sin(ringPhase + layer) * 0.18,
+        baseY + offset,
+        z + Math.cos(ringPhase + layer) * 0.18,
+      );
+      dummy.scale.set(
+        layerRadius * random.range(0.78, 1.16),
+        layerHeight,
+        layerRadius * random.range(0.78, 1.16),
+      );
+      dummy.rotation.set(
+        random.range(-0.03, 0.03),
+        random.range(0, Math.PI),
+        random.range(-0.05, 0.05),
+      );
       dummy.updateMatrix();
       forest.setMatrixAt(foliageIndex, dummy.matrix);
       const color = new THREE.Color(pineColors[i % pineColors.length]);
-      color.offsetHSL(0, 0, random.range(-0.035, 0.035));
+      color.offsetHSL(0, random.range(-0.02, 0.02), random.range(-0.045, 0.04));
       forest.setColorAt(foliageIndex, color);
       foliageIndex += 1;
     }
 
     dummy.position.set(x, baseY, z);
-    dummy.scale.set(width, height * 0.3, width);
+    dummy.scale.set(width, height * 0.34, width);
     dummy.rotation.set(0, 0, 0);
     dummy.updateMatrix();
     trunks.setMatrixAt(i, dummy.matrix);
@@ -111,6 +124,53 @@ export function createWinterScene() {
   forest.instanceColor.needsUpdate = true;
   trunks.instanceMatrix.needsUpdate = true;
   group.add(forest, trunks);
+
+  // ---- far treeline: breaks the hard snow horizon into a soft dark band ---
+  const farCount = 72;
+  const farForest = new THREE.InstancedMesh(
+    treeGeo,
+    new THREE.MeshBasicMaterial({
+      color: '#ffffff',
+      fog: true,
+    }),
+    farCount,
+  );
+  farForest.name = 'far-treeline';
+  farForest.frustumCulled = false;
+  for (let i = 0; i < farCount; i += 1) {
+    const angle = (i / farCount) * Math.PI * 2 + random.range(-0.03, 0.03);
+    const radius = random.range(33, 57);
+    const x = Math.sin(angle) * radius;
+    const z = Math.cos(angle) * radius;
+    const height = random.range(4.2, 9.4);
+    const width = random.range(0.85, 2.2);
+    dummy.position.set(x, -0.4, z);
+    dummy.scale.set(width, height, width);
+    dummy.rotation.set(0, random.range(0, Math.PI), random.range(-0.02, 0.02));
+    dummy.updateMatrix();
+    farForest.setMatrixAt(i, dummy.matrix);
+    const color = new THREE.Color('#2b4a46');
+    color.offsetHSL(0, random.range(-0.03, 0.02), random.range(-0.025, 0.025));
+    farForest.setColorAt(i, color);
+  }
+  farForest.instanceMatrix.needsUpdate = true;
+  farForest.instanceColor.needsUpdate = true;
+  group.add(farForest);
+
+  // ---- contact shadow under the hero tree -------------------------------
+  const heroShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.2, 8.2),
+    new THREE.MeshBasicMaterial({
+      map: shadowTexture,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+    }),
+  );
+  heroShadow.name = 'tree-contact-shadow';
+  heroShadow.rotation.x = -Math.PI / 2;
+  heroShadow.position.y = 0.008;
+  group.add(heroShadow);
 
   // ---- a small cabin, windows lit ---------------------------------------
   const cabin = new THREE.Group();
@@ -379,10 +439,10 @@ export function createWinterScene() {
     gifts.add(gift);
   };
 
-  makeGift(-2.45, 2.7, 0.82, 0.66, 0.76, giftMaterials.cranberry, 0.18);
-  makeGift(-1.55, 2.98, 0.58, 0.5, 0.6, giftMaterials.cream, -0.24);
-  makeGift(1.55, 2.65, 0.9, 0.78, 0.84, giftMaterials.pine, -0.12);
-  makeGift(2.55, 1.95, 0.58, 0.48, 0.62, giftMaterials.cranberry, 0.32);
+  makeGift(-2.95, 2.55, 0.82, 0.66, 0.76, giftMaterials.cranberry, 0.18);
+  makeGift(-2.1, 2.95, 0.58, 0.5, 0.6, giftMaterials.cream, -0.24);
+  makeGift(2.0, 2.6, 0.9, 0.78, 0.84, giftMaterials.pine, -0.12);
+  makeGift(2.95, 1.85, 0.58, 0.48, 0.62, giftMaterials.cranberry, 0.32);
   group.add(gifts);
 
   // ---- tiny warm lights in the clearing --------------------------------

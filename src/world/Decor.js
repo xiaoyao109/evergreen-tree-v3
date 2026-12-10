@@ -13,6 +13,8 @@ const lightVertex = /* glsl */ `
   uniform float uViewScale;
   uniform float uSizeMul;
   uniform float uOpacity;
+  uniform float uWave;
+  uniform float uWaveStrength;
 
   varying vec3 vColor;
   varying float vAlpha;
@@ -20,10 +22,13 @@ const lightVertex = /* glsl */ `
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float twinkle = 0.6 + 0.4 * sin(uTime * aSpeed + aPhase);
-    float size = aSize * uSizeMul * (0.82 + 0.24 * twinkle);
-    gl_PointSize = clamp(size * uViewScale / max(1.0, -mv.z), 1.0, 48.0);
-    vAlpha = uOpacity * (0.32 + 0.68 * twinkle);
-    vColor = aColor;
+    // 光波经过时灯泡依次被点亮：位置越接近波前，亮度越高。
+    float dw = (position.y - uWave) / 0.5;
+    float wave = exp(-dw * dw) * uWaveStrength;
+    float size = aSize * uSizeMul * (0.82 + 0.24 * twinkle + wave * 0.85);
+    gl_PointSize = clamp(size * uViewScale / max(1.0, -mv.z), 1.0, 34.0);
+    vAlpha = uOpacity * (0.32 + 0.68 * twinkle) + wave * 0.5;
+    vColor = aColor + vec3(0.22, 0.12, 0.0) * wave;
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -39,7 +44,7 @@ const lightFragment = /* glsl */ `
     if (d > 0.5) discard;
     float core = smoothstep(0.5, 0.0, d);
     float glow = exp(-d * 7.0);
-    gl_FragColor = vec4(vColor * (0.65 + 1.8 * glow), core * vAlpha);
+    gl_FragColor = vec4(vColor * (0.6 + 1.25 * glow), core * vAlpha);
   }
 `;
 
@@ -49,6 +54,7 @@ export function createDecor(treeData) {
   const group = new THREE.Group();
   group.name = 'decor';
   const random = makeRandom(23);
+  const ornamentMeshes = [];
 
   const lights = treeData.lightPoints;
   const count = lights.length;
@@ -70,7 +76,7 @@ export function createDecor(treeData) {
     position[i * 3 + 2] = light.position.z;
     phase[i] = light.phase;
     speed[i] = light.speed;
-    size[i] = random.range(0.032, 0.052);
+    size[i] = random.range(0.026, 0.042);
 
     const roll = random.next();
     const c = new THREE.Color();
@@ -98,6 +104,8 @@ export function createDecor(treeData) {
         uViewScale: { value: 1000 },
         uSizeMul: { value: sizeMul },
         uOpacity: { value: opacity },
+        uWave: { value: -20 },
+        uWaveStrength: { value: 0 },
       },
       vertexShader: lightVertex,
       fragmentShader: lightFragment,
@@ -108,7 +116,7 @@ export function createDecor(treeData) {
     });
 
   const coreMaterial = makeMaterial(1.0, 0.92);
-  const haloMaterial = makeMaterial(5.4, 0.12);
+  const haloMaterial = makeMaterial(2.8, 0.08);
 
   const corePoints = new THREE.Points(geometry, coreMaterial);
   corePoints.name = 'lights-core';
@@ -119,64 +127,129 @@ export function createDecor(treeData) {
   group.add(corePoints, haloPoints);
 
   // ---- ornaments -------------------------------------------------------
-  const sphereGeometry = new THREE.SphereGeometry(1, 16, 12);
-  const material = new THREE.MeshPhysicalMaterial({
-    color: '#ffffff',
-    roughness: 0.2,
-    metalness: 0.48,
-    clearcoat: 1,
-    clearcoatRoughness: 0.14,
-    envMapIntensity: 1.5,
-    vertexColors: false,
+  // 参考图 R03 / R09：装饰球不是同一种塑料，而是金属、玻璃、珠光哑面、
+  // 酒红漆面四类材质混用，粗糙度和反射差异才是「贵」的来源。
+  const sphereGeometry = new THREE.SphereGeometry(1, 20, 14);
+  const capGeometry = new THREE.CylinderGeometry(0.2, 0.26, 0.2, 8);
+  const capMaterial = new THREE.MeshPhysicalMaterial({
+    color: '#c9a45c',
+    metalness: 1,
+    roughness: 0.28,
+    envMapIntensity: 1.4,
   });
 
+  const families = {
+    gold: new THREE.MeshPhysicalMaterial({
+      color: '#d8a63e',
+      metalness: 1,
+      roughness: 0.2,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: 1.6,
+      emissive: '#3a2408',
+      emissiveIntensity: 0.22,
+    }),
+    glass: new THREE.MeshPhysicalMaterial({
+      color: '#0f5b45',
+      metalness: 0.25,
+      roughness: 0.07,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 2.4,
+      emissive: '#06271c',
+      emissiveIntensity: 0.3,
+    }),
+    pearl: new THREE.MeshPhysicalMaterial({
+      color: '#d3bd94',
+      metalness: 0.22,
+      roughness: 0.4,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.24,
+      envMapIntensity: 1.2,
+      emissive: '#241a0d',
+      emissiveIntensity: 0.1,
+    }),
+    berry: new THREE.MeshPhysicalMaterial({
+      color: '#6e2430',
+      metalness: 0.4,
+      roughness: 0.16,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06,
+      envMapIntensity: 1.7,
+      emissive: '#2a0509',
+      emissiveIntensity: 0.24,
+    }),
+  };
+  const familyOrder = ['gold', 'glass', 'pearl', 'berry'];
+  const familyWeights = [0.42, 0.28, 0.18, 0.12];
+
   const candidates = treeData.tips
-    .filter((tip) => tip.t < 0.9)
-    .map((tip) => ({
-      ...tip,
-      score: random.next(),
-    }))
+    .filter((tip) => tip.t < 0.92 && tip.position.y > 0.75)
+    .map((tip) => ({ ...tip, score: random.next() }))
     .sort((a, b) => a.score - b.score);
 
-  const ornaments = [];
-  const minDistance = 0.76;
+  const placed = [];
+  const minDistance = 0.74;
   for (const candidate of candidates) {
-    if (ornaments.length >= 42) break;
+    if (placed.length >= 48) break;
     const p = candidate.position;
-    if (p.y < 0.7) continue;
     let tooClose = false;
-    for (const o of ornaments) {
+    for (const o of placed) {
       if (o.position.distanceToSquared(p) < minDistance * minDistance) {
         tooClose = true;
         break;
       }
     }
     if (tooClose) continue;
-    ornaments.push({ position: p.clone(), tier: candidate.t });
-  }
-
-  const mesh = new THREE.InstancedMesh(sphereGeometry, material, ornaments.length);
-  mesh.name = 'ornaments';
-  const dummy = new THREE.Object3D();
-  const palette = ORNAMENT_COLORS.map((hex) => new THREE.Color(hex));
-
-  ornaments.forEach((ornament, i) => {
-    const radial = new THREE.Vector3(ornament.position.x, 0, ornament.position.z);
+    const radial = new THREE.Vector3(p.x, 0, p.z);
     if (radial.lengthSq() < 1e-4) radial.set(0, 0, 1);
     radial.normalize();
-    const radius = clamp(0.065 + random.next() * 0.075, 0.065, 0.14);
-    dummy.position.copy(ornament.position).addScaledVector(radial, 0.05);
-    dummy.scale.setScalar(radius);
-    dummy.rotation.set(random.range(0, 6.28), random.range(0, 6.28), 0);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(i, dummy.matrix);
-    mesh.setColorAt(i, palette[random.int(0, palette.length - 1)]);
-  });
+    const radius = clamp(0.072 + random.next() * 0.072, 0.072, 0.146);
+    placed.push({
+      position: p.clone().addScaledVector(radial, 0.06),
+      radius,
+      family: pickFamily(random.next()),
+    });
+  }
 
-  mesh.instanceMatrix.needsUpdate = true;
-  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  mesh.castShadow = false;
-  group.add(mesh);
+  function pickFamily(roll) {
+    for (let i = 0; i < familyOrder.length; i += 1) {
+      if (roll < familyWeights[i]) return familyOrder[i];
+      roll -= familyWeights[i];
+    }
+    return 'gold';
+  }
+
+  const dummy = new THREE.Object3D();
+  const caps = new THREE.InstancedMesh(capGeometry, capMaterial, placed.length);
+  caps.name = 'ornament-caps';
+
+  let capIndex = 0;
+  for (const family of familyOrder) {
+    const items = placed.filter((item) => item.family === family);
+    if (items.length === 0) continue;
+    const mesh = new THREE.InstancedMesh(sphereGeometry, families[family], items.length);
+    mesh.name = `ornaments-${family}`;
+    items.forEach((item, i) => {
+      dummy.position.copy(item.position);
+      dummy.scale.setScalar(item.radius);
+      dummy.rotation.set(0, random.range(0, 6.28), 0);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.copy(item.position).add(new THREE.Vector3(0, item.radius * 0.98, 0));
+      dummy.scale.setScalar(item.radius);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      caps.setMatrixAt(capIndex, dummy.matrix);
+      capIndex += 1;
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    group.add(mesh);
+    ornamentMeshes.push(mesh);
+  }
+  caps.instanceMatrix.needsUpdate = true;
+  group.add(caps);
 
   // a few glowing beads hanging among the baubles add depth at night
   const beadGeometry = new THREE.BufferGeometry();
@@ -205,12 +278,22 @@ export function createDecor(treeData) {
 
   return {
     group,
-    mesh,
+    ornamentMeshes,
     corePoints,
     haloPoints,
     setEnvironment(env) {
-      material.envMap = env;
-      material.needsUpdate = true;
+      for (const family of Object.values(families)) {
+        family.envMap = env;
+        family.needsUpdate = true;
+      }
+      capMaterial.envMap = env;
+      capMaterial.needsUpdate = true;
+    },
+    setWave(y, strength) {
+      coreMaterial.uniforms.uWave.value = y;
+      coreMaterial.uniforms.uWaveStrength.value = strength;
+      haloMaterial.uniforms.uWave.value = y;
+      haloMaterial.uniforms.uWaveStrength.value = strength;
     },
     update(camera, heightPx, eggStrength = 0) {
       const fov = THREE.MathUtils.degToRad(camera.fov);
@@ -223,11 +306,13 @@ export function createDecor(treeData) {
     dispose() {
       geometry.dispose();
       sphereGeometry.dispose();
+      capGeometry.dispose();
       beadGeometry.dispose();
       coreMaterial.dispose();
       haloMaterial.dispose();
-      material.dispose();
       beadMaterial.dispose();
+      for (const family of Object.values(families)) family.dispose();
+      capMaterial.dispose();
     },
   };
 }

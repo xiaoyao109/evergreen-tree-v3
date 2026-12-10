@@ -1,80 +1,183 @@
-import * as THREE from 'three';
 import { config } from '../config.js';
-import { shared } from '../core/shared.js';
-import { damp, clamp } from '../utils/math.js';
-import { TREE } from '../world/treeShape.js';
+import { clamp, lerp, smoothstep } from '../utils/math.js';
+import { TREE } from './treeShape.js';
 
-export class EasterEgg {
-  constructor({ star, ribbon, snow, cameraRig, ui, chimes, onEnter, onExit }) {
-    this.star = star;
-    this.ribbon = ribbon;
-    this.snow = snow;
-    this.cameraRig = cameraRig;
-    this.ui = ui;
-    this.chimes = chimes;
-    this.onEnter = onEnter;
-    this.onExit = onExit;
+/**
+ * 四幕导演（V3）
+ * ---------------------------------------------------------------------
+ * 第一幕 初见：只有树、丝带、装饰球、星和冬夜。
+ * 第二幕 点亮：点星 → 星芒、钟声、金色光流沿树体下行。
+ * 第三幕 揭晓：照片从丝带底部开始，一张一张显形，形成螺旋长廊。
+ * 第四幕 回忆：照片焦点由 App 接管，这里只负责把场景让出来。
+ *
+ * 所有时间都由 update(dt) 推进，因此测试里的 advance() 可以精确复现，
+ * 不依赖 setTimeout，也不会在切后台后跳到某一帧。
+ */
 
-    this.active = false;
-    this.strength = 0;
-    this.target = 0;
-    this.waveTime = 0;
-    const mobile = cameraRig.isMobile;
-    this.eggCamera = new THREE.Vector3();
-    this.eggTarget = new THREE.Vector3();
-    this.configureCamera(mobile);
+const TIMELINE = {
+  flash: 0.0,
+  cascadeStart: 0.18,
+  cascadeLength: 1.9,
+  revealStart: 0.42,
+  eggPanelAt: 2.35,
+  done: 2.95,
+  closeLength: 1.05,
+};
+
+export function createEasterEgg({
+  ribbon,
+  star,
+  tree,
+  decor,
+  magic,
+  cameraRig,
+  ui,
+  chime,
+  reducedMotion = false,
+}) {
+  const topY = TREE.baseY + TREE.height + 0.52;
+  const baseY = 0.55;
+  const state = {
+    act: 'sealed',
+    clock: 0,
+    cascade: 0,
+    waveStrength: 0,
+  };
+
+  let baseRadius = cameraRig.baseRadius;
+  let basePhi = cameraRig.basePhi;
+
+  function refreshCameraBase() {
+    baseRadius = cameraRig.baseRadius;
+    basePhi = cameraRig.basePhi;
   }
 
-  configureCamera(mobile = this.cameraRig.isMobile) {
-    const landscape = this.cameraRig.isLandscape;
-    if (landscape) {
-      this.eggCamera.set(0, 8.4, 18.4);
-      this.eggTarget.set(-3.5, 4.9, 0);
-    } else if (mobile) {
-      this.eggCamera.set(0, 9.2, 19.4);
-      this.eggTarget.set(0, 4.5, 0);
-    } else {
-      this.eggCamera.set(0, 8.6, 24.0);
-      this.eggTarget.set(0, 5.0, 0);
+  function trigger() {
+    if (state.act !== 'sealed') return false;
+    refreshCameraBase();
+    state.act = 'igniting';
+    state.clock = 0;
+    state.cascade = 0;
+    state.waveStrength = 0;
+
+    star.flash(1.25);
+    chime?.star?.();
+    magic?.trigger();
+    ribbon.setRevealed(true);
+
+    // 镜头只轻轻退后半步，让螺旋完整入画；不锁定用户拖动。
+    cameraRig.radiusGoal = Math.min(19.5, baseRadius * 1.07);
+    cameraRig.phiGoal = clamp(basePhi + 0.015, 1.13, 1.62);
+    ui.setHint('金色光流正在经过 · 回忆会一张一张亮起');
+    return true;
+  }
+
+  function close() {
+    if (state.act === 'sealed' || state.act === 'closing') return false;
+    state.act = 'closing';
+    state.clock = 0;
+    ribbon.setRevealed(false);
+    magic?.stop();
+    ui.closeEgg();
+    ui.setHint('拖动旋转 · 轻触照片 · 再次点亮树顶的星');
+    refreshCameraBase();
+    cameraRig.radiusGoal = baseRadius;
+    cameraRig.phiGoal = basePhi;
+    return true;
+  }
+
+  function forceClosed() {
+    state.act = 'sealed';
+    state.clock = 0;
+    state.cascade = 0;
+    state.waveStrength = 0;
+    tree.setWave(-20, 0);
+    decor.setWave(-20, 0);
+    tree.setWarm(0);
+  }
+
+  function update(dt, elapsed, viewScale) {
+    magic?.update(dt, elapsed, viewScale);
+
+    if (state.act === 'sealed') {
+      tree.setWave(-20, 0);
+      decor.setWave(-20, 0);
+      tree.setWarm(0);
+      return;
+    }
+
+    state.clock += dt;
+
+    if (state.act === 'igniting' || state.act === 'revealing') {
+      const p = clamp(
+        (state.clock - TIMELINE.cascadeStart) / TIMELINE.cascadeLength,
+        0,
+        1,
+      );
+      state.cascade = p;
+      const waveY = lerp(topY, baseY, p);
+      const strength = Math.sin(Math.PI * clamp(p, 0, 1)) * 1.15;
+      state.waveStrength = strength;
+      tree.setWave(waveY, strength);
+      decor.setWave(waveY, strength * 0.9);
+      tree.setWarm(smoothstep(p * 0.9));
+
+      if (state.clock >= TIMELINE.eggPanelAt && state.act === 'igniting') {
+        state.act = 'revealing';
+        if (!reducedMotion) ui.openEgg(config.star);
+        ui.setHint('轻触照片 · 再次点亮树顶的星收起回忆');
+      }
+      if (state.clock >= TIMELINE.done) {
+        state.act = 'open';
+        state.waveStrength = 0;
+        tree.setWave(-20, 0);
+        decor.setWave(-20, 0);
+        tree.setWarm(1);
+        star.setEgg(1);
+        ui.setHint('轻触照片 · 再次点亮树顶的星收起回忆');
+      }
+      return;
+    }
+
+    if (state.act === 'open') {
+      // 星保持微亮，树叶保留一层被点亮后的暖意
+      tree.setWarm(1);
+      star.setEgg(1);
+      return;
+    }
+
+    if (state.act === 'closing') {
+      const p = clamp(state.clock / TIMELINE.closeLength, 0, 1);
+      tree.setWarm(1 - p);
+      decor.setWave(-20, 0);
+      tree.setWave(-20, 0);
+      star.setEgg(1 - p);
+      if (p >= 1) {
+        forceClosed();
+      }
     }
   }
 
-  enter() {
-    if (this.active) return;
-    this.active = true;
-    this.target = 1;
-    this.waveTime = 0;
-    this.configureCamera();
-    this.ui.openEgg(config.star);
-    this.ribbon.enterEgg();
-    this.snow.setRate(0.16);
-    this.cameraRig.setOverride(this.eggCamera, this.eggTarget);
-    this.chimes.star();
-    this.onEnter?.();
-  }
-
-  exit() {
-    if (!this.active) return;
-    this.active = false;
-    this.target = 0;
-    this.ui.closeEgg();
-    this.ribbon.exitEgg();
-    this.snow.setRate(1);
-    this.cameraRig.clearOverride();
-    this.chimes.click();
-    this.onExit?.();
-  }
-
-  update(dt) {
-    this.strength = damp(this.strength, this.target, this.active ? 1.8 : 2.6, dt);
-    shared.egg.value = this.strength;
-    this.star.setEgg(this.strength);
-    this.star.pulse = damp(this.star.pulse, this.active ? 0.75 : 0, 3, dt);
-
-    if (this.active) {
-      this.waveTime += dt;
-      const progress = clamp(this.waveTime / 2.6, 0, 1);
-      shared.wave.value = TREE.baseY + TREE.height + 1.4 - progress * (TREE.height + 3.2);
-    }
-  }
+  return {
+    get act() {
+      return state.act;
+    },
+    get clock() {
+      return state.clock;
+    },
+    get cascade() {
+      return state.cascade;
+    },
+    get open() {
+      return state.act === 'open' || state.act === 'revealing';
+    },
+    get busy() {
+      return state.act === 'igniting' || state.act === 'closing';
+    },
+    trigger,
+    close,
+    update,
+    forceClosed,
+    timeline: TIMELINE,
+  };
 }

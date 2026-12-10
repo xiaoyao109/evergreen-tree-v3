@@ -144,8 +144,51 @@ export function makeBokehTexture(size = 128) {
   return texture;
 }
 
-export function makeShadowTexture(size = 256) {
+/**
+ * Four-point anamorphic flare. Drawn thin on purpose: the star's own geometry
+ * has to stay readable, so the flare is a hint of light, not a white blob.
+ */
+export function makeFlareTexture(size = 256) {
   const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const half = size / 2;
+  ctx.clearRect(0, 0, size, size);
+
+  const streak = (angle, length, thickness, alpha) => {
+    ctx.save();
+    ctx.translate(half, half);
+    ctx.rotate(angle);
+    const grad = ctx.createLinearGradient(-length, 0, length, 0);
+    grad.addColorStop(0, 'rgba(255,225,170,0)');
+    grad.addColorStop(0.35, `rgba(255,230,185,${alpha * 0.5})`);
+    grad.addColorStop(0.5, `rgba(255,248,225,${alpha})`);
+    grad.addColorStop(0.65, `rgba(255,230,185,${alpha * 0.5})`);
+    grad.addColorStop(1, 'rgba(255,225,170,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(-length, -thickness / 2, length * 2, thickness);
+    ctx.restore();
+  };
+
+  streak(0, half * 0.96, size * 0.012, 0.9);
+  streak(Math.PI / 2, half * 0.7, size * 0.01, 0.75);
+  streak(Math.PI / 4, half * 0.34, size * 0.006, 0.35);
+  streak(-Math.PI / 4, half * 0.34, size * 0.006, 0.35);
+
+  const core = ctx.createRadialGradient(half, half, 0, half, half, half * 0.2);
+  core.addColorStop(0, 'rgba(255,252,240,0.95)');
+  core.addColorStop(0.4, 'rgba(255,226,170,0.35)');
+  core.addColorStop(1, 'rgba(255,210,140,0)');
+  ctx.fillStyle = core;
+  ctx.fillRect(0, 0, size, size);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+export function makeShadowTexture(size = 256) {  const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');

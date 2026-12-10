@@ -1,156 +1,283 @@
 import * as THREE from 'three';
 import { shared } from '../core/shared.js';
 import { config } from '../config.js';
-import { makeGlowTexture } from '../utils/textures.js';
+import { clamp, damp } from '../utils/math.js';
+import { makeFlareTexture, makeGlowTexture } from '../utils/textures.js';
 import { TREE } from './treeShape.js';
 
-const vertexShader = /* glsl */ `
-  varying vec2 vUv;
-  void main() {
-    vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+/**
+ * 立体五角星（V3）
+ * ---------------------------------------------------------------------
+ * v29 的星是一张 billboard 贴图，正面看是星，侧看就消失，也没有厚度和
+ * 金属反射。V3 改成真正挤出的五角星：十个外角、两条斜边、带倒角的前后
+ * 面，金属度 0.9，靠环境贴图出高光；光晕和十字星芒只是辅助，不能盖住
+ * 星本身的轮廓。
+ */
+
+const GOLD = new THREE.Color('#f4c66d');
+const GOLD_DEEP = new THREE.Color('#a8761f');
+
+function makeStarGeometry(outer = 0.56, inner = 0.222, depth = 0.17) {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i += 1) {
+    const radius = i % 2 === 0 ? outer : inner;
+    const angle = Math.PI / 2 + (i / 10) * Math.PI * 2;
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
   }
-`;
+  shape.closePath();
 
-const fragmentShader = /* glsl */ `
-  precision highp float;
-
-  uniform float uTime;
-  uniform float uEgg;
-  uniform vec3 uColor;
-  uniform vec3 uCoreColor;
-
-  varying vec2 vUv;
-
-  float ray(vec2 p, vec2 dir, float len, float sharp) {
-    vec2 d = normalize(dir);
-    float proj = dot(p, d);
-    float side = abs(dot(p, vec2(-d.y, d.x)));
-    float falloff = pow(max(0.0, 1.0 - max(proj, 0.0) / len), 2.2);
-    return pow(max(0.0, 1.0 - side / sharp), 2.5) * falloff * step(0.0, proj);
-  }
-
-  void main() {
-    vec2 p = vUv * 2.0 - 1.0;
-    float r = length(p);
-
-    float four = 0.0;
-    four += ray(p, vec2(0.0, 1.0), 1.0, 0.062);
-    four += ray(p, vec2(0.0, -1.0), 0.9, 0.062);
-    four += ray(p, vec2(1.0, 0.0), 0.68, 0.05);
-    four += ray(p, vec2(-1.0, 0.0), 0.68, 0.05);
-
-    float diagonal = 0.0;
-    diagonal += ray(p, normalize(vec2(1.0, 1.0)), 0.34, 0.026);
-    diagonal += ray(p, normalize(vec2(-1.0, 1.0)), 0.34, 0.026);
-    diagonal += ray(p, normalize(vec2(1.0, -1.0)), 0.34, 0.026);
-    diagonal += ray(p, normalize(vec2(-1.0, -1.0)), 0.34, 0.026);
-
-    float core = exp(-r * 9.0);
-    float halo = exp(-r * 3.2) * 0.32;
-    float disc = smoothstep(0.22, 0.03, r);
-
-    float breathe = 0.94 + 0.06 * sin(uTime * 1.4);
-
-    vec3 bodyColor = mix(uColor, uCoreColor, clamp(disc * 0.9 + core * 0.4, 0.0, 1.0));
-    float arms = clamp(four * 0.9 + diagonal * 0.5, 0.0, 1.0);
-    vec3 color = bodyColor * (0.92 + uEgg * 0.35) * breathe;
-    color = mix(color, uColor, clamp(arms * 0.55, 0.0, 1.0));
-
-    float alpha = clamp(disc + core * 0.55 + arms * 0.9 + halo * 0.45, 0.0, 1.0);
-    gl_FragColor = vec4(clamp(color, 0.0, 1.0), alpha);
-  }
-`;
-
-export function createStar() {
-  const group = new THREE.Group();
-  group.name = 'star';
-  const baseY = TREE.baseY + TREE.height + 0.5;
-  group.position.set(0, baseY, 0);
-  shared.starPos.value.copy(group.position);
-
-  const material = new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: shared.time,
-      uEgg: { value: 0 },
-      uColor: { value: new THREE.Color(config.theme.warm) },
-      uCoreColor: { value: new THREE.Color('#fff3d6') },
-    },
-    vertexShader,
-    fragmentShader,
-    transparent: true,
-    depthWrite: false,
-    depthTest: true,
-    blending: THREE.NormalBlending,
-    side: THREE.DoubleSide,
-    toneMapped: false,
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth,
+    bevelEnabled: true,
+    bevelThickness: 0.026,
+    bevelSize: 0.03,
+    bevelSegments: 2,
+    steps: 1,
+    curveSegments: 2,
   });
+  geometry.center();
+  return geometry;
+}
 
-  const geometry = new THREE.PlaneGeometry(2.5, 2.5);
+const sparkleVertex = /* glsl */ `
+  attribute float aPhase;
+  attribute float aRadius;
+  attribute float aSpeed;
+  attribute float aSize;
+  uniform float uTime;
+  uniform float uScale;
+  varying float vAlpha;
+
+  void main() {
+    float a = uTime * aSpeed + aPhase;
+    vec3 p = vec3(cos(a) * aRadius, sin(a * 1.7) * aRadius * 0.34, sin(a) * aRadius);
+    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    gl_PointSize = clamp(aSize * uScale / max(1.0, -mv.z), 1.0, 22.0);
+    vAlpha = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(a * 3.1), 2.0);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const sparkleFragment = /* glsl */ `
+  precision highp float;
+  varying float vAlpha;
+  void main() {
+    vec2 d = gl_PointCoord - 0.5;
+    float r = length(d);
+    if (r > 0.5) discard;
+    float core = smoothstep(0.5, 0.0, r);
+    gl_FragColor = vec4(vec3(1.0, 0.86, 0.6) * (0.8 + 1.4 * core), core * vAlpha);
+  }
+`;
+
+export function createStar(options = {}) {
+  const group = new THREE.Group();
+  group.name = 'top-star';
+  const touch = options.touch ?? false;
+  const y = TREE.baseY + TREE.height + 0.52;
+  group.position.set(0, y, 0);
+
+  const geometry = makeStarGeometry();
+  const material = new THREE.MeshPhysicalMaterial({
+    color: '#f2c471',
+    metalness: 0.92,
+    roughness: 0.2,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.15,
+    envMapIntensity: 2.0,
+    emissive: '#ffb347',
+    emissiveIntensity: 0.55,
+    flatShading: true,
+  });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = 'star-billboard';
-  mesh.renderOrder = 2;
+  mesh.name = 'star-solid';
   group.add(mesh);
 
-  const glowTexture = makeGlowTexture(128);
-  const glowMaterial = new THREE.SpriteMaterial({
-    map: glowTexture,
-    color: new THREE.Color('#ffce96'),
+  // 星芯：贴在星体前的一小块暖光，让中心比边缘更亮，但不涂抹轮廓
+  const coreMaterial = new THREE.SpriteMaterial({
+    map: makeGlowTexture(128),
+    color: '#ffe9bf',
     transparent: true,
-    opacity: 0.26,
+    opacity: 0.3,
     depthWrite: false,
+    depthTest: true,
     blending: THREE.AdditiveBlending,
   });
-  const glow = new THREE.Sprite(glowMaterial);
-  glow.scale.set(3.6, 3.6, 1);
-  glow.name = 'star-glow';
-  glow.renderOrder = 1;
-  group.add(glow);
+  const core = new THREE.Sprite(coreMaterial);
+  core.scale.set(0.82, 0.82, 1);
+  core.position.z = 0.12;
+  group.add(core);
 
-  const light = new THREE.PointLight(new THREE.Color('#ffc182'), 16, 24, 2);
-  light.position.set(0, 0, 0);
-  group.add(light);
-
-  const hitGeometry = new THREE.SphereGeometry(1.05, 16, 12);
-  const hitMaterial = new THREE.MeshBasicMaterial({
+  const haloMaterial = new THREE.SpriteMaterial({
+    map: makeGlowTexture(128),
+    color: '#ffcf8d',
     transparent: true,
-    opacity: 0,
+    opacity: 0.1,
     depthWrite: false,
+    depthTest: true,
+    blending: THREE.AdditiveBlending,
   });
+  const halo = new THREE.Sprite(haloMaterial);
+  halo.scale.set(1.42, 1.42, 1);
+  group.add(halo);
+
+  const flareTexture = makeFlareTexture(256);
+  const flareMaterial = new THREE.SpriteMaterial({
+    map: flareTexture,
+    color: '#ffe2b0',
+    transparent: true,
+    opacity: 0.18,
+    depthWrite: false,
+    depthTest: true,
+    blending: THREE.AdditiveBlending,
+  });
+  const flare = new THREE.Sprite(flareMaterial);
+  flare.scale.set(2.2, 2.2, 1);
+  group.add(flare);
+
+  // 可点击的胖命中球：手机上 0.56 的星在 390 宽里只有 12 px，必须放大
+  const hitGeometry = new THREE.SphereGeometry(touch ? 1.08 : 0.82, 12, 8);
+  const hitMaterial = new THREE.MeshBasicMaterial({ visible: false });
   const hit = new THREE.Mesh(hitGeometry, hitMaterial);
   hit.name = 'star-hit';
   group.add(hit);
 
+  const ringGeometry = new THREE.TorusGeometry(0.74, 0.009, 6, 72);
+  const ringMaterial = new THREE.MeshBasicMaterial({
+    color: '#ffd79a',
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+  ring.name = 'star-ring';
+  group.add(ring);
+
+  const sparkCount = 26;
+  const sparkGeometry = new THREE.BufferGeometry();
+  const phases = new Float32Array(sparkCount);
+  const radii = new Float32Array(sparkCount);
+  const speeds = new Float32Array(sparkCount);
+  const sizes = new Float32Array(sparkCount);
+  const positions = new Float32Array(sparkCount * 3);
+  for (let i = 0; i < sparkCount; i += 1) {
+    phases[i] = Math.random() * Math.PI * 2;
+    radii[i] = 0.72 + Math.random() * 0.5;
+    speeds[i] = 0.35 + Math.random() * 0.5;
+    sizes[i] = 0.035 + Math.random() * 0.03;
+  }
+  sparkGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  sparkGeometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+  sparkGeometry.setAttribute('aRadius', new THREE.BufferAttribute(radii, 1));
+  sparkGeometry.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
+  sparkGeometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+  const sparkMaterial = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uScale: { value: 1000 },
+    },
+    vertexShader: sparkleVertex,
+    fragmentShader: sparkleFragment,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  });
+  const sparkles = new THREE.Points(sparkGeometry, sparkMaterial);
+  sparkles.name = 'star-sparkles';
+  group.add(sparkles);
+
+  const light = new THREE.PointLight('#ffc27a', 0, 11, 2);
+  light.position.set(0, 0.05, 0.55);
+  group.add(light);
+
+  const state = {
+    flash: 0,
+    hover: 0,
+    egg: 0,
+    pulse: 0,
+  };
+
+  const baseScale = 1;
+
   return {
     group,
     mesh,
-    glow,
+    glow: halo,
+    flare,
     light,
     hit,
     material,
-    pulse: 0,
-    update(camera) {
-      // During the Easter egg the star lifts clear of the crown so the four
-      // points stay legible at the centre of the photo halo.
-      group.position.y = baseY + shared.egg.value * 1.15;
-      shared.starPos.value.copy(group.position);
-      mesh.quaternion.copy(camera.quaternion);
-      const scale = 1 + this.pulse * 0.16;
-      mesh.scale.setScalar(scale);
-      glow.scale.set(3.6 * (1 + this.pulse * 0.5), 3.6 * (1 + this.pulse * 0.5), 1);
-      glowMaterial.opacity = 0.24 + this.pulse * 0.24;
-      light.intensity = 16 + this.pulse * 20;
+    ring,
+    get position() {
+      return group.position;
+    },
+    get pulse() {
+      return state.pulse;
+    },
+    update(camera, elapsed, dt = 1 / 60) {
+      // 星体缓慢自转，让金属倒角在夜里换高光，但幅度小，不喧宾夺主
+      mesh.rotation.y = Math.sin(elapsed * 0.42) * 0.24;
+      mesh.rotation.z = Math.sin(elapsed * 0.27) * 0.03;
+
+      state.flash = damp(state.flash, 0, 1.9, dt);
+      state.hover = damp(state.hover, options.hovered ? 1 : 0, 6, dt);
+      const breathe = 0.5 + 0.5 * Math.sin(elapsed * 1.1);
+      state.pulse = breathe;
+      const flash = state.flash;
+
+      material.emissiveIntensity = 0.3 + breathe * 0.1 + flash * 2.2;
+      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.4 + flash, 0, 1));
+
+      const size = 1 + breathe * 0.018 + flash * 0.12;
+      mesh.scale.setScalar(baseScale * size);
+
+      haloMaterial.opacity = 0.11 + breathe * 0.04 + flash * 0.34;
+      halo.scale.setScalar(1.8 + breathe * 0.08 + flash * 0.7);
+      coreMaterial.opacity = 0.24 + breathe * 0.08 + flash * 0.4;
+      flareMaterial.opacity = 0.1 + breathe * 0.04 + flash * 0.36;
+      flare.scale.setScalar(2.1 + breathe * 0.12 + flash * 1.0);
+
+      ringMaterial.opacity = 0.06 + state.hover * 0.3 + flash * 0.16;
+      ring.scale.setScalar(1 + state.hover * 0.05 + breathe * 0.01);
+      ring.quaternion.copy(camera.quaternion);
+
+      light.intensity = 0.55 + breathe * 0.25 + flash * 4.2;
+      light.distance = 10 + flash * 6;
+
+      sparkMaterial.uniforms.uTime.value = elapsed;
+      sparkMaterial.uniforms.uScale.value =
+        (camera.userData.viewScale ?? 900) * 1.0;
+
+      group.updateMatrixWorld();
+    },
+    setHovered(value) {
+      options.hovered = Boolean(value);
     },
     setEgg(value) {
-      material.uniforms.uEgg.value = value;
+      state.egg = clamp(value, 0, 1);
+    },
+    flash(strength = 1) {
+      state.flash = Math.min(2.2, state.flash + strength);
     },
     dispose() {
       geometry.dispose();
-      hitGeometry.dispose();
       material.dispose();
+      coreMaterial.map?.dispose();
+      coreMaterial.dispose();
+      haloMaterial.map?.dispose();
+      haloMaterial.dispose();
+      flareTexture.dispose();
+      flareMaterial.dispose();
+      hitGeometry.dispose();
       hitMaterial.dispose();
-      glowTexture.dispose();
-      glowMaterial.dispose();
+      ringGeometry.dispose();
+      ringMaterial.dispose();
+      sparkGeometry.dispose();
+      sparkMaterial.dispose();
     },
   };
 }

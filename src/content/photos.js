@@ -1,18 +1,20 @@
 import { config } from '../config.js';
+import photoSources from 'virtual:photo-sources';
 
 /**
- * Photos are auto-discovered so that personalisation stays a "drop files in
- * a folder" job. `?inline` keeps the single-file build self contained, which
- * matters for the offline deliverable and for hosts without an assets folder.
+ * 照片清单（V3）
+ * ---------------------------------------------------------------------
+ * 常规云端版本：照片是独立静态资源，启动时只取 320px 缩略图，
+ * 点亮圣诞树后再按需加载 800px 原图。standalone 构建时由 Vite 插件
+ * 换成 ?inline，单文件里仍然自包含。
  */
-const modules = import.meta.glob('../assets/photos/*.{jpg,jpeg,png,webp}', {
-  eager: true,
-  query: '?inline',
-  import: 'default',
-});
 
 function fileName(path) {
   return path.split('/').pop() || path;
+}
+
+function baseName(path) {
+  return fileName(path).replace(/\.[a-z0-9]+$/i, '');
 }
 
 function placeholder(index) {
@@ -63,15 +65,25 @@ function placeholder(index) {
 }
 
 export function buildPhotoList() {
-  const sorted = Object.entries(modules).sort(([a], [b]) => a.localeCompare(b, 'en'));
+  const entries = Object.entries(photoSources);
+  const thumbs = new Map();
+  for (const [path, src] of entries) {
+    if (path.includes('/thumbs/')) thumbs.set(fileName(path), src);
+  }
+  const fulls = entries
+    .filter(([path]) => !path.includes('/thumbs/'))
+    .sort(([a], [b]) => a.localeCompare(b, 'en'));
 
-  if (sorted.length === 0) {
+  if (fulls.length === 0) {
     return Array.from({ length: Math.min(8, config.photos.length || 6) }, (_, index) => {
       const caption = config.photos[index] || {};
       return {
+        id: `placeholder-${index + 1}`,
         src: placeholder(index),
+        thumb: null,
         file: `placeholder-${index + 1}.jpg`,
         index,
+        aspect: caption.aspect ?? 0.8,
         title: caption.title || `${config.defaultPhotoTitle} ${index + 1}`,
         date: caption.date || '',
         note: caption.note || '把照片放进 src/assets/photos，它就会挂到这里。',
@@ -79,12 +91,16 @@ export function buildPhotoList() {
     });
   }
 
-  return sorted.map(([path, src], index) => {
+  return fulls.map(([path, src], index) => {
     const caption = config.photos[index] || {};
+    const base = baseName(path);
     return {
+      id: caption.id || base,
       src,
+      thumb: thumbs.get(fileName(path)) || null,
       file: fileName(path),
       index,
+      aspect: caption.aspect ?? 0.8,
       title: caption.title || `${config.defaultPhotoTitle} ${String(index + 1).padStart(2, '0')}`,
       date: caption.date || '',
       note: caption.note || '',

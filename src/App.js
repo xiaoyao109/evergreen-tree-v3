@@ -15,12 +15,15 @@ import { createSnow } from './world/Snow.js';
 import { createSky } from './world/Sky.js';
 import { createGround } from './world/Ground.js';
 import { createWinterScene } from './world/WinterScene.js';
-import { EasterEgg } from './world/EasterEgg.js';
+import { createEasterEgg } from './world/EasterEgg.js';
+import { createMagicFlow } from './effects/MagicFlow.js';
+import { presetFor } from './world/ribbonLayout.js';
+import { TREE } from './world/treeShape.js';
 import { UI } from './ui/UI.js';
 import { Chimes } from './audio/Chimes.js';
 import { clamp } from './utils/math.js';
 
-const DEFAULT_HINT = '拖动旋转 · 轻触照片 · 点亮树顶的星';
+const DEFAULT_HINT = '拖动旋转 · 点亮树顶的星';
 
 function webglAvailable() {
   try {
@@ -42,11 +45,13 @@ export class App {
     this.params = new URLSearchParams(window.location.search);
     this.forcedQuality = this.params.get('quality');
     this.forceFallback = this.params.get('fallback') === '1';
+    this.treeScheme = this.params.get('tree') === 'card' ? 'card' : 'needle';
+    this.haloMode = this.params.get('ring') === '1';
 
     this.errors = [];
     this.photoLoaded = 0;
     this.ready = false;
-    this.mode = 'boot';
+    this.focusIndex = -1;
     this.timeScale = 1;
     this.elapsed = 0;
     this.realElapsed = 0;
@@ -63,6 +68,7 @@ export class App {
     this.raycaster = new THREE.Raycaster();
     this.ndc = new THREE.Vector2();
     this.tmpVec = new THREE.Vector3();
+    this.tmpVecB = new THREE.Vector3();
 
     this.abort = new AbortController();
     this.onWindowError = (event) => {
@@ -83,13 +89,29 @@ export class App {
     }
   }
 
+  get mode() {
+    if (!this.ready) return this.bootMode || 'boot';
+    if (this.focusIndex >= 0) return 'focus';
+    if (this.egg && this.egg.act !== 'sealed') return 'egg';
+    return 'idle';
+  }
+
+  get act() {
+    return this.egg?.act ?? 'boot';
+  }
+
   showFallback(error) {
     const ui = new UI();
     ui.showFallback();
     ui.finishLoading();
     if (error) console.error('[evergreen]', error);
-    this.mode = 'fallback';
-    window.__evergreen = { ready: false, mode: 'fallback', stats: () => ({ error: String(error || 'WebGL unavailable') }) };
+    this.bootMode = 'fallback';
+    window.__evergreen = {
+      ready: false,
+      mode: 'fallback',
+      act: 'fallback',
+      stats: () => ({ error: String(error || 'WebGL unavailable') }),
+    };
   }
 
   init() {
@@ -120,7 +142,7 @@ export class App {
     this.renderer.setSize(width, height, false);
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2('#0a2024', 0.028);
+    this.scene.fog = new THREE.FogExp2('#0a2024', 0.032);
     this.scene.background = new THREE.Color(config.theme.ink);
     this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
 
@@ -141,6 +163,7 @@ export class App {
       onLevelChange: (level) => {
         this.post.setQuality(level);
         this.applySnowDensity(level);
+        this.applyNeedleDensity(level);
         this.resizePending = true;
       },
     });
@@ -151,7 +174,7 @@ export class App {
       onClosePhoto: () => this.closeFocus(),
       onCloseEgg: () => this.exitEgg(),
       onToggleSound: () => this.toggleSound(),
-      onStarKey: () => this.enterEgg(),
+      onStarKey: () => this.illuminate(),
     });
     this.ui.setSound(Boolean(config.options.sound));
     this.ui.setStarKeyVisible(false);
@@ -159,33 +182,24 @@ export class App {
     this.chimes = new Chimes();
     this.chimes.setEnabled(Boolean(config.options.sound));
 
-    this.egg = new EasterEgg({
+    this.egg = createEasterEgg({
       star: this.star,
       ribbon: this.ribbon,
-      snow: this.snow,
+      tree: this.tree,
+      decor: this.decor,
+      magic: this.magic,
       cameraRig: this.cameraRig,
       ui: this.ui,
-      chimes: this.chimes,
-      onEnter: () => {
-        this.mode = 'egg';
-        this.idleTime = 0;
-        this.ui.setFocusModeUI(true);
-        this.canvas.classList.remove('is-pointing');
-      },
-      onExit: () => {
-        this.mode = 'idle';
-        this.ui.setFocusModeUI(false);
-        this.ui.setHint(DEFAULT_HINT);
-        if (this.reduceMotion) this.snow?.setRate(0.3);
-      },
+      chime: this.chimes,
+      reducedMotion: this.reduceMotion,
     });
 
     this.input = new Input(this.canvas, {
       onDrag: (dx, dy) => {
-        if (this.mode === 'idle') this.cameraRig.drag(dx, dy);
+        if (this.focusIndex < 0) this.cameraRig.drag(dx, dy);
       },
       onZoom: (delta) => {
-        if (this.mode === 'idle') this.cameraRig.zoomBy(delta);
+        if (this.focusIndex < 0) this.cameraRig.zoomBy(delta);
       },
       onTap: (x, y) => this.handleTap(x, y),
       onPointerMove: (nx, ny, cx, cy, type) => this.handlePointerMove(nx, ny, cx, cy, type),
@@ -198,6 +212,7 @@ export class App {
     this.bindWindowEvents();
     this.resize();
     this.applySnowDensity(this.quality.level);
+    this.applyNeedleDensity(this.quality.level);
     this.ui.buildA11y(this.photos, (index) => this.focusPhoto(index));
 
     this.cameraRig.update(0.016, 0);
@@ -217,40 +232,53 @@ export class App {
   }
 
   setupLights() {
-    this.hemi = new THREE.HemisphereLight('#9fcfc2', '#06161a', 0.7);
+    this.hemi = new THREE.HemisphereLight('#9fcfc2', '#06161a', 0.85);
     this.scene.add(this.hemi);
 
-    this.keyLight = new THREE.DirectionalLight('#d3e7de', 1.35);
+    this.keyLight = new THREE.DirectionalLight('#e0d2bc', 1.85);
     this.keyLight.position.set(-4.5, 9, 6);
     this.scene.add(this.keyLight);
 
-    this.treeGlow = new THREE.PointLight('#ffb877', 26, 14, 2);
-    this.treeGlow.position.set(0, 3.6, 1.2);
+    this.treeGlow = new THREE.PointLight('#ffb877', 9, 12, 2);
+    this.treeGlow.position.set(0, 3.4, 2.7);
     this.scene.add(this.treeGlow);
 
-    this.rimLight = new THREE.PointLight('#7fd0c0', 10, 14, 2);
+    // 正面暖补光：让最近的针叶有一点透光，避免整棵树变成黑剪影
+    this.fillLight = new THREE.PointLight('#ffcf9a', 3.2, 13, 2);
+    this.fillLight.position.set(3.6, 2.2, 6.2);
+    this.scene.add(this.fillLight);
+
+    this.rimLight = new THREE.PointLight('#7fd0c0', 9, 14, 2);
     this.rimLight.position.set(-5.5, 4.2, -6);
     this.scene.add(this.rimLight);
   }
 
   setupWorld() {
     const level = this.initialLevel;
-    const density = level === 3 ? 0.75 : level === 2 ? 0.9 : 1.05;
+    const needleDensity = level === 3 ? 0.48 : level === 2 ? 0.74 : 1;
+    const needleCount = this.mobile ? 54000 : 90000;
 
     this.photos = buildPhotoList();
 
-    this.tree = createTree({ density });
+    this.tree = createTree({
+      scheme: this.treeScheme,
+      density: needleDensity,
+      needleCount,
+      seed: 20261225,
+    });
     this.scene.add(this.tree.group);
 
     this.decor = createDecor(this.tree);
     this.scene.add(this.decor.group);
 
-    this.star = createStar();
+    this.star = createStar({ touch: this.mobile });
     this.scene.add(this.star.group);
 
+    const width = Math.max(1, this.stage.clientWidth);
+    const height = Math.max(1, this.stage.clientHeight);
     this.ribbon = createRibbon(this.photos, {
+      preset: presetFor(width, height),
       anisotropy: this.renderer.capabilities.getMaxAnisotropy(),
-      compact: this.mobile,
       onPhotoReady: () => {
         this.photoLoaded += 1;
       },
@@ -258,7 +286,6 @@ export class App {
         this.errors.push(`photo ${index + 1} failed to decode`);
       },
     });
-    this.ribbon.setViewport(this.stage.clientWidth, this.stage.clientHeight);
     this.scene.add(this.ribbon.group);
 
     const snowQuality = level === 3 ? 0.55 : level === 2 ? 0.8 : 1;
@@ -278,17 +305,35 @@ export class App {
     this.scene.add(this.ground.group);
 
     this.winter = createWinterScene();
-    this.winter.setViewport(this.stage.clientWidth, this.stage.clientHeight);
+    this.winter.setViewport(width, height);
     this.scene.add(this.winter.group);
+
+    this.magic = createMagicFlow({
+      topY: TREE.baseY + TREE.height + 0.52,
+      baseY: 0.55,
+      height: TREE.height,
+      touch: this.mobile,
+    });
+    this.magic.group.visible = false;
+    this.scene.add(this.magic.group);
 
     this.environment = createEnvironment(this.renderer);
     this.decor.setEnvironment(this.environment.texture);
     this.ribbon.setEnvironment(this.environment.texture);
+    this.star.material.envMap = this.environment.texture;
+    this.star.material.needsUpdate = true;
+
+    if (this.haloMode) this.ribbon.setHaloMode(true);
   }
 
   applySnowDensity(level) {
     if (!this.snow) return;
     this.snow.setDensity(level === 3 ? 0.55 : level === 2 ? 0.8 : 1);
+  }
+
+  applyNeedleDensity(level) {
+    if (!this.tree || this.tree.scheme !== 'needle') return;
+    this.tree.setNeedleRatio(level === 3 ? 0.48 : level === 2 ? 0.74 : 1);
   }
 
   bindWindowEvents() {
@@ -303,10 +348,9 @@ export class App {
     window.addEventListener(
       'keydown',
       (event) => {
-        if (event.key === 'Escape') {
-          if (this.mode === 'egg') this.exitEgg();
-          else if (this.mode === 'focus') this.closeFocus();
-        }
+        if (event.key !== 'Escape') return;
+        if (this.focusIndex >= 0) this.closeFocus();
+        else if (this.egg && this.egg.act !== 'sealed') this.exitEgg();
       },
       { signal },
     );
@@ -362,13 +406,18 @@ export class App {
     const height = Math.max(1, this.stage.clientHeight);
     this.lastWidth = width;
     this.lastHeight = height;
-    this.renderer.setPixelRatio(this.quality ? this.quality.dpr : Math.min(window.devicePixelRatio || 1, this.dprCap));
+    this.renderer.setPixelRatio(
+      this.quality ? this.quality.dpr : Math.min(window.devicePixelRatio || 1, this.dprCap),
+    );
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.cameraRig.setAspect(width / height);
     this.post.setSize(width, height);
-    this.ribbon?.setViewport(width, height);
+    if (this.ribbon) {
+      const preset = presetFor(width, height);
+      if (this.ribbon.state.preset !== preset) this.ribbon.relayout(preset);
+    }
     this.winter?.setViewport(width, height);
     shared.pixelRatio.value = this.renderer.getPixelRatio();
     this.resizePending = false;
@@ -405,49 +454,51 @@ export class App {
     this.rafId = 0;
   }
 
+  viewScale() {
+    const fov = THREE.MathUtils.degToRad(this.camera.fov);
+    return this.renderer.domElement.height / (2 * Math.tan(fov / 2));
+  }
+
   renderTick(dt, real) {
     if (this.needsResize()) this.resize();
 
     this.stepWorld(dt);
 
-    if (this.hoverDirty && this.mode !== 'egg') this.updateHover();
+    if (this.hoverDirty && this.focusIndex < 0) this.updateHover();
 
     this.renderer.info.reset();
     this.post.render(real);
     this.captureInfo();
 
-    if (this.ready && this.adaptive && !this.egg.active && this.timeScale > 0) this.quality.tick(real);
+    if (this.ready && this.adaptive && !this.egg.busy && this.timeScale > 0) {
+      this.quality.tick(real);
+    }
   }
 
   stepWorld(dt) {
     this.cameraRig.update(dt, this.elapsed);
-    this.egg.update(dt);
+    const scale = this.viewScale();
 
-    if (!this.egg.active && this.egg.strength < 0.03) {
-      this.idleTime += dt;
-      const invitation = this.reduceMotion ? 0 : this.idleTime > 18 ? 0.12 : 0.035;
-      this.star.pulse = invitation + Math.sin(this.realElapsed * 1.3) * invitation * 0.55;
-    }
-
-    shared.starPower.value = 0.8 + this.egg.strength * 1.5 + this.star.pulse * 0.25;
-
-    this.star.update(this.camera);
-    this.decor.update(this.camera, this.renderer.domElement.height, this.egg.strength);
+    this.egg.update(dt, this.elapsed, scale);
+    this.camera.userData.viewScale = scale;
+    this.star.update(this.camera, this.elapsed, dt);
+    this.decor.update(this.camera, this.renderer.domElement.height, this.egg.open ? 0.7 : 0);
     this.ribbon.update(dt, this.elapsed, this.camera);
     this.snow.update(dt, this.camera, this.renderer.domElement.height, 1);
     this.winter.update(dt, this.elapsed);
 
-    if (this.mode === 'focus' && this.ribbon.focusedIndex >= 0) {
-      const card = this.photoScreenRect(this.ribbon.focusedIndex);
-      if (card) {
-        this.post.setFocus(true, card.cx, card.cy, card.hx, card.hy);
-      } else {
-        this.post.setFocus(false);
-      }
+    if (this.focusIndex >= 0) {
+      const card = this.photoScreenRect(this.focusIndex);
+      if (card) this.post.setFocus(true, card.cx, card.cy, card.hx, card.hy);
+      else this.post.setFocus(false);
     } else {
       this.post.setFocus(false);
     }
     this.post.updateFocus(dt);
+
+    if (document.body.dataset.act !== this.egg.act) {
+      document.body.dataset.act = this.egg.act;
+    }
   }
 
   /**
@@ -456,7 +507,7 @@ export class App {
    */
   advance(seconds) {
     if (this.needsResize()) this.resize();
-    const total = clamp(Number(seconds) || 0, 0, 14);
+    const total = clamp(Number(seconds) || 0, 0, 16);
     const step = 1 / 60;
     let cursor = 0;
     while (cursor < total) {
@@ -498,6 +549,7 @@ export class App {
     this.hoverDirty = false;
     this.cameraRig.setPointer(0, 0);
     this.ribbon.setHover(-1);
+    this.star.setHovered(false);
     this.canvas.classList.remove('is-pointing');
   }
 
@@ -505,14 +557,15 @@ export class App {
     this.hoverDirty = false;
     if (!this.pointerInside) return;
     const hit = this.pick(this.lastPointer.x, this.lastPointer.y);
-    if (hit) {
+    this.star.setHovered(hit?.type === 'star');
+    if (hit?.type === 'photo') {
       this.canvas.classList.add('is-pointing');
-      if (hit.type === 'photo') this.ribbon.setHover(hit.index);
-      else this.ribbon.setHover(-1);
+      this.ribbon.setHover(hit.index);
     } else {
-      this.canvas.classList.remove('is-pointing');
+      this.canvas.classList.add('is-pointing');
       this.ribbon.setHover(-1);
     }
+    if (!hit) this.canvas.classList.remove('is-pointing');
   }
 
   pick(clientX, clientY) {
@@ -525,7 +578,10 @@ export class App {
     this.raycaster.setFromCamera(this.ndc, this.camera);
     this.scene.updateMatrixWorld(true);
 
-    const candidates = [...this.ribbon.hits, this.star.hit];
+    const candidates = [
+      ...this.ribbon.items.filter((item) => item.reveal > 0.72).map((item) => item.hit),
+      this.star.hit,
+    ];
     const intersections = this.raycaster.intersectObjects(candidates, false);
     for (const intersection of intersections) {
       const object = intersection.object;
@@ -549,86 +605,121 @@ export class App {
 
   handleTap(clientX, clientY) {
     if (!this.ready) return;
-    if (this.mode === 'egg') {
-      this.exitEgg();
-      return;
-    }
 
     const hit = this.pick(clientX, clientY);
     if (hit?.type === 'star') {
-      this.enterEgg();
+      this.toggleStar();
       return;
     }
     if (hit?.type === 'photo') {
       this.focusPhoto(hit.index);
       return;
     }
-    if (this.mode === 'focus') this.closeFocus();
+    if (this.focusIndex >= 0) this.closeFocus();
+  }
+
+  toggleStar() {
+    if (!this.ready) return;
+    if (this.egg.act === 'sealed') {
+      if (this.haloMode) this.ribbon.setHaloMode(true);
+      this.egg.trigger();
+      this.idleTime = 0;
+      return;
+    }
+    if (this.egg.act === 'open' || this.egg.act === 'revealing') {
+      this.exitEgg();
+    }
+  }
+
+  /** 无障碍入口：只负责点亮，不会把已经展开的回忆收起。 */
+  illuminate() {
+    if (!this.ready) return;
+    if (this.egg.act === 'sealed') {
+      if (this.haloMode) this.ribbon.setHaloMode(true);
+      this.egg.trigger();
+      this.idleTime = 0;
+    }
   }
 
   focusPhoto(index) {
     if (!this.ready) return;
-    if (this.mode === 'egg') {
-      this.egg.exit();
-      this.mode = 'idle';
-      this.ui.setFocusModeUI(false);
+    const item = this.ribbon?.items[index];
+    if (!item || item.reveal < 0.72 || !item.loaded) return;
+
+    if (this.focusIndex >= 0) {
+      this.ribbon.setFocus(-1);
+      this.ui.closeCaption();
     }
 
-    const pose = this.ribbon.getPhotoPose(index);
+    const pose = this.getPhotoPose(index);
     if (!pose) return;
 
     const mobile = this.cameraRig.isMobile;
     const landscape = this.cameraRig.isLandscape;
-    const distance = landscape ? 4.8 : mobile ? 4.9 : 3.9;
-    const lift = landscape ? 0.24 : 0.42;
+    const aspect = item.width / item.height;
+    const base = landscape ? 4.4 : mobile ? 3.85 : 3.4;
+    const distance = base * clamp(1.05 / Math.max(0.62, aspect), 0.82, 1.32);
+    const lift = landscape ? 0.24 : 0.4;
     const lifted = pose.position.clone().addScaledVector(pose.normal, lift);
-    lifted.y += 0.12;
+    lifted.y += 0.1;
     const camPos = lifted.clone().addScaledVector(pose.normal, distance);
-    camPos.y += mobile ? 0.12 : 0.1;
+    camPos.y += mobile ? 0.1 : 0.08;
     const target = lifted.clone();
-    target.y -= mobile ? 0.3 : 0.03;
+    target.y -= mobile ? 0.52 : 0.02;
 
     this.cameraRig.setOverride(camPos, target);
-    this.ribbon.focus(index);
+    this.ribbon.setFocus(index);
     this.ui.openCaption(pose, this.photos.length);
     this.ui.setFocusModeUI(true);
     this.stage.classList.add('is-focus');
-    this.mode = 'focus';
+    this.focusIndex = index;
     this.chimes.photo();
     this.canvas.classList.remove('is-pointing');
     this.ribbon.setHover(-1);
   }
 
+  getPhotoPose(index) {
+    const item = this.ribbon?.items[index];
+    if (!item) return null;
+    const photo = this.photos[index];
+    const normal = new THREE.Vector3();
+    item.group.getWorldDirection(normal);
+    if (normal.lengthSq() < 1e-6) normal.set(0, 0, 1);
+    normal.normalize();
+    return {
+      index,
+      position: item.group.position.clone(),
+      normal,
+      title: photo?.title || config.defaultPhotoTitle,
+      date: photo?.date || '',
+      note: photo?.note || '',
+      width: item.width,
+      height: item.height,
+    };
+  }
+
   closeFocus() {
-    if (this.mode !== 'focus') return;
-    this.ribbon.clearFocus();
+    if (this.focusIndex < 0) return;
+    this.ribbon.setFocus(-1);
     this.ui.closeCaption();
     this.ui.setFocusModeUI(false);
     this.stage.classList.remove('is-focus');
     this.cameraRig.clearOverride();
-    this.mode = 'idle';
+    this.focusIndex = -1;
     this.idleTime = 0;
     this.chimes.click();
-  }
-
-  enterEgg() {
-    if (!this.ready) return;
-    if (this.mode === 'focus') {
-      this.ribbon.clearFocus();
-      this.ui.closeCaption();
-      this.ui.setFocusModeUI(false);
-      this.cameraRig.clearOverride();
+    if (this.egg && this.egg.act !== 'sealed') {
+      this.cameraRig.radiusGoal = Math.min(19.5, this.cameraRig.baseRadius * 1.07);
+      this.cameraRig.phiGoal = this.cameraRig.basePhi + 0.015;
     }
-    this.stage.classList.remove('is-focus');
-    this.mode = 'egg';
-    this.egg.enter();
   }
 
   exitEgg() {
-    if (!this.egg || !this.egg.active) return;
-    this.egg.exit();
-    this.mode = 'idle';
+    if (!this.egg || this.egg.act === 'sealed') return;
+    if (this.focusIndex >= 0) this.closeFocus();
+    this.egg.close();
     this.idleTime = 0;
+    this.ribbon.setHaloMode(false);
   }
 
   toggleSound() {
@@ -649,7 +740,16 @@ export class App {
     return {
       x: rect.left + (this.tmpVec.x * 0.5 + 0.5) * rect.width,
       y: rect.top + (-this.tmpVec.y * 0.5 + 0.5) * rect.height,
-      visible: this.tmpVec.z < 1 && item.group.visible && item.group.scale.x > 0.1,
+      visible:
+        this.tmpVec.z < 1 &&
+        item.group.visible &&
+        item.group.scale.x > 0.1 &&
+        item.reveal > 0.72 &&
+        item.opacity > 0.2,
+      reveal: item.reveal,
+      opacity: item.opacity,
+      width: item.width,
+      height: item.height,
     };
   }
 
@@ -661,11 +761,13 @@ export class App {
     if (rect.width < 1 || rect.height < 1) return null;
     this.scene.updateMatrixWorld(true);
     this.camera.updateMatrixWorld();
+    const hw = item.width * 0.56;
+    const hh = item.height * 0.6;
     const corners = [
-      [-0.55, -0.68],
-      [0.55, -0.68],
-      [0.55, 0.68],
-      [-0.55, 0.68],
+      [-hw, -hh],
+      [hw, -hh],
+      [hw, hh],
+      [-hw, hh],
     ];
     let minX = Infinity;
     let minY = Infinity;
@@ -694,8 +796,6 @@ export class App {
     await this.waitForPhotos();
     this.ui.setLoading(1);
     this.ready = true;
-    this.mode = 'idle';
-    this.photoLoaded = this.photos.length;
     this.ui.finishLoading();
     this.ui.setStarKeyVisible(true);
     this.ui.setHint(DEFAULT_HINT);
@@ -717,7 +817,7 @@ export class App {
     }
   }
 
-  waitForPhotos(timeout = 12000) {
+  waitForPhotos(timeout = 15000) {
     return new Promise((resolve) => {
       const start = performance.now();
       const check = () => {
@@ -727,7 +827,7 @@ export class App {
           resolve();
           return;
         }
-        setTimeout(check, 90);
+        setTimeout(check, 80);
       };
       check();
     });
@@ -738,6 +838,7 @@ export class App {
     return {
       ready: this.ready,
       mode: this.mode,
+      act: this.act,
       fps: Number(this.fps.toFixed(1)),
       drawCalls: info.drawCalls ?? 0,
       triangles: info.triangles ?? 0,
@@ -750,6 +851,11 @@ export class App {
       size: [this.renderer?.domElement.width ?? 0, this.renderer?.domElement.height ?? 0],
       photos: this.photos?.length ?? 0,
       loaded: this.photoLoaded,
+      visiblePhotos: this.ribbon?.visibleCount ?? 0,
+      revealed: this.ribbon?.revealed ?? false,
+      needles: this.tree?.needleCount ?? 0,
+      treeScheme: this.tree?.scheme ?? '',
+      halo: Boolean(this.haloMode),
       quality: this.quality?.level ?? 0,
       errors: this.errors.slice(),
       heapMB:
@@ -769,10 +875,17 @@ export class App {
       get mode() {
         return app.mode;
       },
+      get act() {
+        return app.act;
+      },
+      get focusIndex() {
+        return app.focusIndex;
+      },
       stats: () => app.stats(),
       focusPhoto: (index) => app.focusPhoto(index),
       closeFocus: () => app.closeFocus(),
-      triggerStar: () => app.enterEgg(),
+      triggerStar: () => app.toggleStar(),
+      enterEgg: () => app.illuminate(),
       exitEgg: () => app.exitEgg(),
       photoScreenPosition: (index) => app.photoScreenPosition(index),
       setQuality: (level) => {
@@ -790,6 +903,10 @@ export class App {
       },
       advance: (seconds) => app.advance(seconds),
       hoverPhoto: (index) => app.ribbon.setHover(index),
+      setHalo: (on) => {
+        app.haloMode = Boolean(on);
+        app.ribbon.setHaloMode(app.haloMode);
+      },
       resetCamera: () => {
         app.cameraRig.clearOverride();
         app.cameraRig.thetaGoal = 0.22;
@@ -810,6 +927,7 @@ export class App {
     this.tree?.dispose();
     this.decor?.dispose();
     this.star?.dispose();
+    this.magic?.dispose();
     this.snow?.dispose();
     this.sky?.dispose();
     this.ground?.dispose();

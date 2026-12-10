@@ -147,6 +147,12 @@ export class UI {
     this.el.foot.style.opacity = focused ? '0' : '';
     this.el.hint.style.opacity = focused ? '0' : '';
     this.el.starKey.style.display = focused ? 'none' : '';
+    // 焦点模式里片尾面板必须让位：它和照片说明都在左侧，
+    // 否则「回到树下」会盖住「回到树前」，真实点击会被拦截。
+    const eggOpen = this.el.egg.classList.contains('is-open');
+    this.el.egg.style.opacity = focused ? '0' : '';
+    this.el.egg.style.pointerEvents = focused ? 'none' : '';
+    this.el.egg.inert = focused ? true : !eggOpen;
   }
 
   destroy() {

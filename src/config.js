@@ -16,14 +16,14 @@ export const config = {
 
   // 照片标题 / 日期 / 一句话。按片名顺序对应 src/assets/photos 里的照片。
   photos: [
-    { title: '十二月的窗', date: '2026 · 12 · 03', note: '窗上起了雾，屋里刚好有一盏灯。' },
-    { title: '第一场雪', date: '2026 · 12 · 08', note: '雪落下来的时候，整条街都安静了。' },
-    { title: '热可可', date: '2026 · 12 · 12', note: '你说冬天最适合捧着一杯热的东西。' },
-    { title: '旧唱片', date: '2026 · 12 · 16', note: '同一首歌，今年听起来不太一样。' },
-    { title: '晚归的路', date: '2026 · 12 · 19', note: '灯把影子拉得很长，像一条回家的丝带。' },
-    { title: '树下的礼物', date: '2026 · 12 · 21', note: '包装纸有点皱，但心意是平整的。' },
-    { title: '厨房里的光', date: '2026 · 12 · 23', note: '烤箱亮着，冬天就有了具体的形状。' },
-    { title: '平安夜', date: '2026 · 12 · 24', note: '愿这一夜的光，留到很远的以后。' },
+    { id: 'winter-window', aspect: 0.8, title: '十二月的窗', date: '2026 · 12 · 03', note: '窗上起了雾，屋里刚好有一盏灯。' },
+    { id: 'first-snow', aspect: 0.8, title: '第一场雪', date: '2026 · 12 · 08', note: '雪落下来的时候，整条街都安静了。' },
+    { id: 'hot-cocoa', aspect: 0.8, title: '热可可', date: '2026 · 12 · 12', note: '你说冬天最适合捧着一杯热的东西。' },
+    { id: 'old-record', aspect: 0.8, title: '旧唱片', date: '2026 · 12 · 16', note: '同一首歌，今年听起来不太一样。' },
+    { id: 'walk-home', aspect: 0.8, title: '晚归的路', date: '2026 · 12 · 19', note: '灯把影子拉得很长，像一条回家的丝带。' },
+    { id: 'gifts', aspect: 0.8, title: '树下的礼物', date: '2026 · 12 · 21', note: '包装纸有点皱，但心意是平整的。' },
+    { id: 'kitchen-light', aspect: 0.8, title: '厨房里的光', date: '2026 · 12 · 23', note: '烤箱亮着，冬天就有了具体的形状。' },
+    { id: 'christmas-eve', aspect: 0.8, title: '平安夜', date: '2026 · 12 · 24', note: '愿这一夜的光，留到很远的以后。' },
   ],
   defaultPhotoTitle: '被记住的一瞬',
 

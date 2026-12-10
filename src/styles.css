@@ -140,6 +140,18 @@ body {
   background: var(--line);
 }
 
+#stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 190px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(3, 9, 13, 0.58), rgba(3, 9, 13, 0));
+}
+
 .hint {
   position: absolute;
   left: 50%;
@@ -152,6 +164,7 @@ body {
   color: rgba(244, 232, 212, 0.52);
   white-space: nowrap;
   pointer-events: none;
+  text-shadow: 0 1px 10px rgba(3, 10, 14, 0.9), 0 0 24px rgba(3, 10, 14, 0.7);
   transition: opacity 2s ease;
 }
 
@@ -312,7 +325,7 @@ body {
 .egg.is-open {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .egg-rule {
@@ -371,6 +384,7 @@ body {
   font-size: 10px;
   letter-spacing: 0.22em;
   cursor: pointer;
+  pointer-events: auto;
   opacity: 0;
   transition: opacity 0.8s ease 1.15s, color 0.3s ease, border-color 0.3s ease;
 }
@@ -632,7 +646,8 @@ body {
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
-    background: linear-gradient(to top, rgba(3, 12, 17, 0.94), rgba(4, 16, 22, 0.78));
+    background: linear-gradient(to top, rgba(3, 12, 17, 0.93), rgba(4, 16, 22, 0.64));
+    backdrop-filter: blur(16px) saturate(115%);
   }
 
   .cap-title {
