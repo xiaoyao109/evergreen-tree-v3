@@ -1,0 +1,23 @@
+import './styles.css';
+import { App } from './App.js';
+
+function boot() {
+  try {
+    const app = new App();
+    if (import.meta.hot) {
+      import.meta.hot.dispose(() => app.destroy());
+    }
+  } catch (error) {
+    console.error('[evergreen] failed to start', error);
+    const fallback = document.getElementById('fallback');
+    const loading = document.getElementById('loading');
+    if (fallback) fallback.hidden = false;
+    if (loading) loading.classList.add('is-done');
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+  boot();
+}

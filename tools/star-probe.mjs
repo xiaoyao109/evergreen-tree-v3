@@ -1,0 +1,24 @@
+import { chromium } from 'playwright-core';
+import path from 'node:path';
+import { startServer } from './static-server.mjs';
+const ROOT = path.resolve(process.cwd());
+const CHROME = 'C:\\Users\\Lenovo\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe';
+const server = await startServer(path.join(ROOT, 'dist'), 4407);
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(`${server.url}/index.html?quality=high&adaptive=0`, { waitUntil: 'load' });
+await page.waitForFunction(() => window.__evergreen?.ready === true, { timeout: 45000 });
+await page.evaluate(() => { window.__evergreen.freeze(); window.__evergreen.app.stopLoop(); window.__evergreen.advance(3.2); });
+const data = await page.evaluate(() => {
+  const app = window.__evergreen.app;
+  app.camera.updateMatrixWorld();
+  app.scene.updateMatrixWorld(true);
+  const v = app.star.group.position.clone().project(app.camera);
+  const p = { x: (v.x * .5 + .5) * innerWidth, y: (-v.y * .5 + .5) * innerHeight, ndc: [v.x, v.y, v.z] };
+  const hit = app.pick(p.x, p.y);
+  const el = document.elementFromPoint(p.x, p.y);
+  return { p, hit, el: el ? { id: el.id, cls: el.className, tag: el.tagName } : null, mode: app.mode, camera: app.camera.position.toArray(), star: app.star.group.position.toArray() };
+});
+console.log(JSON.stringify(data, null, 2));
+await browser.close();
+await server.close();

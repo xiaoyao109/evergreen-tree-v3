@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04121a" />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304121a'/%3E%3Cpath d='M32 7 L38.5 25.5 L57 32 L38.5 38.5 L32 57 L25.5 38.5 L7 32 L25.5 25.5 Z' fill='%23d9b776'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="长夜常青：一棵可旋转、可触摸的 3D 圣诞树，树上挂着一条会呼吸的照片丝带。"
+    />
+    <title>长夜常青 · Evergreen Nocturne</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="长夜常青 3D 圣诞树">
+      <canvas id="scene" aria-label="可交互的三维圣诞树"></canvas>
+      <div class="screen-grain" aria-hidden="true"></div>
+      <div class="focus-veil" id="focus-veil" aria-hidden="true"></div>
+
+      <header class="masthead" id="masthead">
+        <p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>
+        <h1 class="title">长夜常青</h1>
+        <p class="lede">一棵属于你的圣诞树</p>
+      </header>
+
+      <p class="hint" id="hint">拖动旋转 &middot; 轻触照片 &middot; 点亮树顶的星</p>
+
+      <aside class="caption" id="caption" aria-hidden="true" aria-live="polite">
+        <p class="cap-index" id="cap-index">01 / 08</p>
+        <h2 class="cap-title" id="cap-title"></h2>
+        <p class="cap-date" id="cap-date"></p>
+        <p class="cap-note" id="cap-note"></p>
+        <button class="cap-close" id="cap-close" type="button">回到树前</button>
+      </aside>
+
+      <section class="egg" id="egg" aria-hidden="true" aria-live="polite">
+        <div class="egg-rule" aria-hidden="true"></div>
+        <p class="egg-line" data-line="0"></p>
+        <p class="egg-line" data-line="1"></p>
+        <p class="egg-sign" data-line="2"></p>
+        <button class="egg-close" id="egg-close" type="button">回到树下</button>
+      </section>
+
+      <footer class="foot" id="foot">
+        <span class="foot-mark">MERRY CHRISTMAS &middot; 2026</span>
+        <button class="sound" id="sound" type="button" aria-pressed="false">
+          <span class="sound-dot" aria-hidden="true"></span>
+          <span class="sound-label">声音关闭</span>
+        </button>
+      </footer>
+
+      <div class="a11y-photos" id="a11y-photos" aria-label="照片列表"></div>
+
+      <div class="loading" id="loading" role="status" aria-live="polite">
+        <span class="loading-mark" aria-hidden="true">✦</span>
+        <p class="loading-text">正在点亮圣诞树</p>
+        <div class="loading-track" aria-hidden="true"><i id="loading-bar"></i></div>
+      </div>
+
+      <button class="star-key" id="star-key" type="button">点亮树顶的星</button>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+      <div class="fallback" id="fallback" hidden>
+        <div class="fallback-inner">
+          <p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>
+          <h1>长夜常青</h1>
+          <p>这一棵树需要 WebGL 才能生长。<br />请在支持 WebGL 的浏览器中打开，或换一台设备试试。</p>
+          <p class="fallback-note">MERRY CHRISTMAS &middot; 2026</p>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="fallback">
+          <div class="fallback-inner">
+            <h1>长夜常青</h1>
+            <p>这个页面需要启用 JavaScript 才能显示三维圣诞树。</p>
+          </div>
+        </div>
+      </noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

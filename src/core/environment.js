@@ -1,0 +1,60 @@
+import * as THREE from 'three';
+
+/**
+ * A tiny hand-built environment for reflections. Shipping a studio HDR would
+ * add megabytes and licensing noise; three emissive panels give glass and gold
+ * the highlights they need.
+ */
+export function createEnvironment(renderer) {
+  const scene = new THREE.Scene();
+  const geometries = [];
+  const materials = [];
+
+  const sphereGeometry = new THREE.SphereGeometry(18, 32, 16);
+  const sphereMaterial = new THREE.MeshBasicMaterial({
+    color: new THREE.Color('#0a2028'),
+    side: THREE.BackSide,
+  });
+  geometries.push(sphereGeometry);
+  materials.push(sphereMaterial);
+  scene.add(new THREE.Mesh(sphereGeometry, sphereMaterial));
+
+  const panelGeometry = new THREE.PlaneGeometry(8, 4);
+  geometries.push(panelGeometry);
+
+  const panels = [
+    { color: '#ffcf9a', position: [-6, 7, -4], scale: 1.4 },
+    { color: '#8fd9cf', position: [8, 3, 2], scale: 1.0 },
+    { color: '#fff2da', position: [0, 2, 10], scale: 1.2 },
+    { color: '#7a4b2a', position: [0, -2, -8], scale: 1.6 },
+  ];
+
+  for (const panel of panels) {
+    const material = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(panel.color),
+      side: THREE.DoubleSide,
+    });
+    materials.push(material);
+    const mesh = new THREE.Mesh(panelGeometry, material);
+    mesh.position.set(...panel.position);
+    mesh.lookAt(0, 2, 0);
+    mesh.scale.setScalar(panel.scale);
+    scene.add(mesh);
+  }
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileCubemapShader();
+  const target = pmrem.fromScene(scene, 0.04);
+  const texture = target.texture;
+
+  for (const geometry of geometries) geometry.dispose();
+  for (const material of materials) material.dispose();
+  pmrem.dispose();
+
+  return {
+    texture,
+    dispose() {
+      texture.dispose();
+    },
+  };
+}

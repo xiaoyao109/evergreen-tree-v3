@@ -1,0 +1,24 @@
+{
+  "name": "evergreen-nocturne",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Evergreen Nocturne - an interactive 3D Christmas tree and memory ribbon.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "single": "npm run build && node tools/build-standalone.mjs",
+    "test": "node --test tests/unit/*.test.js",
+    "shots": "node tools/shoot.mjs",
+    "e2e": "node tools/audit-tests.mjs",
+    "stability": "node tools/stability-tests.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "playwright-core": "^1.55.0"
+  }
+}
