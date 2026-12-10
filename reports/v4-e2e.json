@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-10T17:18:31.723Z",
-  "chrome": "/usr/local/bin/chromium",
+  "startedAt": "2026-12-10T17:45:01.687Z",
+  "chrome": "C:\\Users\\Lenovo\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe",
   "checks": [
     {
       "name": "桌面：12 张照片全部加载",
@@ -25,7 +25,7 @@
     {
       "name": "桌面：正面同时可见的照片不少于 4 张",
       "pass": true,
-      "detail": "visible=6"
+      "detail": "visible=5"
     },
     {
       "name": "桌面：12 张照片均可逐张进入焦点模式",
@@ -65,7 +65,7 @@
     {
       "name": "压力：draw calls 不超过 260",
       "pass": true,
-      "detail": "drawCalls=205, tri=79773, tex=54"
+      "detail": "drawCalls=205, tri=79773, tex=56"
     }
   ],
   "errors": [],
@@ -74,14 +74,14 @@
       "ready": true,
       "mode": "egg",
       "act": "open",
-      "fps": 40,
-      "drawCalls": 170,
-      "triangles": 77793,
+      "fps": 70.4,
+      "drawCalls": 163,
+      "triangles": 77397,
       "points": 3382,
       "lines": 0,
-      "geometries": 113,
-      "textures": 44,
-      "programs": 72,
+      "geometries": 112,
+      "textures": 43,
+      "programs": 75,
       "dpr": 1,
       "size": [
         900,
@@ -89,7 +89,7 @@
       ],
       "photos": 12,
       "loaded": 12,
-      "visiblePhotos": 6,
+      "visiblePhotos": 5,
       "revealed": true,
       "needles": 0,
       "treeScheme": "v4",
@@ -97,22 +97,22 @@
       "quality": 1,
       "software": true,
       "bootPhases": {
-        "start": 1951,
-        "renderer": 2838,
-        "preWorld": 2838,
-        "world": 7432,
-        "quality": 7438,
-        "loop": 15278,
-        "finishBoot": 15278
+        "start": 691,
+        "renderer": 771,
+        "preWorld": 771,
+        "world": 1013,
+        "quality": 1014,
+        "loop": 5623,
+        "finishBoot": 5624
       },
       "errors": [],
-      "heapMB": 12
+      "heapMB": 19
     },
     "mobile": {
       "ready": true,
       "mode": "egg",
       "act": "open",
-      "fps": 46.8,
+      "fps": 52.1,
       "drawCalls": 170,
       "triangles": 77793,
       "points": 3382,
@@ -135,28 +135,28 @@
       "quality": 1,
       "software": true,
       "bootPhases": {
-        "start": 710,
-        "renderer": 1121,
-        "preWorld": 1125,
-        "world": 2164,
-        "quality": 2165,
-        "loop": 11136,
-        "finishBoot": 11136
+        "start": 395,
+        "renderer": 907,
+        "preWorld": 908,
+        "world": 1383,
+        "quality": 1384,
+        "loop": 6409,
+        "finishBoot": 6409
       },
       "errors": [],
-      "heapMB": 14
+      "heapMB": 20
     },
     "stress": {
       "ready": true,
       "mode": "egg",
       "act": "open",
-      "fps": 43.4,
+      "fps": 42.4,
       "drawCalls": 205,
       "triangles": 79773,
       "points": 3382,
       "lines": 0,
       "geometries": 132,
-      "textures": 54,
+      "textures": 56,
       "programs": 72,
       "dpr": 1,
       "size": [
@@ -173,16 +173,16 @@
       "quality": 1,
       "software": true,
       "bootPhases": {
-        "start": 717,
-        "renderer": 1612,
-        "preWorld": 1612,
-        "world": 7933,
-        "quality": 7937,
-        "loop": 12758,
-        "finishBoot": 12758
+        "start": 269,
+        "renderer": 369,
+        "preWorld": 370,
+        "world": 4421,
+        "quality": 4422,
+        "loop": 5497,
+        "finishBoot": 5497
       },
       "errors": [],
-      "heapMB": 13
+      "heapMB": 14
     },
     "passed": 13,
     "total": 13
