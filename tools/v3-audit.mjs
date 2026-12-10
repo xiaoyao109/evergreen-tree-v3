@@ -37,6 +37,7 @@ async function openPage(viewport, query = '') {
     hasTouch: viewport.width < 600,
   });
   page.on('pageerror', (e) => report.errors.push(`pageerror: ${e.message}`));
+  page.setDefaultTimeout(90000);
   page.on('console', (m) => {
     if (m.type() === 'error') report.errors.push(`console: ${m.text()}`);
   });
@@ -190,8 +191,9 @@ if (mFront) {
   await mob.evaluate(() => window.__evergreen.advance(1.1));
   await mob.waitForTimeout(2800);
   const mFocus = await stats(mob);
+  const mFocusIndex = await mob.evaluate(() => window.__evergreen.focusIndex);
   await mob.screenshot({ path: path.join(ROOT, 'shots', 'v3-mobile-focus.png') });
-  check('移动端：可进入照片焦点', mFocus.mode === 'focus', `mode=${mFocus.mode}, index=${mFocus.focusIndex}`);
+  check('移动端：可进入照片焦点', mFocus.mode === 'focus' && Number.isFinite(mFocusIndex), `mode=${mFocus.mode}, index=${mFocusIndex}`);
   if (mFocus.mode === 'focus') {
     await mob.click('#cap-close');
     await mob.evaluate(() => window.__evergreen.advance(0.8));

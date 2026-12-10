@@ -120,8 +120,8 @@ export function buildRibbonLayout({ count, aspects = [], preset = 'desktop' }) {
     turns: p.turns,
     startAngle: p.startAngle,
     cardWidth: p.cardWidth,
-    revealStep: 0.135,
-    revealDuration: 0.85,
+    revealStep: 0.26,
+    revealDuration: 0.78,
     leadIn: 0.42,
   };
 }

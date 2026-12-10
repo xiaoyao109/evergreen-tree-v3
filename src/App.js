@@ -662,10 +662,12 @@ export class App {
     const lift = landscape ? 0.24 : 0.4;
     const lifted = pose.position.clone().addScaledVector(pose.normal, lift);
     lifted.y += 0.1;
+    const lowCard = clamp((2.1 - pose.position.y) / 1.1, 0, 1);
     const camPos = lifted.clone().addScaledVector(pose.normal, distance);
-    camPos.y += mobile ? 0.1 : 0.08;
+    camPos.y += (mobile ? 0.1 : 0.08) + lowCard * 0.55;
     const target = lifted.clone();
     target.y -= mobile ? 0.52 : 0.02;
+    target.y += lowCard * 0.02;
 
     this.cameraRig.setOverride(camPos, target);
     this.ribbon.setFocus(index);

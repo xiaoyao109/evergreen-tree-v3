@@ -11,9 +11,10 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "single": "npm run build:standalone && node tools/build-standalone.mjs",
     "test": "node --test tests/unit/*.test.js",
-    "shots": "node tools/shoot.mjs",
-    "e2e": "node tools/audit-tests.mjs",
-    "stability": "node tools/stability-tests.mjs"
+    "shots": "node tools/final-shots.mjs",
+    "e2e": "node tools/v3-audit.mjs",
+    "e2e:v29-legacy": "node tools/audit-tests.mjs",
+    "stability:v29-legacy": "node tools/stability-tests.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

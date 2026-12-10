@@ -229,23 +229,23 @@ export function createStar(options = {}) {
       state.pulse = breathe;
       const flash = state.flash;
 
-      material.emissiveIntensity = 0.3 + breathe * 0.1 + flash * 2.2;
-      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.4 + flash, 0, 1));
+      material.emissiveIntensity = 0.65 + breathe * 0.15 + flash * 1.2;
+      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.65 + flash, 0, 1));
 
       const size = 1 + breathe * 0.018 + flash * 0.12;
       mesh.scale.setScalar(baseScale * size);
 
-      haloMaterial.opacity = 0.11 + breathe * 0.04 + flash * 0.34;
-      halo.scale.setScalar(1.8 + breathe * 0.08 + flash * 0.7);
-      coreMaterial.opacity = 0.24 + breathe * 0.08 + flash * 0.4;
-      flareMaterial.opacity = 0.1 + breathe * 0.04 + flash * 0.36;
-      flare.scale.setScalar(2.1 + breathe * 0.12 + flash * 1.0);
+      haloMaterial.opacity = 0.18 + breathe * 0.05 + flash * 0.2;
+      halo.scale.setScalar(1.8 + breathe * 0.08 + flash * 0.42);
+      coreMaterial.opacity = 0.32 + breathe * 0.08 + flash * 0.2;
+      flareMaterial.opacity = 0.1 + breathe * 0.04 + flash * 0.22;
+      flare.scale.setScalar(2.1 + breathe * 0.12 + flash * 0.6);
 
       ringMaterial.opacity = 0.06 + state.hover * 0.3 + flash * 0.16;
       ring.scale.setScalar(1 + state.hover * 0.05 + breathe * 0.01);
       ring.quaternion.copy(camera.quaternion);
 
-      light.intensity = 0.55 + breathe * 0.25 + flash * 4.2;
+      light.intensity = 0.7 + breathe * 0.25 + flash * 3.0;
       light.distance = 10 + flash * 6;
 
       sparkMaterial.uniforms.uTime.value = elapsed;

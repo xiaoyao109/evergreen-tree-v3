@@ -1,158 +1,106 @@
-# 长夜常青 · Evergreen Nocturne
+# 长夜常青 · Evergreen Nocturne V3
 
-一棵可旋转、可触摸、可点亮的 3D 圣诞树。树上挂着一条连续的照片丝带，树顶的星是一个隐藏的照片星环。丝带与照片从首屏起就在树上，不需要先点亮星星才会出现。
+一棵可以走近看的圣诞树：真实的冷杉针叶、树顶的立体五角星、沿三维螺旋丝带逐张亮起的回忆照片，以及一段从冬夜到告白的四幕叙事。
 
-这是 `evergreen-tree` 的 v29 版本：在 v28 的树体和交互基础上，补齐了雪原、松林、暖窗木屋、路灯和树下礼物，并修正了首帧丝带卡片被误缩进树冠的问题。过程、修复记录和限制说明见 `docs/`。
+- 线上预览：https://xiaoyao109.github.io/evergreen-tree-v3/
+- 源码仓库：https://github.com/xiaoyao109/evergreen-tree-v3
+- 本地单文件：`standalone/evergreen-tree-v3.html`（双击即可离线打开）
+- 基线版本：`evergreen-tree`（v29），未改动
+- 对照版本：`vA-christmas-memory-tree`（版本 A 源码），未改动
 
-## 效果
+## 这是什么
 
-- 桌面端：雪原、远处松林、暖窗木屋、路灯与树下礼物；带呼吸节奏的灯光、首屏可见的悬浮照片丝带、星环彩蛋；宽屏星环采用左下编辑式文案，避免文字压住树基。
-- 移动端：独立相机构图、触控旋转/双指缩放、底部照片说明、可收起的星环；横屏采用左侧文案和拉伸星环。
-- 交互：拖动旋转、滚轮或双指缩放、点击照片进入焦点、点击树顶星开启彩蛋、键盘 Tab 访问照片列表、Esc 返回。
+V3 以版本 B（v29 的 `evergreen-tree`）为主基线，吸收版本 A 的针叶建模、装饰细节、真五角星、四幕揭晓、光波粒子、多比例照片、工程规范与 GitHub Pages 部署，做成一个独立的预览版本。它没有覆盖 v29 的线上产物，也没有改动版本 A 的仓库。
+
+体验分四幕：
+
+1. 初见：只有树、丝带、装饰球、星和冬夜，照片全部隐藏。
+2. 点亮：轻触树顶的星，星芒亮起，金色光流沿树体下行。
+3. 揭晓：八张照片从丝带底部开始，一张一张显形，形成螺旋长廊；最后出现片尾文案。
+4. 回忆：轻触任意照片进入焦点模式，查看标题、日期与一句话；再点树顶的星收起回忆。
 
 ## 快速开始
 
-```powershell
+```bash
 npm install
 npm run dev
 ```
 
-开发地址为 `http://127.0.0.1:5173`。
+打开终端提示的本地地址。需要 WebGL2 的现代浏览器。
 
-生产构建：
+构建网页版：
 
-```powershell
+```bash
 npm run build
-npm run preview
 ```
 
-`dist/` 是可直接部署的静态站点。Vite 的 `base` 为 `./`，可以部署在域名根目录或任意子路径。
+产物在 `dist/`，`base` 为 `./`，可以放在任意子路径。
 
-单文件版本：
+构建离线单文件：
 
-```powershell
+```bash
 npm run single
 ```
 
-会生成 `dist/standalone.html`，CSS、JS 和 8 张照片都在同一个 HTML 文件内，可以直接双击打开，也可以放到任意静态服务器。
+会先以 `INLINE_PHOTOS=1` 构建，把八张照片内联进 JS，再由 `tools/build-standalone.mjs` 把 CSS 与 JS 全部塞进一个 HTML，输出 `dist/standalone.html`。注意：这一步会覆盖 `dist/` 的网页版产物；要恢复网页版，重新执行 `npm run build`。
 
-## 替换照片
-
-把 `jpg`、`jpeg`、`png` 或 `webp` 放进：
-
-```text
-src/assets/photos/
-```
-
-文件名以 `01-`、`02-` 开头，按名称排序后自动挂到丝带上。建议使用 4:5 竖图，至少 800 × 1000；图越大，焦点模式越清晰，但构建产物也会更大。
-
-当前 8 张照片是使用图像生成工具制作的占位素材，保存为 800 × 1000、JPEG 质量 82，单张约 74–94 KB。替换时保持文件名与顺序即可，不需要修改代码。
-
-照片的标题、日期和一句话在 `src/config.js` 的 `photos` 数组中按顺序配置。照片数量多于配置项时，多出的照片使用默认标题。
-
-## 改文字和开关
-
-`src/config.js` 集中管理：
-
-- `title`、`eyebrow`、`subtitle`、`footer`、`year`
-- 星环文案 `star.lines` 和 `star.signature`
-- 主题色 `theme`
-- 交互开关 `autoRotate`、`sound`、`snow`、`photoFocus`、`easterEgg`
-- 性能上限 `maxPixelRatioDesktop`、`maxPixelRatioMobile`、`bloomScaleDesktop`、`bloomScaleMobile`、`targetFps`
-
-## 项目结构
+## 目录
 
 ```text
 src/
-  App.js                 启动、渲染循环、状态机、焦点/彩蛋编排
-  config.js              文案、主题、开关、性能上限
-  styles.css             全屏画布与 UI 样式
-  core/
-    CameraRig.js         桌面/移动/横屏三套相机参数、拖拽与缩放
-    PostFX.js            泛光、色调映射前的调色、焦点景深蒙版
-    QualityManager.js    质量档位与自适应降级
-    environment.js       环境贴图
-    shared.js            shader 共享 uniform
+  App.js                 场景接线、四幕状态、焦点与相机接管
+  config.js              树、星、丝带、灯光、雾、相机参数
+  content/photos.js      八张回忆的标题、日期、文案与图片映射
+  core/                  CameraRig、PostFX、Renderer、shared、循环
+  effects/MagicFlow.js   点星爆发、金色光流、扩散光环
+  ui/UI.js               标题、提示、片尾、照片说明、无障碍
+  utils/                 数学、纹理、DOM
   world/
-    Tree.js              树体、枝层、灯带、装饰球
-    Ribbon.js            连续酒红丝带、照片卡片、焦点姿态、星环
-    Star.js              树顶星与光晕
-    EasterEgg.js         星环彩蛋状态与镜头
-    WinterScene.js       雪原、松林、木屋、路灯、礼物、远郊暖光
-    Snow.js / Sky.js / Ground.js
-    Decor.js
-  ui/UI.js               无障碍照片列表、caption、星环面板、锁焦
-  audio/Chimes.js        程序化合成音，首次交互后才创建 AudioContext
-  utils/                 数学、程序化纹理
-  content/photos.js      照片自动发现与占位回退
+    needleTree.js        骨架 + InstancedMesh 针叶 + 内层暗枝叶 + 光波 shader
+    Star.js              挤出五角星、金属 PBR、halo/core/flare、点光
+    Ribbon.js            螺旋丝带、照片卡、逐张 reveal、焦点
+    ribbonLayout.js      螺旋布局纯函数与三套视口预设
+    EasterEgg.js         四幕时间线
+    WinterScene.js       雪原、松林、木屋、路灯、礼物、接触阴影
+    Decor.js             四类装饰球与灯串
+    Tree.js              树的装配与兼容层
 tools/
-  shoot.mjs              多终端终态截图
-  transition-seq.mjs     过渡序列截图
-  audit-tests.mjs        真实浏览器交互/部署审计
-  stability-tests.mjs    20 轮焦点/彩蛋循环与销毁检查
-  standalone-test.mjs    单文件 file:// 与 HTTP 验证
-  build-standalone.mjs   单文件构建
-  make-previews.ps1      PNG 预览压缩
-  make-comparisons.ps1   修复前后对比拼图
-  static-server.mjs      无缓存本地静态服务器
-tests/unit/              Node 原生单元测试
-docs/                    审查报告、修复清单、测试报告、限制、第三方说明
-shots/                   真实浏览器截图与 JSON 证据
+  v3-audit.mjs           17 项真实浏览器验收
+  final-shots.mjs        终版桌面 / 移动截图与性能采样
+  record-v3.mjs          关键动画录屏
+  compare-shots.mjs      A / B / V3 同视口截图
+  standalone-check.mjs   离线单文件验收
+docs/                    融合报告、参考拆解、工程评估、测试报告、回滚方案
 ```
 
-## 测试
+## 验证
 
-```powershell
-npm test
-npm run e2e
-npm run stability
-node tools/standalone-test.mjs
-node tools/shoot.mjs --prefix=final
+```bash
+node tools/v3-audit.mjs        # 四幕交互验收，输出 shots/v3-audit.json
+node tools/final-shots.mjs     # 终版截图与性能数据
+node tools/standalone-check.mjs
+node tools/preview-check.mjs   # 线上预览连通性
 ```
 
-`npm run e2e` 需要 Chrome。默认读取：
+终版结果：17 / 17 通过，无运行时错误；桌面 1440 × 900 空闲 95 draw calls、27.5 万三角形、9 万针叶、60 fps；移动端 390 × 844 揭晓态 142 draw calls、18.4 万三角形、5.4 万针叶、56 fps。
 
-```text
-C:\Users\Lenovo\AppData\Local\Google\Chrome\Application\chrome.exe
-```
+## 部署
 
-也可以用环境变量 `CHROME_PATH` 指定。无头 Chrome 需要 SwiftShader 参数才能稳定创建 WebGL 上下文；脚本已经封装。
+仓库内的 `.github/workflows/deploy.yml` 在 `main` 分支更新时执行：
 
-截图脚本使用项目的确定性调试接口 `window.__evergreen.advance(seconds)`，避免无头渲染帧率过低造成动画抽样偏差。
+1. `npm ci`
+2. `npm run build`
+3. 上传 `dist/` 为 Pages artifact
+4. 部署到 GitHub Pages
 
-## 已知限制
+GitHub Pages 的 Source 设为 GitHub Actions。首次部署需要先在仓库 Settings → Pages 中启用。
 
-- 树是风格化的常青树，不是写实针叶模型；近看能看到枝片层次的几何边缘。
-- 背景松林是低细节剪影，目的是氛围和纵深，不是写实森林；拉近看能看出分层圆锥的轮廓。
-- 照片是 AI 生成的占位素材，不是用户真实照片。
-- 无头 SwiftShader 的帧率不能代表真实 GPU；真实设备上的 FPS、发热和内存占用仍需现场验证。
-- 未在 Safari、Firefox 和真实低端手机上做逐项回归。
-- WebGL 不可用时显示静态说明页，不提供降级到的 2D 动画。
-- 单文件版本约 1.61 MB，首次打开需要下载完整 HTML；常规 `dist/` 版本把照片内联进 JS，gzip 后约 865 KB。
+## 文档
 
-## 第三方与许可
+- `docs/V3-FUSION-REPORT.md`：这次融合做了什么、为什么、结果如何
+- `docs/VISUAL-REFERENCE-ANALYSIS.md`：R01–R09 逐张拆解与 Three.js 转化
+- `docs/TECH-EVALUATION.md`：版本 A 的 TypeScript 工程取舍
+- `docs/TEST-REPORT.md`：验收、性能、兼容性与已知限制
+- `docs/ROLLBACK.md`：回滚到 v29 的完整步骤
 
-运行时代码只有 Three.js。Three.js 以 MIT 许可使用，完整许可见 `THIRD-PARTY.txt` 和 `docs/THIRD-PARTY.md`。
-
-Vite、Playwright 只用于开发和测试，不进入生产运行。照片为本项目使用图像生成工具产生的占位素材，替换为用户照片前请确认拥有相应使用权。
-
-## 审查结论
-
-阻塞性缺陷为零，严重问题为零，核心交互和部署路径已通过真实浏览器验证：
-
-- 单元测试 12 / 12。
-- 浏览器交互与部署审计 56 / 56。
-- 稳定性与资源释放 8 / 8。
-- 单文件 `file://` 与 HTTP 8 / 8。
-- 最终场景稳定值：122 draw calls、78,183 triangles、3,411 points、64 geometries、37 textures、58 programs。
-
-详细证据和剩余限制见：
-
-- `docs/AUDIT-REPORT.md`
-- `docs/FIX-LIST.md`
-- `docs/TEST-REPORT.md`
-- `docs/LIMITATIONS.md`
-- `docs/THIRD-PARTY.md`
-- `docs/assets/comparison-*.jpg`
-- `docs/assets/comparison-v28-v29-desktop.jpg`
-- `docs/assets/comparison-v28-v29-mobile.jpg`
+`docs/AUDIT-REPORT.md`、`docs/FIX-LIST.md`、`docs/LIMITATIONS.md` 是 v29 时期的历史记录，保留作对照；其中“首屏必须展示照片”等结论已被 V3 的“点星揭晓”覆盖，不再作为 V3 的验收标准。
