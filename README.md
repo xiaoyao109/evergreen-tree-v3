@@ -2,7 +2,7 @@
 
 一棵可以走近看的圣诞树：饱满的冷杉树冠、树顶的五角星、沿三维丝带逐张亮起的 12 张回忆照片，以及从冬夜到告白的四幕叙事。
 
-- V4 预览：（部署后填入）
+- V4 预览：https://xiaoyao109.github.io/evergreen-tree-v4/
 - V3 预览：https://xiaoyao109.github.io/evergreen-tree-v3/
 - V3 仓库：https://github.com/xiaoyao109/evergreen-tree-v3
 - V3 基线提交：`6d6f68a`，标签 `v3-final`
