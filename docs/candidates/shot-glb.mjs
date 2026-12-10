@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+const ROOT='/home/user/v4src';
+const MIME={'.html':'text/html','.js':'text/javascript','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg'};
+const server=http.createServer((req,res)=>{const u=decodeURIComponent((req.url||'/').split('?')[0]); const f=path.join(ROOT,u); if(!fs.existsSync(f)){res.writeHead(404);res.end();return;} res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(4499,'127.0.0.1',r));
+const browser=await chromium.launch({executablePath:'/usr/local/bin/chromium',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const page=await browser.newPage({viewport:{width:900,height:620}});
+page.on('pageerror',e=>console.log('ERR',e.message)); page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,200));});
+await page.goto('http://127.0.0.1:4499/docs/candidates/view.html',{waitUntil:'load',timeout:30000});
+await page.waitForFunction(()=>window.__ready||window.__err,null,{timeout:30000});
+console.log('MODEL',JSON.stringify(await page.evaluate(()=>window.__model||window.__err)));
+await page.screenshot({path:'/home/user/v4-site/final/candidate-c-glb.png'});
+await browser.close(); server.close();

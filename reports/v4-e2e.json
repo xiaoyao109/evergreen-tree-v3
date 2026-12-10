@@ -1,0 +1,190 @@
+{
+  "startedAt": "2026-12-10T17:18:31.723Z",
+  "chrome": "/usr/local/bin/chromium",
+  "checks": [
+    {
+      "name": "桌面：12 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=12, photos=12"
+    },
+    {
+      "name": "桌面：封印态无照片",
+      "pass": true,
+      "detail": "visible=0, act=sealed"
+    },
+    {
+      "name": "桌面：无运行时错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：点星后全部照片进入已揭晓状态",
+      "pass": true,
+      "detail": "revealed=true, act=open"
+    },
+    {
+      "name": "桌面：正面同时可见的照片不少于 4 张",
+      "pass": true,
+      "detail": "visible=6"
+    },
+    {
+      "name": "桌面：12 张照片均可逐张进入焦点模式",
+      "pass": true,
+      "detail": "focusOk=12/12"
+    },
+    {
+      "name": "手机：12 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=12, photos=12"
+    },
+    {
+      "name": "手机：点星后全部照片进入已揭晓状态",
+      "pass": true,
+      "detail": "revealed=true, act=open"
+    },
+    {
+      "name": "手机：正面同时可见的照片不少于 2 张",
+      "pass": true,
+      "detail": "visible=6"
+    },
+    {
+      "name": "手机：12 张照片均可逐张进入焦点模式",
+      "pass": true,
+      "detail": "focusOk=12/12"
+    },
+    {
+      "name": "压力：24 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=24, photos=24"
+    },
+    {
+      "name": "压力：24 张时间线走完且无错误",
+      "pass": true,
+      "detail": "revealed=true, errors=0"
+    },
+    {
+      "name": "压力：draw calls 不超过 260",
+      "pass": true,
+      "detail": "drawCalls=205, tri=79773, tex=54"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "desktop": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "fps": 40,
+      "drawCalls": 170,
+      "triangles": 77793,
+      "points": 3382,
+      "lines": 0,
+      "geometries": 113,
+      "textures": 44,
+      "programs": 72,
+      "dpr": 1,
+      "size": [
+        900,
+        620
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "visiblePhotos": 6,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v4",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 1951,
+        "renderer": 2838,
+        "preWorld": 2838,
+        "world": 7432,
+        "quality": 7438,
+        "loop": 15278,
+        "finishBoot": 15278
+      },
+      "errors": [],
+      "heapMB": 12
+    },
+    "mobile": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "fps": 46.8,
+      "drawCalls": 170,
+      "triangles": 77793,
+      "points": 3382,
+      "lines": 0,
+      "geometries": 113,
+      "textures": 44,
+      "programs": 72,
+      "dpr": 1,
+      "size": [
+        390,
+        844
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "visiblePhotos": 6,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v4",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 710,
+        "renderer": 1121,
+        "preWorld": 1125,
+        "world": 2164,
+        "quality": 2165,
+        "loop": 11136,
+        "finishBoot": 11136
+      },
+      "errors": [],
+      "heapMB": 14
+    },
+    "stress": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "fps": 43.4,
+      "drawCalls": 205,
+      "triangles": 79773,
+      "points": 3382,
+      "lines": 0,
+      "geometries": 132,
+      "textures": 54,
+      "programs": 72,
+      "dpr": 1,
+      "size": [
+        900,
+        620
+      ],
+      "photos": 24,
+      "loaded": 24,
+      "visiblePhotos": 11,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v4",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 717,
+        "renderer": 1612,
+        "preWorld": 1612,
+        "world": 7933,
+        "quality": 7937,
+        "loop": 12758,
+        "finishBoot": 12758
+      },
+      "errors": [],
+      "heapMB": 13
+    },
+    "passed": 13,
+    "total": 13
+  }
+}

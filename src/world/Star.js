@@ -82,14 +82,14 @@ export function createStar(options = {}) {
 
   const geometry = makeStarGeometry();
   const material = new THREE.MeshPhysicalMaterial({
-    color: '#f2c471',
-    metalness: 0.92,
-    roughness: 0.2,
-    clearcoat: 0.55,
-    clearcoatRoughness: 0.15,
-    envMapIntensity: 2.0,
-    emissive: '#ffb347',
-    emissiveIntensity: 0.55,
+    color: '#d9a44f',
+    metalness: 0.72,
+    roughness: 0.34,
+    clearcoat: 0.18,
+    clearcoatRoughness: 0.3,
+    envMapIntensity: 1.0,
+    emissive: '#c98534',
+    emissiveIntensity: 0.16,
     flatShading: true,
   });
   const mesh = new THREE.Mesh(geometry, material);
@@ -101,13 +101,13 @@ export function createStar(options = {}) {
     map: makeGlowTexture(128),
     color: '#ffe9bf',
     transparent: true,
-    opacity: 0.3,
+    opacity: 0,
     depthWrite: false,
     depthTest: true,
     blending: THREE.AdditiveBlending,
   });
   const core = new THREE.Sprite(coreMaterial);
-  core.scale.set(0.82, 0.82, 1);
+  core.scale.set(0.62, 0.62, 1);
   core.position.z = 0.12;
   group.add(core);
 
@@ -115,13 +115,13 @@ export function createStar(options = {}) {
     map: makeGlowTexture(128),
     color: '#ffcf8d',
     transparent: true,
-    opacity: 0.1,
+    opacity: 0.035,
     depthWrite: false,
     depthTest: true,
     blending: THREE.AdditiveBlending,
   });
   const halo = new THREE.Sprite(haloMaterial);
-  halo.scale.set(1.42, 1.42, 1);
+  halo.scale.set(1.05, 1.05, 1);
   group.add(halo);
 
   const flareTexture = makeFlareTexture(256);
@@ -129,13 +129,13 @@ export function createStar(options = {}) {
     map: flareTexture,
     color: '#ffe2b0',
     transparent: true,
-    opacity: 0.18,
+    opacity: 0,
     depthWrite: false,
     depthTest: true,
     blending: THREE.AdditiveBlending,
   });
   const flare = new THREE.Sprite(flareMaterial);
-  flare.scale.set(2.2, 2.2, 1);
+  flare.scale.set(1.3, 1.3, 1);
   group.add(flare);
 
   // 可点击的胖命中球：手机上 0.56 的星在 390 宽里只有 12 px，必须放大
@@ -219,6 +219,14 @@ export function createStar(options = {}) {
       return state.pulse;
     },
     update(camera, elapsed, dt = 1 / 60) {
+      // 树顶星是薄片结构，必须始终把五角正面朝向观众；否则转到侧面
+      // 会缩成一根金色竖条。整体绕 Y 跟随相机，星体本身仍保留轻微自转。
+      if (camera) {
+        group.rotation.y = Math.atan2(
+          camera.position.x - group.position.x,
+          camera.position.z - group.position.z,
+        );
+      }
       // 星体缓慢自转，让金属倒角在夜里换高光，但幅度小，不喧宾夺主
       mesh.rotation.y = Math.sin(elapsed * 0.42) * 0.24;
       mesh.rotation.z = Math.sin(elapsed * 0.27) * 0.03;
@@ -229,23 +237,26 @@ export function createStar(options = {}) {
       state.pulse = breathe;
       const flash = state.flash;
 
-      material.emissiveIntensity = 0.65 + breathe * 0.15 + flash * 1.2;
-      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.65 + flash, 0, 1));
+      // 星星本身是金属实体，亮度必须克制；电影感来自清晰的五角轮廓，
+      // 不是一团过曝的白色光斑。
+      material.emissiveIntensity = 0.16 + breathe * 0.04 + flash * 0.7;
+      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.55 + flash, 0, 1));
 
-      const size = 1 + breathe * 0.018 + flash * 0.12;
+      const size = 1 + breathe * 0.012 + flash * 0.1;
       mesh.scale.setScalar(baseScale * size);
 
-      haloMaterial.opacity = 0.18 + breathe * 0.05 + flash * 0.2;
-      halo.scale.setScalar(1.8 + breathe * 0.08 + flash * 0.42);
-      coreMaterial.opacity = 0.32 + breathe * 0.08 + flash * 0.2;
-      flareMaterial.opacity = 0.1 + breathe * 0.04 + flash * 0.22;
-      flare.scale.setScalar(2.1 + breathe * 0.12 + flash * 0.6);
+      haloMaterial.opacity = 0.028 + breathe * 0.012 + flash * 0.1;
+      halo.scale.setScalar(1.04 + breathe * 0.04 + flash * 0.3);
+      coreMaterial.opacity = breathe * 0.008 + flash * 0.05;
+      core.scale.setScalar(0.5 + breathe * 0.02 + flash * 0.1);
+      flareMaterial.opacity = flash * 0.08;
+      flare.scale.setScalar(1.15 + breathe * 0.06 + flash * 0.35);
 
-      ringMaterial.opacity = 0.06 + state.hover * 0.3 + flash * 0.16;
-      ring.scale.setScalar(1 + state.hover * 0.05 + breathe * 0.01);
+      ringMaterial.opacity = state.hover * 0.18 + flash * 0.1;
+      ring.scale.setScalar(1 + state.hover * 0.04 + breathe * 0.008);
       ring.quaternion.copy(camera.quaternion);
 
-      light.intensity = 0.7 + breathe * 0.25 + flash * 3.0;
+      light.intensity = 0.28 + breathe * 0.1 + flash * 1.8;
       light.distance = 10 + flash * 6;
 
       sparkMaterial.uniforms.uTime.value = elapsed;

@@ -114,11 +114,16 @@ export class PostFX {
       Math.max(1, Math.round(buffer.y * 0.5)),
     );
 
-    this.bloomPass = new UnrealBloomPass(bloomResolution, 0.55, 0.78, 0.72);
+    this.bloomPass = new UnrealBloomPass(bloomResolution, 0.3, 0.55, 1.15);
     this.composer.addPass(this.bloomPass);
 
     this.gradePass = new ShaderPass(GradeShader);
-    this.gradePass.uniforms.uGrain.value = this.mobile ? 0.02 : 0.016;
+    const grainMode = options.grain || 'light';
+    this.gradePass.uniforms.uGrain.value = grainMode === '0' || grainMode === 'off'
+      ? 0
+      : grainMode === 'original'
+        ? (this.mobile ? 0.02 : 0.016)
+        : (this.mobile ? 0.0025 : 0.003);
     this.gradePass.uniforms.uVignette.value = 0.52;
     this.composer.addPass(this.gradePass);
 

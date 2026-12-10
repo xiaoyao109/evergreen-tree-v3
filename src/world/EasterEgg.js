@@ -37,6 +37,14 @@ export function createEasterEgg({
 }) {
   const topY = TREE.baseY + TREE.height + 0.52;
   const baseY = 0.55;
+  // 彩蛋结束时间必须跟着照片数量走：12 张时约 4.3 秒，24 张时约 4.6 秒，
+  // 而不是 V3 固定的 2.95 秒。最后一张完全展开后才进入 open。
+  const ribbonTiming = ribbon.revealTiming ?? {};
+  const timeline = {
+    ...TIMELINE,
+    eggPanelAt: Math.max(TIMELINE.eggPanelAt, ribbonTiming.panelAt ?? 0),
+    done: Math.max(TIMELINE.done, ribbonTiming.done ?? 0),
+  };
   const state = {
     act: 'sealed',
     clock: 0,
@@ -110,7 +118,7 @@ export function createEasterEgg({
 
     if (state.act === 'igniting' || state.act === 'revealing') {
       const p = clamp(
-        (state.clock - TIMELINE.cascadeStart) / TIMELINE.cascadeLength,
+        (state.clock - timeline.cascadeStart) / timeline.cascadeLength,
         0,
         1,
       );
@@ -122,12 +130,12 @@ export function createEasterEgg({
       decor.setWave(waveY, strength * 0.9);
       tree.setWarm(smoothstep(p * 0.9));
 
-      if (state.clock >= TIMELINE.eggPanelAt && state.act === 'igniting') {
+      if (state.clock >= timeline.eggPanelAt && state.act === 'igniting') {
         state.act = 'revealing';
         if (!reducedMotion) ui.openEgg(config.star);
         ui.setHint('轻触照片 · 再次点亮树顶的星收起回忆');
       }
-      if (state.clock >= TIMELINE.done) {
+      if (state.clock >= timeline.done) {
         state.act = 'open';
         state.waveStrength = 0;
         tree.setWave(-20, 0);
@@ -147,7 +155,7 @@ export function createEasterEgg({
     }
 
     if (state.act === 'closing') {
-      const p = clamp(state.clock / TIMELINE.closeLength, 0, 1);
+      const p = clamp(state.clock / timeline.closeLength, 0, 1);
       tree.setWarm(1 - p);
       decor.setWave(-20, 0);
       tree.setWave(-20, 0);
@@ -178,6 +186,6 @@ export function createEasterEgg({
     close,
     update,
     forceClosed,
-    timeline: TIMELINE,
+    timeline,
   };
 }

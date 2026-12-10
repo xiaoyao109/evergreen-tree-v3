@@ -154,8 +154,9 @@ body {
 
 .hint {
   position: absolute;
+  /* 抬离底部礼物和页脚，避免叠字 */
   left: 50%;
-  bottom: max(28px, env(safe-area-inset-bottom));
+  bottom: max(62px, calc(env(safe-area-inset-bottom) + 52px));
   transform: translateX(-50%);
   margin: 0;
   z-index: 5;
@@ -245,6 +246,14 @@ body {
   pointer-events: auto;
 }
 
+/* 桌面焦点构图：照片在左，说明在右，两者不重叠。 */
+@media (min-width: 781px) {
+  .stage.is-focus .caption {
+    left: auto;
+    right: max(38px, env(safe-area-inset-right));
+  }
+}
+
 .cap-index {
   margin: 0 0 14px;
   font-size: 9px;
@@ -298,12 +307,12 @@ body {
 
 .egg {
   position: absolute;
-  left: 50%;
-  bottom: max(12vh, 90px);
-  transform: translateX(-50%) translateY(16px);
+  left: clamp(32px, 7vw, 110px);
+  bottom: max(14vh, 96px);
+  transform: translateY(16px);
   z-index: 7;
-  width: min(680px, calc(100vw - 64px));
-  text-align: center;
+  width: min(390px, calc(100vw - 64px));
+  text-align: left;
   pointer-events: none;
   opacity: 0;
   isolation: isolate;
@@ -313,18 +322,18 @@ body {
 .egg::before {
   content: "";
   position: absolute;
-  left: -12%;
-  right: -12%;
-  top: -30%;
-  bottom: -24%;
+  left: -38%;
+  right: -24%;
+  top: -35%;
+  bottom: -28%;
   z-index: -1;
-  background: radial-gradient(ellipse at 50% 55%, rgba(3, 11, 15, 0.78) 0%, rgba(3, 11, 15, 0.42) 46%, rgba(3, 11, 15, 0) 72%);
+  background: radial-gradient(ellipse at 42% 55%, rgba(3, 11, 15, 0.9) 0%, rgba(3, 11, 15, 0.55) 48%, rgba(3, 11, 15, 0) 74%);
   pointer-events: none;
 }
 
 .egg.is-open {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   pointer-events: none;
 }
 
@@ -338,8 +347,8 @@ body {
 .egg-line {
   margin: 0 0 8px;
   font-family: var(--serif);
-  font-size: clamp(17px, 2vw, 23px);
-  letter-spacing: 0.16em;
+  font-size: clamp(16px, 1.6vw, 21px);
+  letter-spacing: 0.12em;
   line-height: 1.9;
   color: var(--cream);
   text-shadow: 0 0 30px rgba(255, 196, 120, 0.25);
@@ -660,8 +669,16 @@ body {
   }
 
   .egg {
-    bottom: max(13vh, 96px);
-    width: calc(100vw - 40px);
+    left: 20px;
+    right: 20px;
+    bottom: max(15vh, 118px);
+    width: auto;
+    text-align: center;
+  }
+
+  .egg::before {
+    left: -20%;
+    right: -20%;
   }
 
   .egg-rule {

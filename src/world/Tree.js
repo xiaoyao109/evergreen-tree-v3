@@ -4,6 +4,7 @@ import { makeRandom, lerp, clamp } from '../utils/math.js';
 import { makeNeedleTexture } from '../utils/textures.js';
 import { TREE, profileRadius, yAt, radiusAtY } from './treeShape.js';
 import { buildNeedleTree } from './needleTree.js';
+import { buildV4Tree } from './v4Tree.js';
 
 /**
  * V3 keeps two candidate canopies side by side:
@@ -361,7 +362,39 @@ function createNeedleCanopy(options = {}) {
   };
 }
 
+/** V4 默认树冠：真实枝条影像 + 多层枝叶簇 + 细枝剪影。 */
+function createV4Canopy(options = {}) {
+  const random = makeRandom(11);
+  const density = clamp(options.density ?? 1, 0.55, 1.2);
+  const tree = buildV4Tree({
+    density,
+    style: options.style === 'cluster' ? 'cluster' : 'photo',
+    seed: options.seed ?? 20261225,
+  });
+
+  const lightPoints = buildLightStrings(random, 1.08);
+  for (let i = 0; i < 150; i += 1) {
+    const pick = tree.tips[random.int(0, tree.tips.length - 1)];
+    if (!pick) break;
+    lightPoints.push({
+      position: pick.position
+        .clone()
+        .add(new THREE.Vector3(random.range(-0.05, 0.05), random.range(-0.2, -0.05), random.range(-0.05, 0.05))),
+      phase: random.range(0, Math.PI * 2),
+      speed: random.range(0.5, 1.5),
+      warm: random.next(),
+    });
+  }
+
+  return {
+    ...tree,
+    lightPoints,
+    scheme: 'v4',
+  };
+}
+
 export function createTree(options = {}) {
   if (options.scheme === 'card') return createCardTree(options);
-  return createNeedleCanopy(options);
+  if (options.scheme === 'needle') return createNeedleCanopy(options);
+  return createV4Canopy(options);
 }

@@ -47,6 +47,13 @@ const groundFragment = /* glsl */ `
     float dune = sin(vWorld.x * 0.1 + vWorld.z * 0.06 + sin(vWorld.z * 0.045) * 1.3);
     base += uSnow * dune * 0.03 * smoothstep(3.0, 10.0, r);
 
+    // 雪的细颗粒：只改变明度，不制造明显噪点；近处更细，远处被雾吃掉。
+    float grain = fract(sin(dot(floor(vWorld.xz * 26.0), vec2(12.9898, 78.233))) * 43758.5453);
+    base *= 0.965 + grain * 0.07 * smoothstep(18.0, 4.0, r);
+    // 极稀疏的雪晶高光，只在树下暖光附近出现。
+    float sparkle = step(0.9975, fract(sin(dot(floor(vWorld.xz * 90.0), vec2(39.346, 11.135))) * 24634.6345));
+    base += uWarm * sparkle * 0.18 * exp(-r * 0.22);
+
     // Dissolve into the horizon haze well before the geometric rim. The old
     // fade started too late, which left a bright grey stripe under the sky.
     float rim = smoothstep(6.0, 38.0, r);
@@ -65,9 +72,9 @@ export function createGround() {
   const material = new THREE.ShaderMaterial({
     uniforms: {
       uDeep: { value: new THREE.Color('#061518') },
-      uSnow: { value: new THREE.Color('#829d9f') },
+      uSnow: { value: new THREE.Color('#718d90') },
       uWarm: { value: new THREE.Color(config.theme.warm) },
-      uHorizon: { value: new THREE.Color('#082128') },
+      uHorizon: { value: new THREE.Color('#071b21') },
     },
     vertexShader: groundVertex,
     fragmentShader: groundFragment,

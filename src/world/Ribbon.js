@@ -216,7 +216,7 @@ export function createRibbon(photos, options = {}) {
   const bandUniforms = {
     uProgress: { value: -1 },
     uReveal: { value: 0 },
-    uOpacity: { value: 0.88 },
+    uOpacity: { value: 0 },
     uWine: { value: new THREE.Color('#511722') },
     uWineDeep: { value: new THREE.Color('#1d060b') },
     uGold: { value: new THREE.Color('#c9a45c') },
@@ -425,6 +425,7 @@ export function createRibbon(photos, options = {}) {
     collapseClock: 0,
     visibleCount: 0,
     focusIndex: -1,
+    orbit: 0,
     haloMode: false,
     haloAmount: 0,
     haloMixTarget: 0,
@@ -432,9 +433,15 @@ export function createRibbon(photos, options = {}) {
   };
 
   const scratch = new THREE.Vector3();
+  const scratchFacing = new THREE.Vector3();
   const cameraDirection = new THREE.Vector3();
   const fullQueue = [];
   let fullTimer = 0;
+  let viewportWidth = 1;
+  let viewportHeight = 1;
+  const ndcCenter = new THREE.Vector3();
+  const ndcEdge = new THREE.Vector3();
+  const cameraRight = new THREE.Vector3();
 
   function loadFull(item) {
     if (!item || !item.hasFull || item.fullRequested || item.failed) return;
@@ -476,17 +483,22 @@ export function createRibbon(photos, options = {}) {
     const focus = item.focusAmount;
     const outward = item.outward;
 
-    // 焦点：沿卡片法线向前抬一点，并放大；其余卡片退到景深之外
-    targetPos.addScaledVector(outward, focus * 0.5);
-    targetPos.y += focus * 0.06;
-
+    // 焦点只放大卡片，不再把卡片沿法线往前推：
+    // 相机会围绕卡片原位重新构图，卡片移动会让对焦目标偏移、竖屏被裁切。
+    // 焦点时把照片沿丝带外向轻推 1.6m：相机同步后退同样的距离，
+    // 构图大小不变，但照片离开树冠轮廓，不会被近处枝叶切掉半边。
     item.group.position.copy(targetPos);
 
     const scale = (0.58 + 0.42 * reveal) * (1 + focus * 0.24) * item.baseScale;
     item.group.scale.setScalar(Math.max(0.001, scale));
 
-    // 朝向：始终大致面向相机，但保留一点侧倾，避免贴纸感
-    item.group.lookAt(camera.position);
+    // 朝向：以丝带外向法线为主，向相机方向混合 70%。这样卡片既读得清，
+    // 又真正挂在三维螺旋上，而不是一排永远正对镜头的贴纸。
+    const facingPoint = scratchFacing
+      .copy(targetPos)
+      .addScaledVector(outward, 0.32)
+      .lerp(camera.position, 0.86);
+    item.group.lookAt(facingPoint);
     item.group.rotateZ(item.layout.roll * (1 - focus * 0.85) * (1 - state.haloAmount * 0.6));
 
     const facing = item.outward
@@ -497,26 +509,63 @@ export function createRibbon(photos, options = {}) {
       : 1;
     item.frontFactor = lerp(front, haloFront, state.haloAmount);
 
-    const baseAlpha = reveal * (0.2 + 0.8 * item.frontFactor);
+    // 背面不再做成半透明幽灵：最低 0.58，背光时是深色纸背而不是透视相框。
+    const baseAlpha = reveal * (0.58 + 0.42 * item.frontFactor);
     const focusDim = state.focusIndex === -1 || state.focusIndex === item.index
       ? 1
       : 1 - focus * 0.92;
-    item.opacity = baseAlpha * focusDim * (1 - state.haloAmount * 0.1);
+    const isFocused = state.focusIndex === item.index;
+    // 焦点照片可能来自树的背面：此时丝带外向法线与相机方向相反，
+    // 不能再套用“正面才显示”的规则，否则会进入一个空镜头的焦点模式。
+    item.opacity = isFocused ? 1 : baseAlpha * focusDim * (1 - state.haloAmount * 0.1);
 
     item.frame.material.opacity = item.opacity;
     item.mat.material.opacity = item.opacity;
     item.photo.material.uniforms.uOpacity.value = item.opacity;
     item.photo.material.uniforms.uFocus.value = focus;
-    item.back.material.opacity = item.opacity * 0.94;
+    item.back.material.opacity = item.opacity;
     item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24);
 
-    item.group.visible = item.reveal > 0.006 && item.opacity > 0.004;
+    // 背面卡片完全隐藏：宁可让用户转动镜头，也不留下半透明幽灵相框。
+    item.group.visible = isFocused || (item.reveal > 0.006 && item.opacity > 0.004 && item.frontFactor > 0.28);
+  }
+
+  function cullCompactOverlaps(camera) {
+    if (state.preset !== 'compact' || state.focusIndex !== -1 || state.haloMode) return;
+    const width = Math.max(1, viewportWidth);
+    const height = Math.max(1, viewportHeight);
+    cameraRight.setFromMatrixColumn(camera.matrixWorld, 0);
+    const accepted = [];
+    const candidates = items
+      .filter((item) => item.group.visible && item.frontFactor > 0.24)
+      .sort((a, b) => b.frontFactor - a.frontFactor);
+    for (const item of candidates) {
+      item.group.getWorldPosition(ndcCenter);
+      ndcCenter.project(camera);
+      item.group.getWorldPosition(ndcEdge);
+      ndcEdge.addScaledVector(cameraRight, item.width * 0.5).project(camera);
+      const radius = Math.hypot(
+        (ndcEdge.x - ndcCenter.x) * width * 0.5,
+        (ndcEdge.y - ndcCenter.y) * height * 0.5,
+      );
+      const cx = (ndcCenter.x * 0.5 + 0.5) * width;
+      const cy = (-ndcCenter.y * 0.5 + 0.5) * height;
+      const clash = accepted.some((other) => {
+        const dist = Math.hypot(cx - other.x, cy - other.y);
+        return dist < (radius + other.radius) * 1.02;
+      });
+      if (clash) {
+        item.group.visible = false;
+      } else {
+        accepted.push({ x: cx, y: cy, radius });
+      }
+    }
   }
 
   function updateReveal(dt) {
     if (state.revealed) {
       state.revealClock += dt;
-      const total = layout.leadIn + photos.length * layout.revealStep + layout.revealDuration;
+      const total = layout.leadIn + (photos.length - 1) * layout.revealStep + layout.revealDuration;
       if (state.revealClock >= total) {
         state.revealClock = total;
         state.revealing = false;
@@ -562,12 +611,9 @@ export function createRibbon(photos, options = {}) {
     );
     const targetReveal = state.revealed ? 1 : 0;
     bandUniforms.uReveal.value = damp(bandUniforms.uReveal.value, targetReveal, 2.2, dt);
-    bandUniforms.uOpacity.value = damp(
-      bandUniforms.uOpacity.value,
-      state.focusIndex >= 0 ? 0.5 : 0.94,
-      3,
-      dt,
-    );
+    // 封印状态不露出红丝带；点亮星星后丝带随照片一起出现。
+    const bandTarget = state.revealed ? (state.focusIndex >= 0 ? 0.5 : 0.9) : 0;
+    bandUniforms.uOpacity.value = damp(bandUniforms.uOpacity.value, bandTarget, 3, dt);
   }
 
   const api = {
@@ -589,7 +635,12 @@ export function createRibbon(photos, options = {}) {
     get hoverIndex() {
       return state.hoverIndex;
     },
+    get revealTiming() {
+      return layout.revealTiming;
+    },
     setViewport(width, height) {
+      viewportWidth = width;
+      viewportHeight = height;
       const preset = presetFor(width, height);
       if (preset !== state.preset) {
         api.pendingPreset = preset;
@@ -631,6 +682,8 @@ export function createRibbon(photos, options = {}) {
     },
     setFocus(index) {
       state.focusIndex = index;
+      // 焦点里连丝带一起收起，避免金色光带从照片中间穿过。
+      band.visible = index < 0;
     },
     setHover(index) {
       state.hoverIndex = index;
@@ -642,6 +695,13 @@ export function createRibbon(photos, options = {}) {
       return items[index]?.group.position ?? null;
     },
     update(dt, time, camera) {
+      // 独立于相机的缓慢环绕：整条照片丝带围绕树身轻轻摆动。
+      // 用户拖拽/悬停/进入焦点时减速或停住，避免和手感抢戏。
+      const orbitTarget = state.focusIndex >= 0
+        ? state.orbit
+        : Math.sin(time * 0.057) * (state.hoverIndex >= 0 ? 0.035 : 0.18);
+      state.orbit = damp(state.orbit, orbitTarget, state.focusIndex >= 0 ? 3 : 0.55, dt);
+      group.rotation.y = state.orbit;
       updateReveal(dt);
       updateBand(dt, time);
       if (state.revealed) {
@@ -655,6 +715,7 @@ export function createRibbon(photos, options = {}) {
         if (item.group.visible || item.revealTarget > 0.001) applyTransform(item, dt, camera);
         item.photo.material.uniforms.uTime.value = time;
       }
+      cullCompactOverlaps(camera);
     },
     /** 视口方向改变时，按新预设重排同一条丝带（不重建场景，不丢焦点）。 */
     relayout(preset) {

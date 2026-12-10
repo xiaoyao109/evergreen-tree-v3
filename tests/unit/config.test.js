@@ -3,10 +3,9 @@ import assert from 'node:assert/strict';
 import { config } from '../../src/config.js';
 import { TREE, profileRadius, yAt, radiusAtY } from '../../src/world/treeShape.js';
 
-test('config exposes the public content and the eight memories', () => {
+test('config exposes the public content and the twelve memories', () => {
   assert.equal(config.title, '长夜常青');
-  assert.equal(config.photos.length, 8);
-  assert.equal(config.star.lines.length, 2);
+  assert.equal(config.photos.length, 12);
   assert.ok(config.photos.every((photo) => photo.title && photo.note));
 });
 

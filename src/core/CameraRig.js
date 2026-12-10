@@ -48,15 +48,17 @@ export class CameraRig {
     this.isMobile = aspect < 0.78;
     this.isLandscape = aspect > 2.0;
     if (this.isMobile) {
-      this.basePhi = 1.3;
-      this.baseRadius = 16.6;
+      this.basePhi = 1.32;
+      // 竖屏必须给树下礼物和页脚留出真实空间；V4 早期直接沿用桌面距离，
+      // 树冠铺满屏幕、礼物被裁掉，属于真实体验缺陷。
+      this.baseRadius = 20.6;
       this.fovGoal = 50;
-      this.target.set(0, 4.4, 0);
+      this.target.set(0, 4.2, 0);
     } else if (aspect < 1.25) {
       this.basePhi = 1.32;
-      this.baseRadius = 16.3;
+      this.baseRadius = 17.1;
       this.fovGoal = 46;
-      this.target.set(0, 4.8, 0);
+      this.target.set(0, 4.5, 0);
     } else if (aspect > 1.9) {
       // short landscape phones and ultrawide monitors need more breathing room
       this.basePhi = 1.335;
@@ -65,9 +67,10 @@ export class CameraRig {
       this.target.set(0, 4.7, 0);
     } else {
       this.basePhi = 1.335;
-      this.baseRadius = 17.2;
+      this.baseRadius = 16.7;
       this.fovGoal = 40;
-      this.target.set(0, 5.05, 0);
+      // 视线略降，给树下礼物和雪地留出真实接触空间，同时把星星留在画内。
+      this.target.set(0, 4.55, 0);
     }
     this.radiusGoal = this.baseRadius;
     this.phiGoal = this.basePhi;

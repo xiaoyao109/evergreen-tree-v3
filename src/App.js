@@ -5,7 +5,7 @@ import { CameraRig } from './core/CameraRig.js';
 import { Input } from './core/Input.js';
 import { PostFX } from './core/PostFX.js';
 import { QualityManager, pickQuality } from './core/QualityManager.js';
-import { createEnvironment } from './core/environment.js';
+import { createEnvironment, createFallbackEnvironment } from './core/environment.js';
 import { buildPhotoList } from './content/photos.js';
 import { createTree } from './world/Tree.js';
 import { createDecor } from './world/Decor.js';
@@ -38,6 +38,18 @@ function webglAvailable() {
   }
 }
 
+
+function isSoftwareRenderer(renderer) {
+  try {
+    const gl = renderer.getContext();
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    return /swiftshader|llvmpipe|software/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 export class App {
   constructor() {
     this.stage = document.getElementById('stage');
@@ -45,7 +57,11 @@ export class App {
     this.params = new URLSearchParams(window.location.search);
     this.forcedQuality = this.params.get('quality');
     this.forceFallback = this.params.get('fallback') === '1';
-    this.treeScheme = this.params.get('tree') === 'card' ? 'card' : 'needle';
+    this.treeScheme = this.params.get('tree') === 'card'
+      ? 'card'
+      : this.params.get('tree') === 'needle'
+        ? 'needle'
+        : 'v4';
     this.haloMode = this.params.get('ring') === '1';
 
     this.errors = [];
@@ -115,6 +131,10 @@ export class App {
   }
 
   init() {
+    this.bootPhases = {};
+    const mark = (key) => { this.bootPhases[key] = Math.round(performance.now()); };
+    this._mark = mark;
+    mark('start');
     this.ui = new UI();
     this.mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 780;
     this.adaptive = this.params.get('adaptive') !== '0';
@@ -140,9 +160,10 @@ export class App {
     const width = Math.max(1, this.stage.clientWidth);
     const height = Math.max(1, this.stage.clientHeight);
     this.renderer.setSize(width, height, false);
+    mark('renderer');
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2('#0a2024', 0.032);
+    this.scene.fog = new THREE.FogExp2('#0a2024', 0.021);
     this.scene.background = new THREE.Color(config.theme.ink);
     this.camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
 
@@ -151,11 +172,13 @@ export class App {
     this.cameraRig.autoRotate = Boolean(config.options.autoRotate);
     this.cameraRig.autoSpeed = config.options.idleSpeed ?? 0.035;
 
-    this.post = new PostFX(this.renderer, this.scene, this.camera, { mobile: this.mobile });
+    mark('preWorld');
+    this.post = new PostFX(this.renderer, this.scene, this.camera, { mobile: this.mobile, grain: this.params.get('grain') });
 
     this.setupLights();
     this.setupWorld();
 
+    mark('world');
     this.quality = new QualityManager({
       renderer: this.renderer,
       post: this.post,
@@ -182,6 +205,7 @@ export class App {
     this.chimes = new Chimes();
     this.chimes.setEnabled(Boolean(config.options.sound));
 
+    mark('quality');
     this.egg = createEasterEgg({
       star: this.star,
       ribbon: this.ribbon,
@@ -216,49 +240,73 @@ export class App {
     this.ui.buildA11y(this.photos, (index) => this.focusPhoto(index));
 
     this.cameraRig.update(0.016, 0);
-    try {
-      this.renderer.compile(this.scene, this.camera);
-    } catch (error) {
-      this.errors.push(`shader compile: ${error?.message || error}`);
-    }
+    // 不再一次性同步编译全场景：V4 材质组合较多，低端 GPU/软件渲染会被
+    // compile() 阻塞很久。改为首帧按需编译，加载遮罩结束前已足够完成。
+    this.renderer.compileAsync?.(this.scene, this.camera).catch(() => {});
 
     this.clock = null;
     this.lastFrame = performance.now();
     this.startLoop();
+    mark('loop');
     this.ui.setLoading(0.28);
     this.finishBoot();
+    mark('finishBoot');
 
     this.exposeApi();
   }
 
   setupLights() {
-    this.hemi = new THREE.HemisphereLight('#9fcfc2', '#06161a', 0.85);
+    this.hemi = new THREE.HemisphereLight('#a8d7c9', '#07181b', 1.18);
     this.scene.add(this.hemi);
 
-    this.keyLight = new THREE.DirectionalLight('#e0d2bc', 1.85);
+    this.keyLight = new THREE.DirectionalLight('#e6d8c2', 1.75);
     this.keyLight.position.set(-4.5, 9, 6);
     this.scene.add(this.keyLight);
 
-    this.treeGlow = new THREE.PointLight('#ffb877', 9, 12, 2);
-    this.treeGlow.position.set(0, 3.4, 2.7);
+    // 暖光放在树冠外侧，只给前景枝叶一点透光，不再在树体中心烧出白斑。
+    this.treeGlow = new THREE.PointLight('#ffbe83', 4.4, 13, 2);
+    this.treeGlow.position.set(0, 3.9, 4.8);
     this.scene.add(this.treeGlow);
 
     // 正面暖补光：让最近的针叶有一点透光，避免整棵树变成黑剪影
-    this.fillLight = new THREE.PointLight('#ffcf9a', 3.2, 13, 2);
+    this.fillLight = new THREE.PointLight('#ffd4a5', 3.1, 14, 2);
     this.fillLight.position.set(3.6, 2.2, 6.2);
     this.scene.add(this.fillLight);
 
-    this.rimLight = new THREE.PointLight('#7fd0c0', 9, 14, 2);
+    this.rimLight = new THREE.PointLight('#7fd0c0', 7.5, 15, 2);
     this.rimLight.position.set(-5.5, 4.2, -6);
     this.scene.add(this.rimLight);
+
+    // 底部暖光：冷杉下层枝条离主光最远，没有这盏灯会黑成一团灌木。
+    // 只覆盖树根与礼物附近，不参与树冠上半部的造型。
+    this.baseGlow = new THREE.PointLight('#ffc98f', 7.0, 8.5, 2);
+    this.baseGlow.position.set(0.9, 1.15, 3.8);
+    this.scene.add(this.baseGlow);
   }
 
   setupWorld() {
     const level = this.initialLevel;
-    const needleDensity = level === 3 ? 0.48 : level === 2 ? 0.74 : 1;
+    // V4 的画质分级不改变树冠体积：只收最细的近景小枝。
+    const needleDensity = level === 3 ? 0.82 : level === 2 ? 0.92 : 1;
     const needleCount = this.mobile ? 54000 : 90000;
 
     this.photos = buildPhotoList();
+
+    // 仅用于压力测试：?photos=24&stress=1 会把现有照片循环成 24 张，
+    // 验证布局、时间线和资源稳定性；正式默认仍是 12 张不重复照片。
+    const stressCount = Number(this.params.get('photos'));
+    if (this.params.get('stress') === '1' && stressCount > this.photos.length && stressCount <= 48) {
+      const base = this.photos.slice();
+      this.photos = Array.from({ length: stressCount }, (_, index) => {
+        const source = base[index % base.length];
+        return {
+          ...source,
+          id: `${source.id}-stress-${index + 1}`,
+          index,
+          title: `${source.title} · ${String(index + 1).padStart(2, '0')}`,
+        };
+      });
+    }
 
     this.tree = createTree({
       scheme: this.treeScheme,
@@ -317,11 +365,18 @@ export class App {
     this.magic.group.visible = false;
     this.scene.add(this.magic.group);
 
-    this.environment = createEnvironment(this.renderer);
-    this.decor.setEnvironment(this.environment.texture);
-    this.ribbon.setEnvironment(this.environment.texture);
-    this.star.material.envMap = this.environment.texture;
-    this.star.material.needsUpdate = true;
+    // 软件渲染器（SwiftShader/llvmpipe）跑 PMREM 会阻塞十几秒，
+    // 直接跳过环境反射；硬件 GPU 仍保留完整的金色/玻璃高光。
+    this.softwareRenderer = isSoftwareRenderer(this.renderer);
+    this.environment = this.softwareRenderer
+      ? createFallbackEnvironment()
+      : createEnvironment(this.renderer);
+    {
+      this.decor.setEnvironment(this.environment.texture);
+      this.ribbon.setEnvironment(this.environment.texture);
+      this.star.material.envMap = this.environment.texture;
+      this.star.material.needsUpdate = true;
+    }
 
     if (this.haloMode) this.ribbon.setHaloMode(true);
   }
@@ -332,7 +387,13 @@ export class App {
   }
 
   applyNeedleDensity(level) {
-    if (!this.tree || this.tree.scheme !== 'needle') return;
+    if (!this.tree) return;
+    if (this.tree.scheme === 'v4') {
+      // 只收最细小的近景枝条；树冠外轮廓和体积保持完整。
+      this.tree.setNeedleRatio(level === 3 ? 0.82 : level === 2 ? 0.92 : 1);
+      return;
+    }
+    if (this.tree.scheme !== 'needle') return;
     this.tree.setNeedleRatio(level === 3 ? 0.48 : level === 2 ? 0.74 : 1);
   }
 
@@ -415,6 +476,7 @@ export class App {
     this.cameraRig.setAspect(width / height);
     this.post.setSize(width, height);
     if (this.ribbon) {
+      this.ribbon.setViewport(width, height);
       const preset = presetFor(width, height);
       if (this.ribbon.state.preset !== preset) this.ribbon.relayout(preset);
     }
@@ -657,7 +719,7 @@ export class App {
     const mobile = this.cameraRig.isMobile;
     const landscape = this.cameraRig.isLandscape;
     const aspect = item.width / item.height;
-    const base = landscape ? 4.4 : mobile ? 3.85 : 3.4;
+    const base = landscape ? 3.9 : mobile ? 3.35 : 2.55;
     const distance = base * clamp(1.05 / Math.max(0.62, aspect), 0.82, 1.32);
     const lift = landscape ? 0.24 : 0.4;
     const lifted = pose.position.clone().addScaledVector(pose.normal, lift);
@@ -665,15 +727,27 @@ export class App {
     const lowCard = clamp((2.1 - pose.position.y) / 1.1, 0, 1);
     const camPos = lifted.clone().addScaledVector(pose.normal, distance);
     camPos.y += (mobile ? 0.1 : 0.08) + lowCard * 0.55;
-    const target = lifted.clone();
-    target.y -= mobile ? 0.52 : 0.02;
+    // 桌面把照片放在画面左侧，右侧留给说明卡；手机说明卡在底部，
+    // 照片必须真正居中，否则竖屏窄视野会把相框裁掉一半。
+    const target = pose.position.clone();
+    target.y += mobile ? 0.04 : -0.02;
     target.y += lowCard * 0.02;
+    if (!mobile) {
+      // 桌面构图：视线中心略偏照片右侧，让照片落在画面左侧，右侧留给说明卡。
+      const direction = target.clone().sub(camPos).normalize();
+      const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), direction).normalize();
+      target.addScaledVector(right, -0.56);
+    }
 
     this.cameraRig.setOverride(camPos, target);
     this.ribbon.setFocus(index);
     this.ui.openCaption(pose, this.photos.length);
     this.ui.setFocusModeUI(true);
     this.stage.classList.add('is-focus');
+    // 焦点模式是“看照片”，不是“隔着树枝看照片”：树冠与礼物暂时隐藏，
+    // 避免任何角度的照片被近处枝叶切掉半边。退出焦点后立即恢复。
+    if (this.tree) this.tree.group.visible = false;
+    if (this.decor) this.decor.group.visible = false;
     this.focusIndex = index;
     this.chimes.photo();
     this.canvas.classList.remove('is-pointing');
@@ -688,9 +762,14 @@ export class App {
     item.group.getWorldDirection(normal);
     if (normal.lengthSq() < 1e-6) normal.set(0, 0, 1);
     normal.normalize();
+    const position = item.group.getWorldPosition(new THREE.Vector3());
+    // 卡片是双面的，getWorldDirection 可能指向树内。焦点相机必须站在
+    // 当前观众这一侧，否则会钻进树冠里，照片被枝叶完全挡住。
+    const toCamera = this.camera.position.clone().sub(position);
+    if (normal.dot(toCamera) < 0) normal.negate();
     return {
       index,
-      position: item.group.position.clone(),
+      position,
       normal,
       title: photo?.title || config.defaultPhotoTitle,
       date: photo?.date || '',
@@ -706,6 +785,8 @@ export class App {
     this.ui.closeCaption();
     this.ui.setFocusModeUI(false);
     this.stage.classList.remove('is-focus');
+    if (this.tree) this.tree.group.visible = true;
+    if (this.decor) this.decor.group.visible = true;
     this.cameraRig.clearOverride();
     this.focusIndex = -1;
     this.idleTime = 0;
@@ -859,6 +940,8 @@ export class App {
       treeScheme: this.tree?.scheme ?? '',
       halo: Boolean(this.haloMode),
       quality: this.quality?.level ?? 0,
+      software: Boolean(this.softwareRenderer),
+      bootPhases: this.bootPhases || null,
       errors: this.errors.slice(),
       heapMB:
         performance.memory && performance.memory.usedJSHeapSize
