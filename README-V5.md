@@ -33,7 +33,7 @@ npm run build
 
 ## 在线预览
 
-`__V5_PREVIEW__`
+`https://xiaoyao109.github.io/evergreen-tree-v5/`
 
 V4 预览保持可访问：`https://xiaoyao109.github.io/evergreen-tree-v4/`。
 
