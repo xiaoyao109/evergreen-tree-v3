@@ -405,14 +405,14 @@ export function createMagicFlow({
     const ribbon = new THREE.Mesh(geometry, material);
     ribbon.renderOrder = 3;
     group.add(ribbon);
-    ribbons.push({ mesh: ribbon, material, curve, offset: i * 0.055 });
+    ribbons.push({ mesh: ribbon, material, curve, offset: i * 0.16 });
 
     // 高、中画质再给光带一层很薄的体积辉光；低画质只保留实心光带，避免填充率。
     if (!preset.low && preset.level === 0) {
       const glowGeometry = new THREE.TubeGeometry(
         curve,
         Math.max(28, Math.round(preset.ribbonSegments * 0.6)),
-        0.2,
+        0.12,
         4,
         false,
       );
@@ -432,7 +432,7 @@ export function createMagicFlow({
       const glow = new THREE.Mesh(glowGeometry, glowMaterial);
       glow.renderOrder = 2;
       group.add(glow);
-      ribbonGlows.push({ mesh: glow, material: glowMaterial, offset: i * 0.055 });
+      ribbonGlows.push({ mesh: glow, material: glowMaterial, offset: i * 0.16 });
     }
 
     for (let n = 0; n < perRibbon; n += 1) {
@@ -615,9 +615,9 @@ export function createMagicFlow({
       rings.forEach((ring, index) => {
         const local = clamp((clock - 0.58 - ring.delay) / ring.span, 0, 1);
         ring.material.uniforms.uOpacity.value = local > 0 && local < 1
-          ? Math.sin(Math.PI * local) * (preset.low ? 0.18 : 0.26)
+          ? Math.sin(Math.PI * local) * (preset.low ? 0.12 : 0.16)
           : 0;
-        const scale = 0.2 + local * (preset.low ? 1.05 : 1.38);
+        const scale = 0.2 + local * (preset.low ? 0.9 : 1.0);
         ring.mesh.scale.setScalar(scale);
         if (local >= 1) ring.mesh.visible = false;
       });
@@ -627,14 +627,14 @@ export function createMagicFlow({
         const local = clamp(flowT - ribbon.offset, 0, 1);
         ribbon.material.uniforms.uProgress.value = local;
         ribbon.material.uniforms.uTime.value = time;
-        ribbon.material.uniforms.uOpacity.value = ribbonOpacity * (preset.low ? 0.62 : 0.72);
+        ribbon.material.uniforms.uOpacity.value = ribbonOpacity * (preset.low ? 0.55 : 0.58);
         ribbon.mesh.visible = local > 0.001 && ribbonOpacity > 0.01;
       });
       ribbonGlows.forEach((glow) => {
         const local = clamp(flowT - glow.offset, 0, 1);
         glow.material.uniforms.uProgress.value = local;
         glow.material.uniforms.uTime.value = time;
-        glow.material.uniforms.uOpacity.value = ribbonOpacity * 0.12;
+        glow.material.uniforms.uOpacity.value = ribbonOpacity * 0.05;
         glow.mesh.visible = local > 0.001 && ribbonOpacity > 0.01;
       });
       trailMaterial.uniforms.uProgress.value = flowT;
