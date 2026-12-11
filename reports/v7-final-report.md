@@ -331,10 +331,11 @@ WebGL 无法稳定运行时，使用 V7 真实渲染的高保真场景图 `fallb
 
 ### 录屏
 
-- 桌面完整版：`shots/demo/v7-desktop-magic-demo.mp4`，48.36 秒，10,860,435 字节，1280 × 800，H.264 + AAC。
-- 桌面观赏版：`shots/demo/v7-desktop-magic-highlight.mp4`，25.76 秒，从完整版裁掉大部分加载等待，保留真实连续画面和声音。
-- 移动完整版：`shots/demo/v7-mobile-magic-demo.mp4`，51.72 秒，5,272,936 字节，390 × 844，H.264 + AAC。
-- 移动观赏版：`shots/demo/v7-mobile-magic-highlight.mp4`，28.53 秒，4,084,092 字节。
+- 最终构建：`index-DeHCu92X.js`，829,555 字节；部署 commit `b9154bd`。
+- 桌面完整版：`shots/demo/v7-desktop-magic-demo.mp4`，48.36 秒，14,947,017 字节，1280 × 800，H.264 + AAC。
+- 桌面观赏版：`shots/demo/v7-desktop-magic-highlight.mp4`，28.52 秒，11,654,010 字节，从完整版裁掉大部分加载等待，保留真实连续画面和声音。
+- 移动完整版：`shots/demo/v7-mobile-magic-demo.mp4`，47.84 秒，5,216,618 字节，390 × 844，H.264 + AAC。
+- 移动观赏版：`shots/demo/v7-mobile-magic-highlight.mp4`，29.52 秒，4,464,296 字节。
 - 联系表：`shots/demo/v7-desktop-final-contact.png`、`shots/demo/v7-mobile-final-contact.png`。
 
 录屏使用真实页面 `captureStream()` 接入 WebAudio，不是后期贴 BGM。移动端重新录制后改为用墙钟差值对齐音频起点，避免旧版“树顶亮度跳变”被照片焦点高光误导。
