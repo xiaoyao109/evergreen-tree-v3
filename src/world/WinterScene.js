@@ -261,9 +261,9 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
   // 得到真正能看懂的“环”，再叠加两层折面。
   for (const side of [-1, 1]) {
     const shape = new THREE.Shape();
-    shape.absellipse(0, 0, 0.3 * s, 0.145 * s, 0, Math.PI * 2, false, 0);
+    shape.absellipse(0, 0, 0.27 * s, 0.12 * s, 0, Math.PI * 2, false, 0);
     const hole = new THREE.Path();
-    hole.absellipse(0, 0, 0.155 * s, 0.058 * s, 0, Math.PI * 2, true, 0);
+    hole.absellipse(0, 0, 0.145 * s, 0.052 * s, 0, Math.PI * 2, true, 0);
     shape.holes.push(hole);
     const loop = new THREE.ExtrudeGeometry(shape, {
       depth: 0.036 * s,
@@ -274,16 +274,16 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
       bevelThickness: 0.011 * s,
       curveSegments: 24,
     });
-    loop.rotateZ(side * 0.34);
-    loop.rotateY(side * -0.3);
-    loop.rotateX(-0.16);
-    loop.translate(side * 0.16 * s, h + 0.135 * s, 0.02 * s);
+    loop.rotateZ(side * 0.44);
+    loop.rotateY(side * -0.34);
+    loop.rotateX(-0.18);
+    loop.translate(side * 0.15 * s, h + 0.12 * s, 0.02 * s);
     parts.push(loop);
 
     const innerShape = new THREE.Shape();
-    innerShape.absellipse(0, 0, 0.19 * s, 0.085 * s, 0, Math.PI * 2, false, 0);
+    innerShape.absellipse(0, 0, 0.17 * s, 0.072 * s, 0, Math.PI * 2, false, 0);
     const innerHole = new THREE.Path();
-    innerHole.absellipse(0, 0, 0.078 * s, 0.028 * s, 0, Math.PI * 2, true, 0);
+    innerHole.absellipse(0, 0, 0.072 * s, 0.024 * s, 0, Math.PI * 2, true, 0);
     innerShape.holes.push(innerHole);
     const innerLoop = new THREE.ExtrudeGeometry(innerShape, {
       depth: 0.03 * s,
@@ -294,10 +294,10 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
       bevelThickness: 0.009 * s,
       curveSegments: 20,
     });
-    innerLoop.rotateZ(side * 0.62);
-    innerLoop.rotateY(side * 0.12);
-    innerLoop.rotateX(-0.24);
-    innerLoop.translate(side * 0.09 * s, h + 0.17 * s, 0.075 * s);
+    innerLoop.rotateZ(side * 0.78);
+    innerLoop.rotateY(side * 0.14);
+    innerLoop.rotateX(-0.26);
+    innerLoop.translate(side * 0.08 * s, h + 0.145 * s, 0.072 * s);
     parts.push(innerLoop);
   }
 

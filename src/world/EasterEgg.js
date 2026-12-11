@@ -33,6 +33,7 @@ export function createEasterEgg({
   cameraRig,
   ui,
   chime,
+  audio = null,
   reducedMotion = false,
 }) {
   const topY = TREE.baseY + TREE.height + 0.52;
@@ -70,6 +71,9 @@ export function createEasterEgg({
 
     star.flash(1.25);
     chime?.star?.();
+    // 音乐由状态机驱动，而不是另起一个 setTimeout：点击星星的同一个手势
+    // 内开始交叉淡化，动画中断或快速重复点击时仍然只有这一条状态链。
+    audio?.setScene('igniting', { fade: 2.6 });
     magic?.trigger();
     ribbon.setRevealed(true);
 
@@ -84,6 +88,7 @@ export function createEasterEgg({
     if (state.act === 'sealed' || state.act === 'closing') return false;
     state.act = 'closing';
     state.clock = 0;
+    audio?.setScene('closing', { fade: 2.2 });
     ribbon.setRevealed(false);
     magic?.stop();
     ui.closeEgg();
@@ -102,6 +107,7 @@ export function createEasterEgg({
     tree.setWave(-20, 0);
     decor.setWave(-20, 0);
     tree.setWarm(0);
+    audio?.setScene('sealed', { fade: 1.8 });
   }
 
   function update(dt, elapsed, viewScale) {
@@ -132,6 +138,7 @@ export function createEasterEgg({
 
       if (state.clock >= timeline.eggPanelAt && state.act === 'igniting') {
         state.act = 'revealing';
+        audio?.setScene('open', { fade: 0.8 });
         if (!reducedMotion) ui.openEgg(config.star);
         ui.setHint('轻触照片 · 再次点亮树顶的星收起回忆');
       }
@@ -142,6 +149,7 @@ export function createEasterEgg({
         decor.setWave(-20, 0);
         tree.setWarm(1);
         star.setEgg(1);
+        audio?.setScene('open', { fade: 0.8 });
         ui.setHint('轻触照片 · 再次点亮树顶的星收起回忆');
       }
       return;

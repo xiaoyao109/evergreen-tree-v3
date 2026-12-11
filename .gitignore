@@ -1,5 +1,6 @@
 node_modules/
 dist/
+delivery/
 *.log
 .DS_Store
 shots/

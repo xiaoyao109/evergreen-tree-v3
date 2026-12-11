@@ -313,7 +313,14 @@ export function createDecor(treeData) {
     const pts = lights
       .filter((light) => light.strand === s)
       .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
-      .map((light) => light.position.clone());
+      .map((light, index, list) => {
+        const p = light.position.clone();
+        // 灯线在相邻灯点之间轻微下垂，灯泡仍贴着枝叶表面；
+        // 3cm 左右的垂度足以打断“规则几何螺旋”的观感。
+        const u = list.length > 1 ? index / (list.length - 1) : 0;
+        p.y -= Math.sin(u * Math.PI) * 0.032;
+        return p;
+      });
     if (pts.length < 3) continue;
     const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.08);
     const wireGeo = new THREE.TubeGeometry(curve, pts.length * 2, 0.006, 5, false);

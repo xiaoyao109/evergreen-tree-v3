@@ -12,16 +12,20 @@ const MIME = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.m4a': 'audio/mp4',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
 };
 
 export function startServer(root, port = 4321) {
+  const rootDir = path.resolve(root);
   const server = http.createServer((req, res) => {
     const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-    let filePath = path.join(root, urlPath === '/' ? 'index.html' : urlPath);
-    if (!filePath.startsWith(root)) {
+    let filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
+    if (!filePath.startsWith(rootDir)) {
       res.writeHead(403);
       res.end('forbidden');
       return;

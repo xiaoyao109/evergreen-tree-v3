@@ -1,9 +1,9 @@
 {
   "name": "evergreen-nocturne",
   "private": true,
-  "version": "4.0.0",
+  "version": "6.0.0",
   "type": "module",
-  "description": "Evergreen Nocturne V4 - full canopy, cinematic winter night, 12-photo memory ribbon.",
+  "description": "Evergreen Nocturne V6 - two-scene music, couple-photo memories, hidden letter and final quality polish.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",
@@ -11,6 +11,10 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "single": "npm run build:standalone && node tools/build-standalone.mjs",
     "test": "node --test tests/unit/*.test.js",
+    "e2e:v6": "node tools/v6-audit.mjs",
+    "build:24": "node tools/build-24.mjs",
+    "preview:24": "vite preview --outDir dist24 --host 127.0.0.1 --port 4174",
+    "compare:v6": "node tools/make-compare.mjs",
     "shots": "node tools/final-shots.mjs",
     "e2e": "node tools/v4-audit.mjs",
     "e2e:v29-legacy": "node tools/audit-tests.mjs",
@@ -21,7 +25,8 @@
     "three": "0.187.0"
   },
   "devDependencies": {
-    "vite": "^7.0.0",
-    "playwright-core": "^1.55.0"
+    "playwright-core": "^1.55.0",
+    "sharp": "^0.35.6",
+    "vite": "^7.0.0"
   }
 }

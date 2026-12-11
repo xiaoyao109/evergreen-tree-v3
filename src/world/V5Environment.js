@@ -41,10 +41,12 @@ function createPhotoForest({ sampleHeight, texture, radius, count, minHeight, ma
   for (let i = 0; i < count; i += 1) {
     const spacing = (Math.PI * 2) / count;
     const angle = (i / count) * Math.PI * 2 + random.range(-0.52, 0.52) * spacing;
-    const r = radius + random.range(-jitter, jitter);
+    // 让树环出现几处自然的疏密和前后错落，而不是所有树都钉在同一个半径上。
+    const clump = Math.sin(angle * 3 + seed * 0.73) * 2.6 + Math.sin(angle * 7 + seed * 1.9) * 1.0;
+    const r = radius + clump + random.range(-jitter, jitter);
     const x = Math.cos(angle) * r;
     const z = Math.sin(angle) * r;
-    const height = random.range(minHeight, maxHeight);
+    const height = random.next() < 0.035 ? 0.001 : random.range(minHeight, maxHeight);
     const width = height * random.range(0.56, 0.7);
     dummy.position.set(x, sampleHeight(x, z) - 0.16, z);
     dummy.rotation.set(0, angle + random.range(-0.12, 0.12), 0);
@@ -336,12 +338,51 @@ function createRoofSnow(side, material) {
   return mesh;
 }
 
+function makeSmokeTexture(size = 128) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+  for (let i = 0; i < 7; i += 1) {
+    const x = size * (0.36 + Math.random() * 0.28);
+    const y = size * (0.36 + Math.random() * 0.28);
+    const r = size * (0.16 + Math.random() * 0.22);
+    const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, 'rgba(214,224,220,0.20)');
+    grad.addColorStop(0.55, 'rgba(190,204,203,0.10)');
+    grad.addColorStop(1, 'rgba(180,195,195,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function createCabin({ x, z, sampleHeight }) {
   const group = new THREE.Group();
   group.name = 'v5-cabin';
   const y = sampleHeight(x, z) - 0.01;
   group.position.set(x, y, z);
   group.rotation.y = 0.18;
+
+  // 雪地接触阴影：木屋不是浮在雪面上的模型，底座周围需要一层很柔的压暗。
+  const contact = new THREE.Mesh(
+    new THREE.CircleGeometry(1, 36),
+    new THREE.MeshBasicMaterial({
+      map: makeShadowTexture(256),
+      color: '#020708',
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+    }),
+  );
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.set(0, 0.025, 0.15);
+  contact.scale.set(4.7, 3.5, 1);
+  group.add(contact);
 
   const wood = new THREE.MeshStandardMaterial({ color: '#4a2e22', roughness: 0.88, metalness: 0 });
   const woodDark = new THREE.MeshStandardMaterial({ color: '#2f1d18', roughness: 0.9 });
@@ -467,6 +508,28 @@ function createCabin({ x, z, sampleHeight }) {
   group.add(box(0.62, 2.2, 0.62, stone, -1.72, 4.85, -1.55));
   group.add(box(0.78, 0.16, 0.78, snowMat, -1.72, 5.98, -1.55));
 
+  // 非常轻的炊烟：四片低透明度烟团缓慢上升、变大、消散。
+  // 它不参与主光，也不产生额外点光源，只在木屋轮廓外缘留一点生活感。
+  const smokeTexture = makeSmokeTexture(128);
+  const smokeMaterial = new THREE.SpriteMaterial({
+    map: smokeTexture,
+    color: '#c4d1ce',
+    transparent: true,
+    opacity: 0.055,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+  });
+  const smoke = [];
+  for (let i = 0; i < 4; i += 1) {
+    const sprite = new THREE.Sprite(smokeMaterial.clone());
+    sprite.position.set(-1.72, 6.05, -1.55);
+    sprite.scale.set(0.8, 0.9, 1);
+    sprite.userData.phase = i * 0.23;
+    sprite.userData.drift = (i - 1.5) * 0.06;
+    group.add(sprite);
+    smoke.push(sprite);
+  }
+
   const glow = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: makeGlowTexture(128),
@@ -483,6 +546,7 @@ function createCabin({ x, z, sampleHeight }) {
 
   group.userData.glow = glow;
   group.userData.warmMat = warmMat;
+  group.userData.smoke = smoke;
 
   return {
     group,
@@ -602,12 +666,25 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
     sampleHeight,
     texture: photoTree,
     radius: 58,
-    count: 164,
+    count: 100,
     minHeight: 13,
     maxHeight: 21,
     color: '#4f6670',
     seed: 63,
     jitter: 4,
+  }));
+  // 最外圈是默认视角里面积最大的森林。V5 的 164 棵全用同一张树图，
+  // 局部能看出同形重复；V6 拆成两张树图，仍保持密度，只多一个 draw call。
+  group.add(createPhotoForest({
+    sampleHeight,
+    texture: photoTreeAltA,
+    radius: 58.5,
+    count: 64,
+    minHeight: 13.4,
+    maxHeight: 20.2,
+    color: '#526a73',
+    seed: 71,
+    jitter: 4.2,
   }));
 
   const treeSpecs = [
@@ -677,6 +754,19 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
     update(time, camera) {
       const cabinGlow = cabin.group.userData.glow;
       if (cabinGlow) cabinGlow.material.opacity = 0.31 + Math.sin(time * 1.3) * 0.018;
+      const smoke = cabin.group.userData.smoke || [];
+      for (let i = 0; i < smoke.length; i += 1) {
+        const sprite = smoke[i];
+        const p = (time * 0.045 + sprite.userData.phase) % 1;
+        sprite.position.set(
+          -1.72 + sprite.userData.drift * p + Math.sin(time * 0.22 + i) * 0.08 * p,
+          6.05 + p * 2.1,
+          -1.55 + p * 0.18,
+        );
+        const scale = 0.55 + p * 1.15;
+        sprite.scale.set(scale, scale * 1.1, 1);
+        sprite.material.opacity = 0.055 * (1 - p) * Math.min(1, p * 4);
+      }
       for (let i = 0; i < lanterns.length; i += 1) {
         const glow = lanterns[i].userData.glow;
         if (glow) glow.material.opacity = 0.24 + Math.sin(time * (0.8 + i * 0.15) + i * 2.1) * 0.035;

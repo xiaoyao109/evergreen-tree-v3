@@ -20,7 +20,9 @@ function photoSources() {
       if (id !== resolved) return null;
       const inline = process.env.INLINE_PHOTOS === '1';
       const query = inline ? ", query: '?inline'" : '';
-      return `export default import.meta.glob('/src/assets/photos/**/*.{jpg,jpeg,png,webp}', { eager: true${query}, import: 'default' });`;
+      // 默认读取正式照片；测试 24 张压力场景时可用 PHOTO_GLOB 指向测试夹具。
+      const photoGlob = process.env.PHOTO_GLOB || '/src/assets/photos/**/*.{jpg,jpeg,png,webp}';
+      return `export default import.meta.glob('${photoGlob}', { eager: true${query}, import: 'default' });`;
     },
   };
 }
@@ -32,7 +34,9 @@ export default defineConfig({
   plugins: [photoSources()],
   build: {
     target: 'es2020',
-    assetsInlineLimit: 0,
+    // standalone 单文件需要把照片、缩略图和两首 BGM 全部内联；普通云端
+    // 构建仍保持 0，让照片和音频走可缓存的独立静态文件。
+    assetsInlineLimit: process.env.INLINE_PHOTOS === '1' ? 100000000 : 0,
     chunkSizeWarningLimit: 2400,
     cssCodeSplit: false,
   },

@@ -21,7 +21,10 @@ import { createMagicFlow } from './effects/MagicFlow.js';
 import { presetFor } from './world/ribbonLayout.js';
 import { TREE } from './world/treeShape.js';
 import { UI } from './ui/UI.js';
+import { PhotoViewer } from './ui/PhotoViewer.js';
+import { Letter } from './ui/Letter.js';
 import { Chimes } from './audio/Chimes.js';
+import { MusicManager } from './audio/MusicManager.js';
 import { clamp } from './utils/math.js';
 
 const DEFAULT_HINT = '拖动旋转 · 点亮树顶的星';
@@ -100,7 +103,11 @@ export class App {
     }
 
     try {
-      this.init();
+      this.init().catch((error) => {
+        console.error('[evergreen] init failed', error);
+        this.errors.push(String(error?.message || error));
+        this.showFallback(error);
+      });
     } catch (error) {
       console.error('[evergreen] init failed', error);
       this.errors.push(String(error?.message || error));
@@ -133,18 +140,42 @@ export class App {
     };
   }
 
-  init() {
+  async init() {
     this.bootPhases = {};
     const mark = (key) => { this.bootPhases[key] = Math.round(performance.now()); };
     this._mark = mark;
     mark('start');
     this.ui = new UI();
+    this.ui.setLoading(0.04);
     this.mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 780;
     this.adaptive = this.params.get('adaptive') !== '0';
     this.dprCap = this.mobile
       ? config.performance.maxPixelRatioMobile
       : config.performance.maxPixelRatioDesktop;
     this.initialLevel = pickQuality({ mobile: this.mobile, forced: this.forcedQuality });
+
+    this.viewer = new PhotoViewer({
+      onPrev: () => this.stepFocus(-1),
+      onNext: () => this.stepFocus(1),
+      onClose: () => this.closeFocus(),
+    });
+    this.letter = new Letter({
+      onClose: () => this.closeLetter(),
+    });
+    this.music = new MusicManager({
+      enabled: Boolean(config.options.sound),
+      volume: config.options.musicVolume ?? 1,
+      onState: (state) => this.ui.setSoundState(state),
+    });
+    this.chimes = new Chimes({ music: this.music });
+    this.chimes.setEnabled(this.music.state.enabled);
+    this.ui.setSoundState(this.music.state);
+
+    // 先把真实照片宽高比读完，再创建丝带。这样横版、竖版和方形照片
+    // 从第一帧就按真实比例排版，不会先按错误比例展开再跳一下。
+    this.photos = await buildPhotoList({
+      onProgress: (progress) => this.ui.setLoading(0.05 + progress * 0.16),
+    });
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
@@ -200,13 +231,12 @@ export class App {
       onClosePhoto: () => this.closeFocus(),
       onCloseEgg: () => this.exitEgg(),
       onToggleSound: () => this.toggleSound(),
+      onVolume: (value) => this.music.setVolume(value),
       onStarKey: () => this.illuminate(),
+      onOpenLetter: () => this.openLetter(),
     });
-    this.ui.setSound(Boolean(config.options.sound));
+    this.ui.setSoundState(this.music.state);
     this.ui.setStarKeyVisible(false);
-
-    this.chimes = new Chimes();
-    this.chimes.setEnabled(Boolean(config.options.sound));
 
     mark('quality');
     this.egg = createEasterEgg({
@@ -218,6 +248,7 @@ export class App {
       cameraRig: this.cameraRig,
       ui: this.ui,
       chime: this.chimes,
+      audio: this.music,
       reducedMotion: this.reduceMotion,
     });
 
@@ -312,8 +343,6 @@ export class App {
     // V4 的画质分级不改变树冠体积：只收最细的近景小枝。
     const needleDensity = level === 3 ? 0.82 : level === 2 ? 0.92 : 1;
     const needleCount = this.mobile ? 54000 : 90000;
-
-    this.photos = buildPhotoList();
 
     // 仅用于压力测试：?photos=24&stress=1 会把现有照片循环成 24 张，
     // 验证布局、时间线和资源稳定性；正式默认仍是 12 张不重复照片。
@@ -442,6 +471,16 @@ export class App {
     window.addEventListener(
       'keydown',
       (event) => {
+        if (this.letter?.open) {
+          if (event.key === 'Escape') this.closeLetter();
+          return;
+        }
+        if (this.viewer?.open) {
+          if (event.key === 'Escape') this.closeFocus();
+          else if (event.key === 'ArrowLeft') this.stepFocus(-1);
+          else if (event.key === 'ArrowRight') this.stepFocus(1);
+          return;
+        }
         if (event.key !== 'Escape') return;
         if (this.focusIndex >= 0) this.closeFocus();
         else if (this.egg && this.egg.act !== 'sealed') this.exitEgg();
@@ -449,13 +488,26 @@ export class App {
       { signal },
     );
 
+    // 浏览器允许时，任意第一次真实操作都可以解锁音频；这不是“自动播放
+    // 失败后的重试循环”，只监听一次，避免反复 resume 干扰用户。
+    const unlockAudio = () => {
+      if (this.music?.state.enabled && !this.music.state.playing) {
+        this.music.unlock().catch(() => {});
+      }
+    };
+    window.addEventListener('pointerdown', unlockAudio, { signal, once: true });
+    window.addEventListener('keydown', unlockAudio, { signal, once: true });
+
     document.addEventListener(
       'visibilitychange',
       () => {
-        if (document.hidden) this.stopLoop();
-        else if (!this.contextLost) {
+        if (document.hidden) {
+          this.stopLoop();
+          this.music?.setHidden(true);
+        } else if (!this.contextLost) {
           this.lastFrame = performance.now();
           this.startLoop();
+          this.music?.setHidden(false);
         }
       },
       { signal },
@@ -583,7 +635,7 @@ export class App {
     this.winter.update(dt, this.elapsed);
     this.environmentV5.update(this.elapsed, this.camera);
 
-    if (this.focusIndex >= 0) {
+    if (this.focusIndex >= 0 && this.ribbon?.group.visible) {
       const card = this.photoScreenRect(this.focusIndex);
       if (card) this.post.setFocus(true, card.cx, card.cy, card.hx, card.hy);
       else this.post.setFocus(false);
@@ -743,49 +795,74 @@ export class App {
     if (!item || item.reveal < 0.72 || !item.loaded) return;
 
     if (this.focusIndex >= 0) {
-      this.ribbon.setFocus(-1);
-      this.ui.closeCaption();
+      // 连续浏览：只换 DOM 照片，不重置相机、不重播音乐。
+      this.focusIndex = index;
+      this.viewer.show(index, this.photos);
+      this.chimes.photo();
+      return;
     }
 
-    const pose = this.getPhotoPose(index);
-    if (!pose) return;
-
-    const mobile = this.cameraRig.isMobile;
-    const landscape = this.cameraRig.isLandscape;
-    const aspect = item.width / item.height;
-    const base = landscape ? 3.9 : mobile ? 3.35 : 2.55;
-    const distance = base * clamp(1.05 / Math.max(0.62, aspect), 0.82, 1.32);
-    const lift = landscape ? 0.24 : 0.4;
-    const lifted = pose.position.clone().addScaledVector(pose.normal, lift);
-    lifted.y += 0.1;
-    const lowCard = clamp((2.1 - pose.position.y) / 1.1, 0, 1);
-    const camPos = lifted.clone().addScaledVector(pose.normal, distance);
-    camPos.y += (mobile ? 0.1 : 0.08) + lowCard * 0.55;
-    // 桌面把照片放在画面左侧，右侧留给说明卡；手机说明卡在底部，
-    // 照片必须真正居中，否则竖屏窄视野会把相框裁掉一半。
-    const target = pose.position.clone();
-    target.y += mobile ? 0.04 : -0.02;
-    target.y += lowCard * 0.02;
-    if (!mobile) {
-      // 桌面构图：视线中心略偏照片右侧，让照片落在画面左侧，右侧留给说明卡。
-      const direction = target.clone().sub(camPos).normalize();
-      const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), direction).normalize();
-      target.addScaledVector(right, -0.56);
-    }
-
-    this.cameraRig.setOverride(camPos, target);
+    // 相机只做一个克制的推近，真正清晰的照片由 DOM 层承载。
+    // 树、彩灯线、礼物和丝带在这一状态下让位，避免任何角度切到人物头部。
+    const direction = this.cameraRig.target.clone().sub(this.camera.position).normalize();
+    const camPos = this.camera.position.clone().addScaledVector(direction, 0.82);
+    this.cameraRig.setOverride(camPos, this.cameraRig.target.clone());
+    this.focusIndex = index;
     this.ribbon.setFocus(index);
-    this.ui.openCaption(pose, this.photos.length);
-    this.ui.setFocusModeUI(true);
-    this.stage.classList.add('is-focus');
-    // 焦点模式是“看照片”，不是“隔着树枝看照片”：树冠与礼物暂时隐藏，
-    // 避免任何角度的照片被近处枝叶切掉半边。退出焦点后立即恢复。
+    this.ribbon.group.visible = false;
     if (this.tree) this.tree.group.visible = false;
     if (this.decor) this.decor.group.visible = false;
-    this.focusIndex = index;
+    if (this.star) this.star.group.visible = false;
+    if (this.magic) this.magic.group.visible = false;
+
+    this.ui.setFocusModeUI(true);
+    this.stage.classList.add('is-focus');
+    this.viewer.show(index, this.photos);
     this.chimes.photo();
     this.canvas.classList.remove('is-pointing');
     this.ribbon.setHover(-1);
+    this.post.setFocus(false);
+  }
+
+  stepFocus(delta) {
+    if (this.focusIndex < 0 || !this.viewer?.open) return;
+    if (delta > 0) this.viewer.next();
+    else this.viewer.prev();
+    this.focusIndex = this.viewer.currentIndex;
+    this.chimes.photo();
+  }
+
+  closeFocus() {
+    if (this.focusIndex < 0 && !this.viewer?.open) return;
+    this.viewer?.close();
+    this.ribbon?.setFocus(-1);
+    if (this.ribbon) this.ribbon.group.visible = true;
+    if (this.tree) this.tree.group.visible = true;
+    if (this.decor) this.decor.group.visible = true;
+    if (this.star) this.star.group.visible = true;
+    if (this.magic) this.magic.group.visible = Boolean(this.egg && this.egg.act !== 'sealed');
+    this.ui.setFocusModeUI(false);
+    this.stage.classList.remove('is-focus');
+    this.cameraRig.clearOverride();
+    this.focusIndex = -1;
+    this.idleTime = 0;
+    this.chimes.click();
+    this.post.setFocus(false);
+    if (this.egg && this.egg.act !== 'sealed') {
+      this.cameraRig.radiusGoal = Math.min(19.5, this.cameraRig.baseRadius * 1.07);
+      this.cameraRig.phiGoal = this.cameraRig.basePhi + 0.015;
+    }
+  }
+
+  openLetter() {
+    if (!this.letter?.enabled || this.egg?.act === 'sealed') return;
+    this.letter.show();
+    this.chimes.click();
+  }
+
+  closeLetter() {
+    this.letter?.close();
+    this.chimes.click();
   }
 
   getPhotoPose(index) {
@@ -813,24 +890,6 @@ export class App {
     };
   }
 
-  closeFocus() {
-    if (this.focusIndex < 0) return;
-    this.ribbon.setFocus(-1);
-    this.ui.closeCaption();
-    this.ui.setFocusModeUI(false);
-    this.stage.classList.remove('is-focus');
-    if (this.tree) this.tree.group.visible = true;
-    if (this.decor) this.decor.group.visible = true;
-    this.cameraRig.clearOverride();
-    this.focusIndex = -1;
-    this.idleTime = 0;
-    this.chimes.click();
-    if (this.egg && this.egg.act !== 'sealed') {
-      this.cameraRig.radiusGoal = Math.min(19.5, this.cameraRig.baseRadius * 1.07);
-      this.cameraRig.phiGoal = this.cameraRig.basePhi + 0.015;
-    }
-  }
-
   exitEgg() {
     if (!this.egg || this.egg.act === 'sealed') return;
     if (this.focusIndex >= 0) this.closeFocus();
@@ -839,13 +898,21 @@ export class App {
     this.ribbon.setHaloMode(false);
   }
 
-  toggleSound() {
-    const on = !this.chimes.enabled;
-    this.chimes.setEnabled(on);
-    this.ui.setSound(on);
-    config.options.sound = on;
-    if (on) this.chimes.click();
-    this.ui.toast(on ? '声音已开启' : '声音已关闭', 1800);
+  async toggleSound() {
+    if (this.music.state.playing) {
+      this.music.disable();
+      this.chimes.setEnabled(false);
+      this.ui.toast('声音已关闭', 1600);
+      return;
+    }
+    this.chimes.setEnabled(true);
+    const ok = await this.music.enable();
+    if (ok) {
+      this.chimes.click();
+      this.ui.toast('声音已开启', 1600);
+    } else {
+      this.ui.toast('浏览器还在等待一次点击，再试一次即可', 2400);
+    }
   }
 
   photoScreenPosition(index) {
@@ -915,8 +982,13 @@ export class App {
     this.ready = true;
     this.ui.finishLoading();
     this.ui.setStarKeyVisible(true);
-    this.ui.setHint(DEFAULT_HINT);
+    this.ui.setHint(config.star?.hint || DEFAULT_HINT);
     this.ui.setFocusModeUI(false);
+
+    // 首次进入尝试自动播放；被浏览器拒绝时只显示一个克制的“开启声音”
+    // 入口，不弹原生提示，也不阻断星星和照片交互。
+    this.music.tryAutoplay().catch(() => {});
+    this.ui.setSoundState(this.music.state);
 
     // a gentle dolly-in after the loading curtain lifts
     if (this.reduceMotion) {
@@ -969,6 +1041,7 @@ export class App {
       size: [this.renderer?.domElement.width ?? 0, this.renderer?.domElement.height ?? 0],
       photos: this.photos?.length ?? 0,
       loaded: this.photoLoaded,
+      photoAspects: this.photos?.map((photo) => Number(Number(photo.aspect).toFixed(3))) ?? [],
       visiblePhotos: this.ribbon?.visibleCount ?? 0,
       revealed: this.ribbon?.revealed ?? false,
       needles: this.tree?.needleCount ?? 0,
@@ -976,6 +1049,8 @@ export class App {
       halo: Boolean(this.haloMode),
       quality: this.quality?.level ?? 0,
       software: Boolean(this.softwareRenderer),
+      music: this.music?.state ?? null,
+      musicContext: this.music?.contextState ?? 'none',
       bootPhases: this.bootPhases || null,
       errors: this.errors.slice(),
       heapMB:
@@ -1004,6 +1079,20 @@ export class App {
       stats: () => app.stats(),
       focusPhoto: (index) => app.focusPhoto(index),
       closeFocus: () => app.closeFocus(),
+      nextPhoto: () => app.stepFocus(1),
+      prevPhoto: () => app.stepFocus(-1),
+      toggleSound: () => app.toggleSound(),
+      setSound: async (on) => {
+        if (on) return app.music.enable();
+        app.music.disable();
+        return false;
+      },
+      setVolume: (value) => app.music.setVolume(value),
+      musicState: () => app.music?.debugState(),
+      // 仅给本地实录脚本使用：拿到真实的 WebAudio 总线，不伪造声音。
+      captureStream: () => app.music?.captureStream ?? null,
+      openLetter: () => app.openLetter(),
+      closeLetter: () => app.closeLetter(),
       triggerStar: () => app.toggleStar(),
       enterEgg: () => app.illuminate(),
       exitEgg: () => app.exitEgg(),
@@ -1069,7 +1158,10 @@ export class App {
     this.environmentV5?.dispose();
     this.environment?.dispose();
     this.post?.dispose();
+    this.viewer?.destroy();
+    this.letter?.destroy();
     this.chimes?.dispose();
+    this.music?.dispose();
     this.ui?.destroy();
     this.renderer?.dispose();
     this.renderer?.forceContextLoss?.();

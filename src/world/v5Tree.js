@@ -403,7 +403,7 @@ export function buildV5Tree(options = {}) {
       lightPoints.push({
         position: new THREE.Vector3(Math.cos(angle) * radius, y + random.range(-0.07, 0.07), Math.sin(angle) * radius),
         phase: random.range(0, TAU),
-        speed: random.range(0.35, 1.45),
+        speed: random.range(0.22, 2.15),
         warm: random.next(),
         strand: s,
         index: i,
@@ -417,7 +417,7 @@ export function buildV5Tree(options = {}) {
     lightPoints.push({
       position: tip.position.clone().addScaledVector(radial, 0.03).add(new THREE.Vector3(0, random.range(-0.12, -0.03), 0)),
       phase: random.range(0, TAU),
-      speed: random.range(0.35, 1.5),
+      speed: random.range(0.22, 2.3),
       warm: random.next(),
     });
   }

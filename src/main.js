@@ -1,4 +1,5 @@
 import './styles.css';
+import './styles-v6.css';
 import { App } from './App.js';
 
 function boot() {

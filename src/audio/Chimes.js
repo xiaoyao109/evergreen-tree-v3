@@ -1,16 +1,29 @@
 /**
- * Tiny WebAudio bell synth. No audio files are shipped, so there is no
- * licensing question and the page stays light. Audio only starts after a
- * deliberate gesture, which keeps autoplay policies happy.
+ * Tiny WebAudio bell synth. No audio files are shipped for the SFX, so there
+ * is no separate sample-licensing question. It shares the MusicManager's
+ * AudioContext and sfx bus, which keeps one clock and lets the sound switch
+ * control both music and bells consistently.
  */
 export class Chimes {
-  constructor() {
+  constructor({ music = null } = {}) {
+    this.music = music;
     this.context = null;
-    this.enabled = false;
     this.master = null;
+    this.enabled = false;
+  }
+
+  attach(music) {
+    this.music = music;
   }
 
   ensure() {
+    if (this.music) {
+      const ctx = this.music.ensureContext();
+      if (!ctx) return null;
+      this.context = ctx;
+      this.master = this.music.sfxBus;
+      return ctx;
+    }
     if (!this.context) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
@@ -27,7 +40,7 @@ export class Chimes {
 
   setEnabled(value) {
     this.enabled = value;
-    // Do not create the AudioContext here: merely flipping the switch should
+    // Do not create an AudioContext here: merely flipping the switch should
     // not trigger autoplay warnings. It is created on the first real note.
   }
 
@@ -89,10 +102,11 @@ export class Chimes {
 
   dispose() {
     this.enabled = false;
-    if (this.context) {
+    // MusicManager owns the shared context; do not close it here.
+    if (!this.music && this.context) {
       this.context.close?.().catch(() => {});
-      this.context = null;
-      this.master = null;
     }
+    this.context = null;
+    this.master = null;
   }
 }

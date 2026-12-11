@@ -96,6 +96,23 @@ export function createStar(options = {}) {
   mesh.name = 'star-solid';
   group.add(mesh);
 
+  // 极细的金色边缘：让五角星在远景里也有清楚的轮廓高光，
+  // 但不把星体加厚成一团发光块。
+  const edgeGeometry = new THREE.EdgesGeometry(geometry, 34);
+  const edgeMaterial = new THREE.LineBasicMaterial({
+    color: '#ffe1a1',
+    transparent: true,
+    opacity: 0.26,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false,
+  });
+  const edge = new THREE.LineSegments(edgeGeometry, edgeMaterial);
+  edge.name = 'star-edge';
+  edge.scale.setScalar(1.002);
+  edge.renderOrder = 2;
+  mesh.add(edge);
+
   // 星芯：贴在星体前的一小块暖光，让中心比边缘更亮，但不涂抹轮廓
   const coreMaterial = new THREE.SpriteMaterial({
     map: makeGlowTexture(128),
@@ -241,6 +258,7 @@ export function createStar(options = {}) {
       // 不是一团过曝的白色光斑。
       material.emissiveIntensity = 0.16 + breathe * 0.04 + flash * 0.7;
       material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.55 + flash, 0, 1));
+      edgeMaterial.opacity = 0.2 + breathe * 0.05 + flash * 0.18;
 
       const size = 1 + breathe * 0.012 + flash * 0.1;
       mesh.scale.setScalar(baseScale * size);
@@ -277,6 +295,8 @@ export function createStar(options = {}) {
     dispose() {
       geometry.dispose();
       material.dispose();
+      edgeGeometry.dispose();
+      edgeMaterial.dispose();
       coreMaterial.map?.dispose();
       coreMaterial.dispose();
       haloMaterial.map?.dispose();

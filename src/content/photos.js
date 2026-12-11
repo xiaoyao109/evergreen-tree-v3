@@ -1,29 +1,23 @@
 import { config } from '../config.js';
 import photoSources from 'virtual:photo-sources';
+import { normalizePhotoEntries } from './photoModel.js';
 
 /**
- * 照片清单（V3）
+ * 照片清单（V6）
  * ---------------------------------------------------------------------
- * 常规云端版本：照片是独立静态资源，启动时只取 320px 缩略图，
- * 点亮圣诞树后再按需加载 800px 原图。standalone 构建时由 Vite 插件
+ * 常规云端版本：照片是独立静态资源，启动时只取 480px 缩略图，
+ * 点亮圣诞树后再按需加载原图。standalone 构建时由 Vite 插件
  * 换成 ?inline，单文件里仍然自包含。
+ *
+ * 文案匹配已从“按文件名排序 + 数组下标”改为 file / id 映射，
+ * 因此换照片、改文件名或插入新照片不会把文案串到别人身上。
  */
 
-function fileName(path) {
-  return path.split('/').pop() || path;
-}
-
-function baseName(path) {
-  return fileName(path).replace(/\.[a-z0-9]+$/i, '');
-}
-
-function placeholder(index) {
+function makePlaceholder(index) {
   const canvas = document.createElement('canvas');
   canvas.width = 720;
   canvas.height = 900;
   const ctx = canvas.getContext('2d');
-  const warm = config.theme.warm;
-  const gold = config.theme.gold;
 
   const grad = ctx.createLinearGradient(0, 0, 720, 900);
   grad.addColorStop(0, '#0c2a2b');
@@ -56,54 +50,77 @@ function placeholder(index) {
   ctx.font = '300 16px "Microsoft YaHei", sans-serif';
   ctx.fillText('A MEMORY', 360, 506);
 
-  ctx.fillStyle = warm;
-  ctx.fillRect(340, 540, 40, 1);
-  ctx.fillStyle = gold;
-  ctx.fillRect(352, 552, 16, 1);
-
   return canvas.toDataURL('image/jpeg', 0.82);
 }
 
-export function buildPhotoList() {
-  const entries = Object.entries(photoSources);
-  const thumbs = new Map();
-  for (const [path, src] of entries) {
-    if (path.includes('/thumbs/')) thumbs.set(fileName(path), src);
-  }
-  const fulls = entries
-    .filter(([path]) => !path.includes('/thumbs/'))
-    .sort(([a], [b]) => a.localeCompare(b, 'en'));
-
-  if (fulls.length === 0) {
-    return Array.from({ length: Math.min(8, config.photos.length || 6) }, (_, index) => {
-      const caption = config.photos[index] || {};
-      return {
-        id: `placeholder-${index + 1}`,
-        src: placeholder(index),
-        thumb: null,
-        file: `placeholder-${index + 1}.jpg`,
-        index,
-        aspect: caption.aspect ?? 0.8,
-        title: caption.title || `${config.defaultPhotoTitle} ${index + 1}`,
-        date: caption.date || '',
-        note: caption.note || '把照片放进 src/assets/photos，它就会挂到这里。',
-      };
-    });
-  }
-
-  return fulls.map(([path, src], index) => {
+export function placeholderPhotos(count = 12) {
+  const total = Math.max(12, count, config.photos.length);
+  return Array.from({ length: total }, (_, index) => {
     const caption = config.photos[index] || {};
-    const base = baseName(path);
     return {
-      id: caption.id || base,
-      src,
-      thumb: thumbs.get(fileName(path)) || null,
-      file: fileName(path),
+      id: caption.id || `placeholder-${index + 1}`,
+      src: makePlaceholder(index),
+      thumb: null,
+      file: caption.file || `placeholder-${String(index + 1).padStart(2, '0')}.jpg`,
       index,
+      order: index,
       aspect: caption.aspect ?? 0.8,
-      title: caption.title || `${config.defaultPhotoTitle} ${String(index + 1).padStart(2, '0')}`,
+      title: caption.title || `${config.defaultPhotoTitle} ${index + 1}`,
       date: caption.date || '',
-      note: caption.note || '',
+      place: caption.place || '',
+      note: caption.note || '把照片放进 src/assets/photos，它就会挂到这里。',
+      focus: caption.focus || null,
+      isPlaceholder: true,
     };
   });
+}
+
+function imageAspect(src) {
+  return new Promise((resolve) => {
+    if (!src) {
+      resolve(null);
+      return;
+    }
+    const image = new Image();
+    image.decoding = 'async';
+    image.onload = () => {
+      resolve(image.naturalWidth && image.naturalHeight ? image.naturalWidth / image.naturalHeight : null);
+    };
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+}
+
+/**
+ * 启动前读取缩略图真实宽高比；只有尺寸探测，不把整张原图塞进内存。
+ * 若照片为空，回退到至少 12 张占位卡，保持丝带和布局可测试。
+ */
+export async function buildPhotoList({ onProgress = null } = {}) {
+  const entries = Object.entries(photoSources).map(([path, src]) => ({ path, src }));
+  const fulls = entries.filter(
+    (entry) => !entry.path.includes('/thumbs/') && !entry.path.includes('\\thumbs\\'),
+  );
+
+  if (fulls.length === 0) {
+    onProgress?.(1);
+    return placeholderPhotos();
+  }
+
+  const aspectMap = new Map();
+  let done = 0;
+  await Promise.all(
+    fulls.map(async (entry) => {
+      const thumbEntry = entries.find(
+        (candidate) =>
+          (candidate.path.includes('/thumbs/') || candidate.path.includes('\\thumbs\\')) &&
+          candidate.path.split(/[\\/]/).pop() === entry.path.split(/[\\/]/).pop(),
+      );
+      const aspect = await imageAspect(thumbEntry?.src || entry.src);
+      if (aspect) aspectMap.set(entry.path, aspect);
+      done += 1;
+      onProgress?.(done / fulls.length);
+    }),
+  );
+
+  return normalizePhotoEntries(entries, config.photos, aspectMap);
 }

@@ -1,0 +1,832 @@
+{
+  "startedAt": "2026-12-11T12:00:47.651Z",
+  "desktop": {
+    "initial": {
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": "christmas",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": null
+          }
+        },
+        "active": [
+          "christmas"
+        ],
+        "currentTime": 1.0613333333333332
+      },
+      "photos": [
+        {
+          "file": "01-winter-window.jpg",
+          "title": "十二月的窗",
+          "aspect": 0.8
+        },
+        {
+          "file": "02-first-snow.jpg",
+          "title": "第一场雪",
+          "aspect": 0.8
+        },
+        {
+          "file": "03-hot-cocoa.jpg",
+          "title": "热可可",
+          "aspect": 0.8
+        },
+        {
+          "file": "04-old-record.jpg",
+          "title": "旧唱片",
+          "aspect": 0.8
+        },
+        {
+          "file": "10-snow-tram.jpg",
+          "title": "雪夜电车",
+          "aspect": 1.5017064846416381
+        },
+        {
+          "file": "05-walk-home.jpg",
+          "title": "晚归的路",
+          "aspect": 0.8
+        },
+        {
+          "file": "06-gifts.jpg",
+          "title": "树下的礼物",
+          "aspect": 0.8
+        },
+        {
+          "file": "11-fire-cat.jpg",
+          "title": "炉边猫",
+          "aspect": 0.8
+        },
+        {
+          "file": "07-kitchen-light.jpg",
+          "title": "厨房里的光",
+          "aspect": 0.8
+        },
+        {
+          "file": "08-christmas-eve.jpg",
+          "title": "平安夜",
+          "aspect": 0.8
+        },
+        {
+          "file": "09-eve-table.jpg",
+          "title": "平安夜桌",
+          "aspect": 0.8
+        },
+        {
+          "file": "12-park-bench.jpg",
+          "title": "雪停之后",
+          "aspect": 1
+        }
+      ],
+      "render": {
+        "ready": true,
+        "mode": "idle",
+        "act": "sealed",
+        "camera": [
+          3.95,
+          8.45,
+          15.76
+        ],
+        "fps": 180.2,
+        "drawCalls": 169,
+        "triangles": 827259,
+        "points": 4018,
+        "lines": 128,
+        "geometries": 141,
+        "textures": 40,
+        "programs": 82,
+        "dpr": 1,
+        "size": [
+          1280,
+          800
+        ],
+        "photos": 12,
+        "loaded": 12,
+        "photoAspects": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1.502,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1
+        ],
+        "visiblePhotos": 0,
+        "revealed": false,
+        "needles": 0,
+        "treeScheme": "v5",
+        "halo": false,
+        "quality": 1,
+        "software": false,
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": true,
+          "loading": false,
+          "blocked": false,
+          "hidden": false,
+          "scene": "sealed",
+          "desiredTrack": "christmas",
+          "currentTrack": "christmas",
+          "volume": 1,
+          "error": null
+        },
+        "musicContext": "running",
+        "bootPhases": {
+          "start": 593,
+          "renderer": 1407,
+          "preWorld": 1407,
+          "world": 2842,
+          "quality": 2842,
+          "loop": 3146,
+          "finishBoot": 3146
+        },
+        "errors": [],
+        "heapMB": 81
+      }
+    },
+    "opened": {
+      "act": "igniting",
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "igniting",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 1.76
+      }
+    },
+    "titles": [
+      {
+        "index": "01",
+        "title": "十二月的窗",
+        "meta": "2026 · 12 · 03 · 窗边",
+        "note": "窗上起了雾，屋里刚好有一盏灯。",
+        "open": true
+      },
+      {
+        "index": "02",
+        "title": "第一场雪",
+        "meta": "2026 · 12 · 08 · 雪街",
+        "note": "雪落下来的时候，整条街都安静了。",
+        "open": true
+      },
+      {
+        "index": "03",
+        "title": "热可可",
+        "meta": "2026 · 12 · 12 · 家里",
+        "note": "你说冬天最适合捧着一杯热的东西。",
+        "open": true
+      },
+      {
+        "index": "04",
+        "title": "旧唱片",
+        "meta": "2026 · 12 · 16 · 客厅",
+        "note": "同一首歌，今年听起来不太一样。",
+        "open": true
+      },
+      {
+        "index": "05",
+        "title": "雪夜电车",
+        "meta": "2026 · 12 · 18 · 街角",
+        "note": "末班车从雪里开过来，像一小段暖色的梦。",
+        "open": true
+      },
+      {
+        "index": "06",
+        "title": "晚归的路",
+        "meta": "2026 · 12 · 19 · 回家的路",
+        "note": "灯把影子拉得很长，像一条回家的丝带。",
+        "open": true
+      },
+      {
+        "index": "07",
+        "title": "树下的礼物",
+        "meta": "2026 · 12 · 21 · 圣诞树下",
+        "note": "包装纸有点皱，但心意是平整的。",
+        "open": true
+      },
+      {
+        "index": "08",
+        "title": "炉边猫",
+        "meta": "2026 · 12 · 22 · 炉边",
+        "note": "它把整个冬天，蜷成了一个温暖的圆。",
+        "open": true
+      },
+      {
+        "index": "09",
+        "title": "厨房里的光",
+        "meta": "2026 · 12 · 23 · 厨房",
+        "note": "烤箱亮着，冬天就有了具体的形状。",
+        "open": true
+      },
+      {
+        "index": "10",
+        "title": "平安夜",
+        "meta": "2026 · 12 · 24 · 窗边",
+        "note": "愿这一夜的光，留到很远的以后。",
+        "open": true
+      },
+      {
+        "index": "11",
+        "title": "平安夜桌",
+        "meta": "2026 · 12 · 24 · 餐桌",
+        "note": "两只杯子，一束松枝，窗外正好落雪。",
+        "open": true
+      },
+      {
+        "index": "12",
+        "title": "雪停之后",
+        "meta": "2026 · 12 · 24 · 公园",
+        "note": "长椅空着，雪替谁坐了一会儿。",
+        "open": true
+      }
+    ],
+    "seen": [
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01",
+      "01"
+    ],
+    "focusAfter": {
+      "index": "01",
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "open",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 18
+      },
+      "mastOpacity": "0",
+      "viewerOpacity": "1"
+    },
+    "t0": 16.44,
+    "afterCloseFocus": {
+      "enabled": true,
+      "unlocked": true,
+      "playing": true,
+      "loading": false,
+      "blocked": false,
+      "hidden": false,
+      "scene": "open",
+      "desiredTrack": "memory",
+      "currentTrack": "memory",
+      "volume": 1,
+      "error": null,
+      "contextState": "running",
+      "tracks": {
+        "christmas": {
+          "title": "长夜常青 · 圣诞夜",
+          "src": "/src/assets/audio/christmas-nocturne.m4a",
+          "volume": 0.62,
+          "loop": true,
+          "duration": 53
+        },
+        "memory": {
+          "title": "长夜常青 · 给你的回忆",
+          "src": "/src/assets/audio/memory-nocturne.m4a",
+          "volume": 0.56,
+          "loop": true,
+          "duration": 52
+        }
+      },
+      "active": [
+        "memory"
+      ],
+      "currentTime": 20.52
+    },
+    "closed": {
+      "act": "sealed",
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": "christmas",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "christmas"
+        ],
+        "currentTime": 23.541333333333334
+      }
+    },
+    "rapid": [
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      },
+      {
+        "act": "igniting",
+        "track": "memory"
+      }
+    ],
+    "afterRapid": {
+      "act": "igniting",
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "igniting",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 25.981333333333332
+      }
+    },
+    "muted": {
+      "music": {
+        "enabled": false,
+        "unlocked": true,
+        "playing": false,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "open",
+        "desiredTrack": "memory",
+        "currentTrack": null,
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [],
+        "currentTime": 27.701333333333334
+      },
+      "label": "开启声音"
+    },
+    "unmuted": {
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "open",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 29.12
+      },
+      "label": "音乐开启"
+    },
+    "hidden": {
+      "enabled": true,
+      "unlocked": true,
+      "playing": true,
+      "loading": false,
+      "blocked": false,
+      "hidden": true,
+      "scene": "open",
+      "desiredTrack": "memory",
+      "currentTrack": "memory",
+      "volume": 1,
+      "error": null,
+      "contextState": "running",
+      "tracks": {
+        "christmas": {
+          "title": "长夜常青 · 圣诞夜",
+          "src": "/src/assets/audio/christmas-nocturne.m4a",
+          "volume": 0.62,
+          "loop": true,
+          "duration": 53
+        },
+        "memory": {
+          "title": "长夜常青 · 给你的回忆",
+          "src": "/src/assets/audio/memory-nocturne.m4a",
+          "volume": 0.56,
+          "loop": true,
+          "duration": 52
+        }
+      },
+      "active": [
+        "memory"
+      ],
+      "currentTime": 29.52
+    },
+    "visible": {
+      "enabled": true,
+      "unlocked": true,
+      "playing": true,
+      "loading": false,
+      "blocked": false,
+      "hidden": false,
+      "scene": "open",
+      "desiredTrack": "memory",
+      "currentTrack": "memory",
+      "volume": 1,
+      "error": null,
+      "contextState": "running",
+      "tracks": {
+        "christmas": {
+          "title": "长夜常青 · 圣诞夜",
+          "src": "/src/assets/audio/christmas-nocturne.m4a",
+          "volume": 0.62,
+          "loop": true,
+          "duration": 53
+        },
+        "memory": {
+          "title": "长夜常青 · 给你的回忆",
+          "src": "/src/assets/audio/memory-nocturne.m4a",
+          "volume": 0.56,
+          "loop": true,
+          "duration": 52
+        }
+      },
+      "active": [
+        "memory"
+      ],
+      "currentTime": 30.741333333333333
+    },
+    "letter": {
+      "open": true,
+      "paragraphs": 3,
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "open",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 31.581333333333333
+      }
+    },
+    "letterClosed": true,
+    "errors": []
+  },
+  "mobile": {
+    "layout": {
+      "image": {
+        "w": 366,
+        "h": 459.5,
+        "top": 56,
+        "bottom": 515.5
+      },
+      "frame": {
+        "w": 374,
+        "h": 467.5,
+        "top": 52,
+        "bottom": 519.5
+      },
+      "caption": {
+        "w": 374,
+        "h": 103.484375,
+        "top": 529.5
+      },
+      "overflow": false
+    },
+    "beforeSwipe": "01",
+    "afterSwipe": "02",
+    "letter": {
+      "open": true,
+      "rect": {
+        "x": 12.0006103515625,
+        "y": 121.0362548828125,
+        "width": 365.998779296875,
+        "height": 601.9354858398438,
+        "top": 121.0362548828125,
+        "right": 377.9993896484375,
+        "bottom": 722.9717407226562,
+        "left": 12.0006103515625
+      },
+      "scrollable": true
+    },
+    "errors": []
+  },
+  "blocked": {
+    "before": {
+      "music": {
+        "enabled": true,
+        "unlocked": false,
+        "playing": false,
+        "loading": false,
+        "blocked": true,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": null,
+        "volume": 1,
+        "error": null,
+        "contextState": "suspended",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": null
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": null
+          }
+        },
+        "active": [],
+        "currentTime": 0
+      },
+      "cueVisible": true,
+      "label": "开启声音"
+    },
+    "after": {
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": "christmas",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": null
+          }
+        },
+        "active": [
+          "christmas"
+        ],
+        "currentTime": 1.6213333333333333
+      },
+      "cueVisible": false,
+      "label": "音乐开启"
+    },
+    "errors": []
+  },
+  "failedAudio": {
+    "failed": {
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": false,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": null,
+        "volume": 1,
+        "error": "Failed to fetch",
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "/src/assets/audio/christmas-nocturne.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": null
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "/src/assets/audio/memory-nocturne.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": null
+          }
+        },
+        "active": [],
+        "currentTime": 1.32
+      },
+      "label": "开启声音",
+      "cueVisible": false
+    },
+    "errors": [
+      "console: Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  "errors": [],
+  "finishedAt": "2026-12-11T12:01:53.949Z"
+}
