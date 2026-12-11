@@ -28,11 +28,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            4.28,
+            4.2,
             8.45,
             16.68
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 183,
           "triangles": 827281,
           "points": 4729,
@@ -83,13 +83,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -101,7 +101,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -111,13 +111,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -126,84 +126,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -232,7 +232,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 102
+          "heapMB": 85
         }
       }
     },
@@ -264,11 +264,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            4.41,
+            4.36,
             8.46,
-            16.84
+            16.85
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 183,
           "triangles": 827281,
           "points": 4729,
@@ -319,13 +319,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -337,7 +337,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -347,13 +347,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -362,84 +362,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -468,7 +468,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 65
+          "heapMB": 87
         }
       }
     },
@@ -500,11 +500,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            4.66,
+            4.62,
             8.46,
-            16.8
+            16.81
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 184,
           "triangles": 828865,
           "points": 4729,
@@ -555,13 +555,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -573,7 +573,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -583,13 +583,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -598,84 +598,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -704,7 +704,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 66
+          "heapMB": 88
         }
       }
     },
@@ -736,11 +736,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            4.9,
+            4.86,
             8.46,
-            16.73
+            16.74
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 183,
           "triangles": 832027,
           "points": 4729,
@@ -791,13 +791,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -809,7 +809,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -819,13 +819,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -834,84 +834,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -940,7 +940,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 67
+          "heapMB": 88
         }
       }
     },
@@ -972,11 +972,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            5.34,
+            5.3,
             8.46,
-            16.6
+            16.61
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 189,
           "triangles": 832421,
           "points": 4729,
@@ -1027,13 +1027,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -1045,7 +1045,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -1055,13 +1055,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -1070,84 +1070,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -1176,7 +1176,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 75
+          "heapMB": 70
         }
       }
     },
@@ -1208,11 +1208,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            5.63,
+            5.59,
             8.46,
-            16.5
+            16.51
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 210,
           "triangles": 833609,
           "points": 4729,
@@ -1263,13 +1263,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -1281,7 +1281,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -1291,13 +1291,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -1306,84 +1306,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -1412,7 +1412,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 76
+          "heapMB": 65
         }
       }
     },
@@ -1444,11 +1444,11 @@
           "mode": "egg",
           "act": "igniting",
           "camera": [
-            6.03,
+            5.99,
             8.46,
-            16.36
+            16.37
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 218,
           "triangles": 834005,
           "points": 4839,
@@ -1499,13 +1499,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -1517,7 +1517,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -1527,13 +1527,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -1542,84 +1542,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -1648,7 +1648,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 78
+          "heapMB": 67
         }
       }
     },
@@ -1680,11 +1680,11 @@
           "mode": "egg",
           "act": "revealing",
           "camera": [
-            6.42,
+            6.38,
             8.46,
-            16.21
+            16.22
           ],
-          "fps": 178.7,
+          "fps": 179.9,
           "drawCalls": 215,
           "triangles": 829253,
           "points": 4839,
@@ -1735,13 +1735,13 @@
           },
           "musicContext": "running",
           "bootPhases": {
-            "start": 883,
-            "renderer": 993,
-            "preWorld": 993,
-            "world": 3257,
-            "quality": 3257,
-            "loop": 3260,
-            "finishBoot": 3260
+            "start": 601,
+            "renderer": 700,
+            "preWorld": 700,
+            "world": 2110,
+            "quality": 2110,
+            "loop": 2112,
+            "finishBoot": 2112
           },
           "assets": {
             "progress": 1,
@@ -1753,7 +1753,7 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11530,
+                "ms": 6781,
                 "fallbackUsed": false
               },
               {
@@ -1763,13 +1763,13 @@
                 "error": null,
                 "width": 720,
                 "height": 720,
-                "ms": 11516,
+                "ms": 6790,
                 "fallbackUsed": false
               }
             ]
           },
           "health": {
-            "firstFrameAt": 13531,
+            "firstFrameAt": 8094,
             "contextLostCount": 0,
             "contextRestoredCount": 0,
             "textureFallbacks": 0,
@@ -1778,84 +1778,84 @@
             "events": [
               {
                 "type": "shader-compiled",
-                "at": 12264,
+                "at": 7331,
                 "group": "sky",
-                "ms": 9400,
+                "ms": 5457,
                 "programs": 41
               },
               {
                 "type": "texture-ready",
-                "at": 12278,
-                "name": "fir-tuft-b",
+                "at": 7340,
+                "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 11516
+                "ms": 6781
               },
               {
                 "type": "texture-ready",
-                "at": 12291,
-                "name": "fir-tuft-a",
+                "at": 7349,
+                "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 11530
+                "ms": 6790
               },
               {
                 "type": "shader-compiled",
-                "at": 12572,
+                "at": 7561,
                 "group": "sky",
-                "ms": 308,
+                "ms": 231,
                 "programs": 42
               },
               {
                 "type": "shader-compiled",
-                "at": 12753,
+                "at": 7863,
                 "group": "ground",
-                "ms": 18,
+                "ms": 15,
                 "programs": 46
               },
               {
                 "type": "shader-compiled",
-                "at": 13140,
+                "at": 7897,
                 "group": "tree",
-                "ms": 84,
+                "ms": 29,
                 "programs": 53
               },
               {
                 "type": "shader-compiled",
-                "at": 13183,
+                "at": 7929,
                 "group": "star",
-                "ms": 38,
+                "ms": 28,
                 "programs": 59
               },
               {
                 "type": "shader-compiled",
-                "at": 13312,
+                "at": 7964,
                 "group": "decor",
-                "ms": 125,
+                "ms": 31,
                 "programs": 69
               },
               {
                 "type": "shader-compiled",
-                "at": 13367,
+                "at": 7986,
                 "group": "winter",
-                "ms": 51,
+                "ms": 18,
                 "programs": 72
               },
               {
                 "type": "shader-compiled",
-                "at": 13408,
+                "at": 8008,
                 "group": "forest",
-                "ms": 37,
+                "ms": 19,
                 "programs": 77
               },
               {
                 "type": "shader-compiled",
-                "at": 13526,
+                "at": 8088,
                 "group": "ribbon",
-                "ms": 112,
+                "ms": 75,
                 "programs": 86
               },
               {
                 "type": "first-frame",
-                "at": 13531,
+                "at": 8094,
                 "drawCalls": 169,
                 "triangles": 827259,
                 "textures": 42
@@ -1884,7 +1884,7 @@
             "visible": false
           },
           "errors": [],
-          "heapMB": 78
+          "heapMB": 67
         }
       }
     }
