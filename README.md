@@ -3,9 +3,10 @@
 一份私人的圣诞礼物：一棵可以走近、点亮、并沿着三维丝带阅读两个人回忆的圣诞树。V6 保留 V5 已经认可的冬夜森林、木屋、雪地、礼物、灯饰和交互架构，把重点放在双场景音乐、双人合照适配、连续照片浏览、隐藏信件和最终交付品质。
 
 - V6 公开预览：https://xiaoyao109.github.io/evergreen-tree-v6/
+- V6 源码：https://github.com/xiaoyao109/evergreen-tree-v6 （`main`）
 - V5 基线：`3e682ba`，标签 `v5-preview`
 - V5 预览：https://xiaoyao109.github.io/evergreen-tree-v5/
-- V6 源码分支：`v6`
+- V6 本地分支：`v6`；交付标签：`v6-preview`
 - 开发环境：Node.js 20+，现代 Chrome / Edge / Safari，支持 WebGL2 与 Web Audio
 
 ## V6 做了什么
@@ -43,6 +44,13 @@ npm run single
 ```
 
 生成 `dist/standalone.html`，照片、缩略图和两首 BGM 全部内联，可直接双击用浏览器打开。最终交付副本保存在 `delivery/standalone.html`。
+
+当前最终构建：
+
+- JS：`index-8qSr2ylU.js`，800.54 kB，gzip 214.20 kB
+- CSS：`style-TOiobV5u.css`，24.41 kB，gzip 6.03 kB
+- 离线单文件：12,128,061 字节
+- 公开预览：GitHub Pages HTTP 200，已在真实 Chrome 中走通点星、照片和信件
 
 ## 个性化配置
 
