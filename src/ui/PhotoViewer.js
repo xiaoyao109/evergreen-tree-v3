@@ -101,7 +101,7 @@ export class PhotoViewer {
 
     const apply = () => {
       if (token !== this.loadToken) return;
-      this.el.image.src = photo.src;
+      this.el.image.src = photo.thumb || photo.src;
       this.el.image.alt = `${photo.title || '回忆照片'}${photo.place ? `，${photo.place}` : ''}`;
       const aspect = photo.aspect || 0.8;
       this.el.figure.style.setProperty('--photo-aspect', String(aspect));
@@ -120,6 +120,15 @@ export class PhotoViewer {
       this.el.next.disabled = this.photos.length < 2;
       this.el.image.classList.remove('is-switching');
       this.el.figure.classList.remove('is-switching');
+      if (!photo.thumb || photo.thumb === photo.src) return;
+
+      // 缩略图先顶住相框，高清图下载完再替换，避免慢网下出现一块黑色空框。
+      const full = new Image();
+      full.decoding = 'async';
+      full.onload = () => {
+        if (token === this.loadToken) this.el.image.src = photo.src;
+      };
+      full.src = photo.src;
     };
 
     if (!animate) {
