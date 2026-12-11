@@ -539,7 +539,7 @@ export function createRibbon(photos, options = {}) {
     const photoReveal = smoothstep(0.06, 0.72, reveal);
     item.photo.material.uniforms.uOpacity.value = item.opacity * photoReveal;
     item.photo.material.uniforms.uFocus.value = focus;
-    item.back.material.opacity = item.opacity;
+    item.back.material.opacity = item.opacity * photoReveal;
     // 金色轮廓先于照片出现，照片清晰后再把轮廓收回到普通木框。
     item.frame.material.emissiveIntensity = 0.16 + (1 - photoReveal) * 1.15 + focus * 0.25;
     item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24) + reveal * (1 - reveal) * 0.55;
