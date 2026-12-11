@@ -72,6 +72,7 @@ export function normalizePhotoEntries(entries, captions = [], aspectMap = new Ma
         id: caption?.id || safeId(baseName(file)),
         order: Number.isFinite(caption?.order) ? caption.order : (caption?.position ?? 1000 + position),
         aspect: aspectMap.get(entry.path) || caption?.aspect || 0.8,
+        configuredAspect: caption?.aspect ?? null,
         title: caption?.title || '',
         date: caption?.date || '',
         place: caption?.place || '',

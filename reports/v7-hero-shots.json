@@ -1,0 +1,30 @@
+[
+  {
+    "name": "v7-desktop-sealed",
+    "errors": [],
+    "drawCalls": 169,
+    "triangles": 827259,
+    "programs": 118
+  },
+  {
+    "name": "v7-desktop-open",
+    "errors": [],
+    "drawCalls": 204,
+    "triangles": 829239,
+    "programs": 91
+  },
+  {
+    "name": "v7-mobile-sealed",
+    "errors": [],
+    "drawCalls": 151,
+    "triangles": 619922,
+    "programs": 84
+  },
+  {
+    "name": "v7-mobile-open",
+    "errors": [],
+    "drawCalls": 191,
+    "triangles": 621962,
+    "programs": 83
+  }
+]

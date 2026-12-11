@@ -105,6 +105,66 @@ export function makeNeedleTexture(size = 512) {
   return texture;
 }
 
+/**
+ * V7 叶片替代纹理
+ * ---------------------------------------------------------------------------
+ * 当两张 720×720 的叶片 PNG 都失败时，树冠不能只剩树干和灯泡。
+ * 这里用已经在 V5 验证过的白色针叶笔触，旋转叠加成三簇，再用实例颜色
+ * 染成圣诞绿。它不会伪装成原图的照片级细节，但能保证树冠轮廓完整、透明
+ * 边缘干净，并且不依赖任何网络请求。
+ */
+export function makeFallbackFirTexture(variant = 0) {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+
+  const base = makeNeedleTexture(size).image;
+  const pivotX = size * 0.5;
+  const pivotY = size * 0.96;
+  const rotations = variant % 2 === 0
+    ? [-0.52, -0.18, 0.2, 0.54]
+    : [-0.42, -0.06, 0.3, 0.6];
+  for (let i = 0; i < rotations.length; i += 1) {
+    ctx.save();
+    ctx.globalAlpha = 0.78 + (i % 2) * 0.14;
+    ctx.translate(pivotX, pivotY);
+    ctx.rotate(rotations[i]);
+    ctx.drawImage(base, -pivotX, -size, size, size);
+    // 第二层错位笔触把单枝的“鸡毛掸子”轮廓打散。
+    if (i < 2) {
+      ctx.globalAlpha = 0.34;
+      ctx.drawImage(base, -pivotX + (i === 0 ? -size * 0.06 : size * 0.06), -size * 0.92, size, size);
+    }
+    ctx.restore();
+  }
+
+  // 回退纹理必须继承 V5 树冠的常青绿，而不是在暖光下变成一棵白树。
+  ctx.globalCompositeOperation = 'source-atop';
+  const green = ctx.createLinearGradient(0, 0, size, size);
+  green.addColorStop(0, 'rgba(30, 76, 48, 0.66)');
+  green.addColorStop(0.55, 'rgba(42, 94, 58, 0.56)');
+  green.addColorStop(1, 'rgba(16, 56, 34, 0.72)');
+  ctx.fillStyle = green;
+  ctx.fillRect(0, 0, size, size);
+  // 轻微的冷色边缘，避免回退材质在暖光下发黄成塑料片。
+  const tint = ctx.createLinearGradient(0, 0, size, size);
+  tint.addColorStop(0, 'rgba(205,232,220,0.12)');
+  tint.addColorStop(0.55, 'rgba(255,255,255,0.02)');
+  tint.addColorStop(1, 'rgba(120,190,160,0.1)');
+  ctx.fillStyle = tint;
+  ctx.fillRect(0, 0, size, size);
+  ctx.globalCompositeOperation = 'source-over';
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export function makeGlowTexture(size = 128) {
   const canvas = document.createElement('canvas');
   canvas.width = size;

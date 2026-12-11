@@ -1,0 +1,3710 @@
+{
+  "desktop-high": {
+    "before": {
+      "ready": true,
+      "mode": "idle",
+      "act": "sealed",
+      "camera": [
+        4.08,
+        8.44,
+        15.82
+      ],
+      "fps": 179.8,
+      "drawCalls": 169,
+      "triangles": 827259,
+      "points": 4018,
+      "lines": 128,
+      "geometries": 141,
+      "textures": 42,
+      "programs": 86,
+      "dpr": 1,
+      "size": [
+        1440,
+        900
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "photoAspects": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.5,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1
+      ],
+      "visiblePhotos": 0,
+      "revealed": false,
+      "needles": 0,
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 1,
+      "software": false,
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": "christmas",
+        "volume": 1,
+        "error": null
+      },
+      "musicContext": "running",
+      "bootPhases": {
+        "start": 966,
+        "renderer": 1138,
+        "preWorld": 1139,
+        "world": 3592,
+        "quality": 3593,
+        "loop": 3596,
+        "finishBoot": 3596
+      },
+      "assets": {
+        "progress": 1,
+        "records": [
+          {
+            "name": "fir-tuft-a",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 12180,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-tuft-b",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 12197,
+            "fallbackUsed": false
+          }
+        ]
+      },
+      "health": {
+        "firstFrameAt": 14403,
+        "contextLostCount": 0,
+        "contextRestoredCount": 0,
+        "textureFallbacks": 0,
+        "shaderErrors": 0,
+        "photoErrors": 0,
+        "events": [
+          {
+            "type": "shader-compiled",
+            "at": 12996,
+            "group": "sky",
+            "ms": 9875,
+            "programs": 41
+          },
+          {
+            "type": "texture-ready",
+            "at": 13020,
+            "name": "fir-tuft-a",
+            "attempt": 1,
+            "ms": 12180
+          },
+          {
+            "type": "texture-ready",
+            "at": 13037,
+            "name": "fir-tuft-b",
+            "attempt": 1,
+            "ms": 12197
+          },
+          {
+            "type": "shader-compiled",
+            "at": 13326,
+            "group": "sky",
+            "ms": 330,
+            "programs": 42
+          },
+          {
+            "type": "shader-compiled",
+            "at": 13496,
+            "group": "ground",
+            "ms": 17,
+            "programs": 46
+          },
+          {
+            "type": "shader-compiled",
+            "at": 13951,
+            "group": "tree",
+            "ms": 93,
+            "programs": 53
+          },
+          {
+            "type": "shader-compiled",
+            "at": 13994,
+            "group": "star",
+            "ms": 37,
+            "programs": 59
+          },
+          {
+            "type": "shader-compiled",
+            "at": 14149,
+            "group": "decor",
+            "ms": 149,
+            "programs": 69
+          },
+          {
+            "type": "shader-compiled",
+            "at": 14213,
+            "group": "winter",
+            "ms": 56,
+            "programs": 72
+          },
+          {
+            "type": "shader-compiled",
+            "at": 14269,
+            "group": "forest",
+            "ms": 50,
+            "programs": 77
+          },
+          {
+            "type": "shader-compiled",
+            "at": 14398,
+            "group": "ribbon",
+            "ms": 124,
+            "programs": 86
+          },
+          {
+            "type": "first-frame",
+            "at": 14403,
+            "drawCalls": 169,
+            "triangles": 827259,
+            "textures": 42
+          }
+        ]
+      },
+      "treeTextures": [
+        {
+          "name": "fir-tuft-a",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        },
+        {
+          "name": "fir-tuft-b",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        }
+      ],
+      "loading": {
+        "progress": 1,
+        "detail": "圣诞夜准备好了",
+        "visible": false
+      },
+      "errors": [],
+      "heapMB": 86
+    },
+    "shots": [
+      {
+        "t": 0.3,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              4.08,
+              8.44,
+              15.85
+            ],
+            "fps": 172.7,
+            "drawCalls": 183,
+            "triangles": 827281,
+            "points": 4949,
+            "lines": 128,
+            "geometries": 145,
+            "textures": 43,
+            "programs": 111,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": true,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "christmas",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 93
+          },
+          "magic": {
+            "active": true,
+            "clock": 0.01,
+            "charge": 150,
+            "burst": 520,
+            "flow": 0,
+            "afterglow": 0,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 0.009099999999860301,
+            "wave": 0
+          },
+          "firstReveal": 0,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 0.9,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              4.76,
+              8.46,
+              16.77
+            ],
+            "fps": 180.1,
+            "drawCalls": 185,
+            "triangles": 830449,
+            "points": 4949,
+            "lines": 128,
+            "geometries": 147,
+            "textures": 43,
+            "programs": 112,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 94
+          },
+          "magic": {
+            "active": true,
+            "clock": 1.47,
+            "charge": 150,
+            "burst": 520,
+            "flow": 0.09216346153843805,
+            "afterglow": 0,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 1.4716999999999512,
+            "wave": 0.3494807402805239
+          },
+          "firstReveal": 0,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 1.8,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              5.37,
+              8.46,
+              16.59
+            ],
+            "fps": 181,
+            "drawCalls": 182,
+            "triangles": 832025,
+            "points": 4949,
+            "lines": 128,
+            "geometries": 148,
+            "textures": 43,
+            "programs": 112,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 99
+          },
+          "magic": {
+            "active": true,
+            "clock": 3.13,
+            "charge": 150,
+            "burst": 520,
+            "flow": 0.8908173076922646,
+            "afterglow": 0,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 3.1328999999999105,
+            "wave": 0.016544731745241112
+          },
+          "firstReveal": 0.5329614139222913,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 3.1,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              5.91,
+              8.46,
+              16.4
+            ],
+            "fps": 179.9,
+            "drawCalls": 210,
+            "triangles": 833609,
+            "points": 4949,
+            "lines": 128,
+            "geometries": 166,
+            "textures": 52,
+            "programs": 117,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 4,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 97
+          },
+          "magic": {
+            "active": true,
+            "clock": 4.62,
+            "charge": 150,
+            "burst": 520,
+            "flow": 1,
+            "afterglow": 0,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 4.623199999999956,
+            "wave": 0
+          },
+          "firstReveal": 0.9999524621045809,
+          "lastReveal": 0,
+          "visiblePhotos": 4
+        }
+      },
+      {
+        "t": 4.5,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "open",
+            "camera": [
+              6.72,
+              8.46,
+              16.09
+            ],
+            "fps": 177.5,
+            "drawCalls": 215,
+            "triangles": 829253,
+            "points": 5059,
+            "lines": 128,
+            "geometries": 176,
+            "textures": 56,
+            "programs": 118,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 5,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "open",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 100
+          },
+          "magic": {
+            "active": true,
+            "clock": 6.9,
+            "charge": 150,
+            "burst": 520,
+            "flow": 1,
+            "afterglow": 1,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "open",
+            "clock": 6.896499999999777,
+            "wave": 0
+          },
+          "firstReveal": 0.9999999999818153,
+          "lastReveal": 0.9998998858101845,
+          "visiblePhotos": 5
+        }
+      },
+      {
+        "t": 5.9,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "open",
+            "camera": [
+              7.51,
+              8.46,
+              15.74
+            ],
+            "fps": 180.1,
+            "drawCalls": 204,
+            "triangles": 829239,
+            "points": 4018,
+            "lines": 128,
+            "geometries": 176,
+            "textures": 56,
+            "programs": 122,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 5,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "open",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 86
+          },
+          "magic": {
+            "active": false,
+            "clock": 6.9,
+            "charge": 150,
+            "burst": 520,
+            "flow": 1,
+            "afterglow": 1,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "open",
+            "clock": 9.14249999999977,
+            "wave": 0
+          },
+          "firstReveal": 0.9999999999999989,
+          "lastReveal": 0.9999999999542666,
+          "visiblePhotos": 5
+        }
+      },
+      {
+        "t": 7.2,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "open",
+            "camera": [
+              8.23,
+              8.46,
+              15.37
+            ],
+            "fps": 179.7,
+            "drawCalls": 204,
+            "triangles": 829239,
+            "points": 4018,
+            "lines": 128,
+            "geometries": 176,
+            "textures": 56,
+            "programs": 122,
+            "dpr": 1,
+            "size": [
+              1440,
+              900
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 5,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 1,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "open",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 966,
+              "renderer": 1138,
+              "preWorld": 1139,
+              "world": 3592,
+              "quality": 3593,
+              "loop": 3596,
+              "finishBoot": 3596
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12180,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 12197,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 14403,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 12996,
+                  "group": "sky",
+                  "ms": 9875,
+                  "programs": 41
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13020,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 12180
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 13037,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 12197
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13326,
+                  "group": "sky",
+                  "ms": 330,
+                  "programs": 42
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13496,
+                  "group": "ground",
+                  "ms": 17,
+                  "programs": 46
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13951,
+                  "group": "tree",
+                  "ms": 93,
+                  "programs": 53
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 13994,
+                  "group": "star",
+                  "ms": 37,
+                  "programs": 59
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14149,
+                  "group": "decor",
+                  "ms": 149,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14213,
+                  "group": "winter",
+                  "ms": 56,
+                  "programs": 72
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14269,
+                  "group": "forest",
+                  "ms": 50,
+                  "programs": 77
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 14398,
+                  "group": "ribbon",
+                  "ms": 124,
+                  "programs": 86
+                },
+                {
+                  "type": "first-frame",
+                  "at": 14403,
+                  "drawCalls": 169,
+                  "triangles": 827259,
+                  "textures": 42
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 91
+          },
+          "magic": {
+            "active": false,
+            "clock": 6.9,
+            "charge": 150,
+            "burst": 520,
+            "flow": 1,
+            "afterglow": 1,
+            "ribbons": 3,
+            "quality": 1
+          },
+          "egg": {
+            "act": "open",
+            "clock": 11.24289999999968,
+            "wave": 0
+          },
+          "firstReveal": 0.9999999999999989,
+          "lastReveal": 0.9999999999999983,
+          "visiblePhotos": 5
+        }
+      }
+    ],
+    "errors": []
+  },
+  "mobile-low": {
+    "before": {
+      "ready": true,
+      "mode": "idle",
+      "act": "sealed",
+      "camera": [
+        4.93,
+        9.3,
+        19.42
+      ],
+      "fps": 180.1,
+      "drawCalls": 151,
+      "triangles": 619922,
+      "points": 1856,
+      "lines": 128,
+      "geometries": 141,
+      "textures": 31,
+      "programs": 78,
+      "dpr": 1.5,
+      "size": [
+        585,
+        1266
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "photoAspects": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.5,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1
+      ],
+      "visiblePhotos": 0,
+      "revealed": false,
+      "needles": 0,
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 3,
+      "software": false,
+      "music": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": "christmas",
+        "volume": 1,
+        "error": null
+      },
+      "musicContext": "running",
+      "bootPhases": {
+        "start": 295,
+        "renderer": 402,
+        "preWorld": 402,
+        "world": 2254,
+        "quality": 2255,
+        "loop": 2258,
+        "finishBoot": 2259
+      },
+      "assets": {
+        "progress": 1,
+        "records": [
+          {
+            "name": "fir-tuft-a",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 2401,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-tuft-b",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 2413,
+            "fallbackUsed": false
+          }
+        ]
+      },
+      "health": {
+        "firstFrameAt": 3066,
+        "contextLostCount": 0,
+        "contextRestoredCount": 0,
+        "textureFallbacks": 0,
+        "shaderErrors": 0,
+        "photoErrors": 0,
+        "events": [
+          {
+            "type": "shader-compiled",
+            "at": 2614,
+            "group": "sky",
+            "ms": 641,
+            "programs": 34
+          },
+          {
+            "type": "texture-ready",
+            "at": 2627,
+            "name": "fir-tuft-a",
+            "attempt": 1,
+            "ms": 2401
+          },
+          {
+            "type": "texture-ready",
+            "at": 2640,
+            "name": "fir-tuft-b",
+            "attempt": 1,
+            "ms": 2413
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2682,
+            "group": "sky",
+            "ms": 69,
+            "programs": 35
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2710,
+            "group": "ground",
+            "ms": 16,
+            "programs": 38
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2749,
+            "group": "tree",
+            "ms": 29,
+            "programs": 45
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2836,
+            "group": "star",
+            "ms": 81,
+            "programs": 51
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2875,
+            "group": "decor",
+            "ms": 31,
+            "programs": 61
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2909,
+            "group": "winter",
+            "ms": 22,
+            "programs": 64
+          },
+          {
+            "type": "shader-compiled",
+            "at": 2999,
+            "group": "forest",
+            "ms": 87,
+            "programs": 69
+          },
+          {
+            "type": "shader-compiled",
+            "at": 3061,
+            "group": "ribbon",
+            "ms": 57,
+            "programs": 78
+          },
+          {
+            "type": "first-frame",
+            "at": 3066,
+            "drawCalls": 130,
+            "triangles": 619238,
+            "textures": 30
+          }
+        ]
+      },
+      "treeTextures": [
+        {
+          "name": "fir-tuft-a",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        },
+        {
+          "name": "fir-tuft-b",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        }
+      ],
+      "loading": {
+        "progress": 1,
+        "detail": "圣诞夜准备好了",
+        "visible": false
+      },
+      "errors": [],
+      "heapMB": 53
+    },
+    "shots": [
+      {
+        "t": 0.3,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              4.92,
+              9.28,
+              19.38
+            ],
+            "fps": 175.2,
+            "drawCalls": 160,
+            "triangles": 619934,
+            "points": 2081,
+            "lines": 128,
+            "geometries": 145,
+            "textures": 32,
+            "programs": 103,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": true,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "christmas",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 59
+          },
+          "magic": {
+            "active": true,
+            "clock": 0.01,
+            "charge": 43,
+            "burst": 120,
+            "flow": 0,
+            "afterglow": 0,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 0.008300000000046565,
+            "wave": 0
+          },
+          "firstReveal": 0,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 0.9,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              4.93,
+              8.77,
+              18.35
+            ],
+            "fps": 180.1,
+            "drawCalls": 160,
+            "triangles": 619934,
+            "points": 2081,
+            "lines": 128,
+            "geometries": 145,
+            "textures": 32,
+            "programs": 103,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 61
+          },
+          "magic": {
+            "active": true,
+            "clock": 0.86,
+            "charge": 43,
+            "burst": 120,
+            "flow": 0,
+            "afterglow": 0,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 0.8576999999999513,
+            "wave": 0
+          },
+          "firstReveal": 0,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 1.8,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              5.35,
+              8.76,
+              18.19
+            ],
+            "fps": 180.1,
+            "drawCalls": 163,
+            "triangles": 620990,
+            "points": 2081,
+            "lines": 128,
+            "geometries": 147,
+            "textures": 32,
+            "programs": 104,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 54
+          },
+          "magic": {
+            "active": true,
+            "clock": 1.93,
+            "charge": 43,
+            "burst": 120,
+            "flow": 0.31249999999999994,
+            "afterglow": 0,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 1.93,
+            "wave": 1.1729987577787586
+          },
+          "firstReveal": 0,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 3.1,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              5.91,
+              8.76,
+              18.02
+            ],
+            "fps": 184.3,
+            "drawCalls": 172,
+            "triangles": 621410,
+            "points": 2081,
+            "lines": 128,
+            "geometries": 152,
+            "textures": 35,
+            "programs": 109,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 0,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 55
+          },
+          "magic": {
+            "active": true,
+            "clock": 3.34,
+            "charge": 43,
+            "burst": 120,
+            "flow": 0.9914903846152964,
+            "afterglow": 0,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 3.3422999999998164,
+            "wave": 0
+          },
+          "firstReveal": 0.8035730580961042,
+          "lastReveal": 0,
+          "visiblePhotos": 0
+        }
+      },
+      {
+        "t": 4.5,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "igniting",
+            "camera": [
+              6.53,
+              8.76,
+              17.8
+            ],
+            "fps": 180.6,
+            "drawCalls": 201,
+            "triangles": 622994,
+            "points": 2110,
+            "lines": 128,
+            "geometries": 170,
+            "textures": 43,
+            "programs": 110,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 5,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "igniting",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 66
+          },
+          "magic": {
+            "active": true,
+            "clock": 4.93,
+            "charge": 43,
+            "burst": 120,
+            "flow": 1,
+            "afterglow": 0.16092857142827124,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "igniting",
+            "clock": 4.92529999999958,
+            "wave": 0
+          },
+          "firstReveal": 0.9999933204286268,
+          "lastReveal": 0,
+          "visiblePhotos": 5
+        }
+      },
+      {
+        "t": 5.9,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "revealing",
+            "camera": [
+              7.16,
+              8.76,
+              17.55
+            ],
+            "fps": 178.8,
+            "drawCalls": 206,
+            "triangles": 622366,
+            "points": 2110,
+            "lines": 128,
+            "geometries": 175,
+            "textures": 45,
+            "programs": 110,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 6,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "open",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 68
+          },
+          "magic": {
+            "active": true,
+            "clock": 6.55,
+            "charge": 43,
+            "burst": 120,
+            "flow": 1,
+            "afterglow": 1,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "revealing",
+            "clock": 6.552099999999841,
+            "wave": 0
+          },
+          "firstReveal": 0.9999999998292217,
+          "lastReveal": 0.9990610808262169,
+          "visiblePhotos": 6
+        }
+      },
+      {
+        "t": 7.2,
+        "state": {
+          "stats": {
+            "ready": true,
+            "mode": "egg",
+            "act": "open",
+            "camera": [
+              7.75,
+              8.76,
+              17.31
+            ],
+            "fps": 180.9,
+            "drawCalls": 191,
+            "triangles": 621962,
+            "points": 1856,
+            "lines": 128,
+            "geometries": 175,
+            "textures": 45,
+            "programs": 114,
+            "dpr": 1.5,
+            "size": [
+              585,
+              1266
+            ],
+            "photos": 12,
+            "loaded": 12,
+            "photoAspects": [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.5,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1
+            ],
+            "visiblePhotos": 5,
+            "revealed": true,
+            "needles": 0,
+            "treeScheme": "v5",
+            "halo": false,
+            "quality": 3,
+            "software": false,
+            "music": {
+              "enabled": true,
+              "unlocked": true,
+              "playing": true,
+              "loading": false,
+              "blocked": false,
+              "hidden": false,
+              "scene": "open",
+              "desiredTrack": "memory",
+              "currentTrack": "memory",
+              "volume": 1,
+              "error": null
+            },
+            "musicContext": "running",
+            "bootPhases": {
+              "start": 295,
+              "renderer": 402,
+              "preWorld": 402,
+              "world": 2254,
+              "quality": 2255,
+              "loop": 2258,
+              "finishBoot": 2259
+            },
+            "assets": {
+              "progress": 1,
+              "records": [
+                {
+                  "name": "fir-tuft-a",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2401,
+                  "fallbackUsed": false
+                },
+                {
+                  "name": "fir-tuft-b",
+                  "status": "ready",
+                  "attempts": 1,
+                  "error": null,
+                  "width": 720,
+                  "height": 720,
+                  "ms": 2413,
+                  "fallbackUsed": false
+                }
+              ]
+            },
+            "health": {
+              "firstFrameAt": 3066,
+              "contextLostCount": 0,
+              "contextRestoredCount": 0,
+              "textureFallbacks": 0,
+              "shaderErrors": 0,
+              "photoErrors": 0,
+              "events": [
+                {
+                  "type": "shader-compiled",
+                  "at": 2614,
+                  "group": "sky",
+                  "ms": 641,
+                  "programs": 34
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2627,
+                  "name": "fir-tuft-a",
+                  "attempt": 1,
+                  "ms": 2401
+                },
+                {
+                  "type": "texture-ready",
+                  "at": 2640,
+                  "name": "fir-tuft-b",
+                  "attempt": 1,
+                  "ms": 2413
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2682,
+                  "group": "sky",
+                  "ms": 69,
+                  "programs": 35
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2710,
+                  "group": "ground",
+                  "ms": 16,
+                  "programs": 38
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2749,
+                  "group": "tree",
+                  "ms": 29,
+                  "programs": 45
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2836,
+                  "group": "star",
+                  "ms": 81,
+                  "programs": 51
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2875,
+                  "group": "decor",
+                  "ms": 31,
+                  "programs": 61
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2909,
+                  "group": "winter",
+                  "ms": 22,
+                  "programs": 64
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 2999,
+                  "group": "forest",
+                  "ms": 87,
+                  "programs": 69
+                },
+                {
+                  "type": "shader-compiled",
+                  "at": 3061,
+                  "group": "ribbon",
+                  "ms": 57,
+                  "programs": 78
+                },
+                {
+                  "type": "first-frame",
+                  "at": 3066,
+                  "drawCalls": 130,
+                  "triangles": 619238,
+                  "textures": 30
+                }
+              ]
+            },
+            "treeTextures": [
+              {
+                "name": "fir-tuft-a",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              },
+              {
+                "name": "fir-tuft-b",
+                "fallback": false,
+                "width": 720,
+                "height": 720,
+                "complete": true
+              }
+            ],
+            "loading": {
+              "progress": 1,
+              "detail": "圣诞夜准备好了",
+              "visible": false
+            },
+            "errors": [],
+            "heapMB": 59
+          },
+          "magic": {
+            "active": false,
+            "clock": 6.9,
+            "charge": 43,
+            "burst": 120,
+            "flow": 1,
+            "afterglow": 1,
+            "ribbons": 2,
+            "quality": 3
+          },
+          "egg": {
+            "act": "open",
+            "clock": 8.070599999999835,
+            "wave": 0
+          },
+          "firstReveal": 0.9999999999999911,
+          "lastReveal": 0.9999999514674511,
+          "visiblePhotos": 5
+        }
+      }
+    ],
+    "errors": []
+  }
+}

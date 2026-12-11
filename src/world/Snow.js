@@ -59,7 +59,7 @@ const fragmentShader = /* glsl */ `
     vec2 p = gl_PointCoord - 0.5;
     float d = length(p);
     if (d > 0.5) discard;
-    float soft = smoothstep(0.5, 0.03, d);
+    float soft = 1.0 - smoothstep(0.03, 0.5, d);
     float core = exp(-d * 8.0);
     gl_FragColor = vec4(vTint * (0.82 + core * 0.35), soft * vAlpha);
   }
@@ -84,7 +84,7 @@ function buildGeometry(count, seed, { near = false, far = false } = {}) {
     speed[i] = far ? random.range(0.35, 0.72) : near ? random.range(0.12, 0.28) : random.range(0.42, 0.95);
     phase[i] = random.range(0, Math.PI * 2);
     size[i] = far ? random.range(0.03, 0.055) : near ? random.range(0.03, 0.058) : random.range(0.03, 0.062);
-    opacity[i] = far ? random.range(0.24, 0.48) : near ? random.range(0.16, 0.30) : random.range(0.45, 0.82);
+    opacity[i] = far ? random.range(0.24, 0.48) : near ? random.range(0.10, 0.2) : random.range(0.22, 0.42);
     const cold = new THREE.Color(far ? '#b8d4da' : '#edf7f6');
     const c = cold.clone().lerp(new THREE.Color('#fff0da'), near ? 0.2 : random.range(0, 0.08));
     tint[i * 3] = c.r;
@@ -137,8 +137,8 @@ export function createSnow(quality = 1) {
     });
 
   const farMaterial = makeMaterial(0.72, 0.86, 0.0, 3.2);
-  const midMaterial = makeMaterial(1.0, 1.0, 0.55, 8.5);
-  const nearMaterial = makeMaterial(0.6, 1.15, 0.36, 20);
+  const midMaterial = makeMaterial(0.58, 0.78, 0.3, 4.8);
+  const nearMaterial = makeMaterial(0.4, 1.0, 0.3, 10);
 
   const far = new THREE.Points(farGeometry, farMaterial);
   far.name = 'snow-far';

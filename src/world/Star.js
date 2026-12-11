@@ -68,7 +68,7 @@ const sparkleFragment = /* glsl */ `
     vec2 d = gl_PointCoord - 0.5;
     float r = length(d);
     if (r > 0.5) discard;
-    float core = smoothstep(0.5, 0.0, r);
+    float core = 1.0 - smoothstep(0.0, 0.5, r);
     gl_FragColor = vec4(vec3(1.0, 0.86, 0.6) * (0.8 + 1.4 * core), core * vAlpha);
   }
 `;
@@ -216,6 +216,8 @@ export function createStar(options = {}) {
     hover: 0,
     egg: 0,
     pulse: 0,
+    charge: 0,
+    chargeTarget: 0,
   };
 
   const baseScale = 1;
@@ -250,32 +252,34 @@ export function createStar(options = {}) {
 
       state.flash = damp(state.flash, 0, 1.9, dt);
       state.hover = damp(state.hover, options.hovered ? 1 : 0, 6, dt);
+      state.charge = damp(state.charge, state.chargeTarget || 0, 8, dt);
       const breathe = 0.5 + 0.5 * Math.sin(elapsed * 1.1);
       state.pulse = breathe;
       const flash = state.flash;
+      const charge = state.charge;
 
-      // 星星本身是金属实体，亮度必须克制；电影感来自清晰的五角轮廓，
-      // 不是一团过曝的白色光斑。
-      material.emissiveIntensity = 0.16 + breathe * 0.04 + flash * 0.7;
-      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.55 + flash, 0, 1));
-      edgeMaterial.opacity = 0.2 + breathe * 0.05 + flash * 0.18;
+      // 第一幕：不是简单放大，而是先微微收紧、亮度聚拢，像在吸一口气。
+      material.emissiveIntensity = 0.16 + breathe * 0.04 + flash * 0.7 + charge * 0.55;
+      material.emissive.lerpColors(GOLD_DEEP, GOLD, clamp(0.55 + flash + charge * 0.2, 0, 1));
+      edgeMaterial.opacity = 0.2 + breathe * 0.05 + flash * 0.18 + charge * 0.24;
 
-      const size = 1 + breathe * 0.012 + flash * 0.1;
+      const size = 1 + breathe * 0.012 + flash * 0.1 - charge * 0.055;
       mesh.scale.setScalar(baseScale * size);
+      mesh.rotation.z = Math.sin(elapsed * 0.27) * 0.03 + Math.sin(elapsed * 15.0) * charge * 0.018;
 
-      haloMaterial.opacity = 0.028 + breathe * 0.012 + flash * 0.1;
-      halo.scale.setScalar(1.04 + breathe * 0.04 + flash * 0.3);
-      coreMaterial.opacity = breathe * 0.008 + flash * 0.05;
-      core.scale.setScalar(0.5 + breathe * 0.02 + flash * 0.1);
-      flareMaterial.opacity = flash * 0.08;
-      flare.scale.setScalar(1.15 + breathe * 0.06 + flash * 0.35);
+      haloMaterial.opacity = 0.028 + breathe * 0.012 + flash * 0.1 + charge * 0.12;
+      halo.scale.setScalar(1.04 + breathe * 0.04 + flash * 0.3 - charge * 0.12);
+      coreMaterial.opacity = breathe * 0.008 + flash * 0.05 + charge * 0.08;
+      core.scale.setScalar(0.5 + breathe * 0.02 + flash * 0.1 - charge * 0.06);
+      flareMaterial.opacity = flash * 0.08 + charge * 0.04;
+      flare.scale.setScalar(1.15 + breathe * 0.06 + flash * 0.35 - charge * 0.2);
 
-      ringMaterial.opacity = state.hover * 0.18 + flash * 0.1;
-      ring.scale.setScalar(1 + state.hover * 0.04 + breathe * 0.008);
+      ringMaterial.opacity = state.hover * 0.18 + flash * 0.1 + charge * 0.12;
+      ring.scale.setScalar(1 + state.hover * 0.04 + breathe * 0.008 - charge * 0.08);
       ring.quaternion.copy(camera.quaternion);
 
-      light.intensity = 0.28 + breathe * 0.1 + flash * 1.8;
-      light.distance = 10 + flash * 6;
+      light.intensity = 0.28 + breathe * 0.1 + flash * 1.8 + charge * 1.4;
+      light.distance = 10 + flash * 6 + charge * 2;
 
       sparkMaterial.uniforms.uTime.value = elapsed;
       sparkMaterial.uniforms.uScale.value =
@@ -288,6 +292,9 @@ export function createStar(options = {}) {
     },
     setEgg(value) {
       state.egg = clamp(value, 0, 1);
+    },
+    setCharge(value) {
+      state.chargeTarget = clamp(Number(value) || 0, 0, 1);
     },
     flash(strength = 1) {
       state.flash = Math.min(2.2, state.flash + strength);

@@ -5,8 +5,11 @@ import { CameraRig } from './core/CameraRig.js';
 import { Input } from './core/Input.js';
 import { PostFX } from './core/PostFX.js';
 import { QualityManager, pickQuality } from './core/QualityManager.js';
+import { AssetManager } from './core/AssetManager.js';
+import { BootManager } from './core/BootManager.js';
+import { RenderHealth } from './core/RenderHealth.js';
 import { createEnvironment, createFallbackEnvironment } from './core/environment.js';
-import { buildPhotoList } from './content/photos.js';
+import { buildPhotoList, placeholderPhotos } from './content/photos.js';
 import { createTree } from './world/Tree.js';
 import { createDecor } from './world/Decor.js';
 import { createStar } from './world/Star.js';
@@ -71,6 +74,8 @@ export class App {
     this.haloMode = this.params.get('ring') === '1';
 
     this.errors = [];
+    this.health = new RenderHealth();
+    this.fallbackMode = false;
     this.photoLoaded = 0;
     this.ready = false;
     this.focusIndex = -1;
@@ -94,11 +99,18 @@ export class App {
 
     this.abort = new AbortController();
     this.onWindowError = (event) => {
-      this.errors.push(String(event.message || event.error || 'unknown error'));
+      const message = String(event.message || event.error || 'unknown error');
+      this.errors.push(message);
+      this.health.record('window-error', { message: message.slice(0, 400) });
     };
 
     if (!webglAvailable() || this.forceFallback) {
-      this.showFallback();
+      this.startFallback().catch((error) => {
+        console.error('[evergreen] static fallback failed', error);
+        this.errors.push(String(error?.message || error));
+        this.ui?.showFallback?.();
+        this.ui?.finishLoading?.();
+      });
       return;
     }
 
@@ -116,6 +128,7 @@ export class App {
   }
 
   get mode() {
+    if (this.fallbackMode) return 'fallback';
     if (!this.ready) return this.bootMode || 'boot';
     if (this.focusIndex >= 0) return 'focus';
     if (this.egg && this.egg.act !== 'sealed') return 'egg';
@@ -126,18 +139,92 @@ export class App {
     return this.egg?.act ?? 'boot';
   }
 
-  showFallback(error) {
-    const ui = new UI();
-    ui.showFallback();
-    ui.finishLoading();
-    if (error) console.error('[evergreen]', error);
+  async startFallback(error) {
+    if (this.fallbackMode) {
+      if (error) console.error('[evergreen]', error);
+      return;
+    }
+    this.fallbackMode = true;
     this.bootMode = 'fallback';
-    window.__evergreen = {
-      ready: false,
-      mode: 'fallback',
-      act: 'fallback',
-      stats: () => ({ error: String(error || 'WebGL unavailable') }),
+    this.stopLoop();
+    try { this.music?.dispose?.(); } catch { /* noop */ }
+    this.music = null;
+    this.health.record('static-fallback', { error: String(error?.message || error || 'WebGL unavailable') });
+    if (error) console.warn('[evergreen]', error);
+
+    this.ui = new UI();
+    this.ui.setLoading(0.12);
+    this.ui.setLoadingDetail('正在准备一张可以打开的圣诞贺卡');
+    this.viewer = new PhotoViewer({
+      onPrev: () => this.stepFocus(-1),
+      onNext: () => this.stepFocus(1),
+      onClose: () => this.closeFocus(),
+    });
+    this.letter = new Letter({ onClose: () => this.closeLetter() });
+    this.music = new MusicManager({
+      enabled: Boolean(config.options.sound),
+      volume: config.options.musicVolume ?? 1,
+      onState: (state) => this.ui.setSoundState(state),
+    });
+    this.chimes = new Chimes({ music: this.music });
+    this.chimes.setEnabled(this.music.state.enabled);
+    this.ui.setSoundState(this.music.state);
+
+    try {
+      this.photos = await buildPhotoList({
+        deferAspect: true,
+        onProgress: (progress) => this.ui.setLoading(0.18 + progress * 0.68),
+      });
+    } catch (photoError) {
+      this.errors.push(`fallback photos: ${photoError}`);
+      this.photos = placeholderPhotos();
+    }
+
+    // 静态贺卡不需要三维状态机，但保留与主场景相同的交互对象，
+    // 这样照片焦点、连续浏览和信件逻辑可以原样复用。
+    this.egg = {
+      act: 'open',
+      open: true,
+      busy: false,
+      update() {},
+      trigger() { return false; },
+      close() { return false; },
     };
+    this.ui.showStaticCard({
+      onStar: () => this.staticMagic(),
+      onPhoto: (index) => this.showStaticPhoto(index),
+      onOpenLetter: () => this.openLetter(),
+      onToggleSound: () => this.toggleSound(),
+    });
+    this.ui.setSoundState(this.music.state);
+    this.ui.setLoading(1);
+    this.ui.setLoadingDetail('');
+    this.ui.finishLoading();
+    this.ready = true;
+    this.music.tryAutoplay().catch(() => {});
+    this.exposeApi();
+  }
+
+  staticMagic() {
+    this.ui?.playStaticMagic?.();
+    this.chimes?.star?.();
+    this.music?.setScene('open', { fade: 2.2 });
+  }
+
+  showStaticPhoto(index) {
+    if (!this.photos?.length) return;
+    this.focusIndex = Math.max(0, Math.min(this.photos.length - 1, Number(index) || 0));
+    this.viewer?.show(this.focusIndex, this.photos);
+    this.chimes?.photo?.();
+    this.stage?.classList.add('is-focus');
+  }
+
+  showFallback(error) {
+    if (this.fallbackMode) {
+      this.ui?.toast?.('贺卡模式已经打开', 1800);
+      return;
+    }
+    this.startFallback(error);
   }
 
   async init() {
@@ -146,7 +233,8 @@ export class App {
     this._mark = mark;
     mark('start');
     this.ui = new UI();
-    this.ui.setLoading(0.04);
+    this.boot = new BootManager({ ui: this.ui, health: this.health, marks: mark });
+    this.boot.set(0.04, '正在准备第一束灯光');
     this.mobile = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 780;
     this.adaptive = this.params.get('adaptive') !== '0';
     this.dprCap = this.mobile
@@ -171,11 +259,14 @@ export class App {
     this.chimes.setEnabled(this.music.state.enabled);
     this.ui.setSoundState(this.music.state);
 
-    // 先把真实照片宽高比读完，再创建丝带。这样横版、竖版和方形照片
-    // 从第一帧就按真实比例排版，不会先按错误比例展开再跳一下。
+    // 照片清单不再阻塞主场景：配置里已有 aspect 时直接建丝带，缩略图
+    // 由 Ribbon 在后台按需加载。这样手机首屏先看到完整的树，而不是先
+    // 等 12 张图片探测宽高。
     this.photos = await buildPhotoList({
-      onProgress: (progress) => this.ui.setLoading(0.05 + progress * 0.16),
+      deferAspect: true,
+      onProgress: (progress) => this.boot.set(0.05 + progress * 0.09, '正在整理回忆的照片'),
     });
+    this.boot.set(0.14, '正在搭建冬夜');
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
@@ -194,6 +285,24 @@ export class App {
     const width = Math.max(1, this.stage.clientWidth);
     const height = Math.max(1, this.stage.clientHeight);
     this.renderer.setSize(width, height, false);
+    this.renderer.debug.checkShaderErrors = true;
+    this.renderer.debug.onShaderError = (gl, program, vertexShader, fragmentShader) => {
+      const info = gl.getProgramInfoLog(program) || '';
+      const vertexLog = gl.getShaderInfoLog(vertexShader) || '';
+      const fragmentLog = gl.getShaderInfoLog(fragmentShader) || '';
+      this.health.record('shader-error', {
+        program: String(info).slice(0, 500),
+        vertex: String(vertexLog).slice(0, 500),
+        fragment: String(fragmentLog).slice(0, 500),
+      });
+      this.errors.push(`shader: ${String(info || vertexLog || fragmentLog).slice(0, 240)}`);
+    };
+    this.assets = new AssetManager({
+      renderer: this.renderer,
+      health: this.health,
+      retries: 1,
+      timeout: this.mobile ? 9000 : 7000,
+    });
     mark('renderer');
 
     this.scene = new THREE.Scene();
@@ -274,16 +383,18 @@ export class App {
     this.ui.buildA11y(this.photos, (index) => this.focusPhoto(index));
 
     this.cameraRig.update(0.016, 0);
-    // 不再一次性同步编译全场景：V4 材质组合较多，低端 GPU/软件渲染会被
-    // compile() 阻塞很久。改为首帧按需编译，加载遮罩结束前已足够完成。
-    this.renderer.compileAsync?.(this.scene, this.camera).catch(() => {});
+    // 首帧编译只覆盖用户第一眼必须看到的树、雪地、天空、星星和灯饰。
+    // 不再 compileAsync(整个 scene)：隐藏的相框、信件装饰和魔法材质会
+    // 让移动 GPU 在加载阶段编译上百个 program，反而把遮罩卡住。
+    // 魔法 Shader 在首屏结束后用空闲时间预编译，点击星星时仍然不冷启动。
+    const compilePromise = this.compileBootShaders();
 
     this.clock = null;
     this.lastFrame = performance.now();
     this.startLoop();
     mark('loop');
-    this.ui.setLoading(0.28);
-    this.finishBoot();
+    this.boot.set(0.3, '正在准备灯光与树影');
+    this.finishBoot(compilePromise);
     mark('finishBoot');
 
     this.exposeApi();
@@ -365,6 +476,7 @@ export class App {
       density: needleDensity,
       needleCount,
       seed: 20261225,
+      assets: this.assets,
     });
     this.scene.add(this.tree.group);
 
@@ -384,6 +496,7 @@ export class App {
       },
       onPhotoError: (index) => {
         this.errors.push(`photo ${index + 1} failed to decode`);
+        this.health.record('photo-error', { index, source: 'ribbon-thumb' });
       },
     });
     this.scene.add(this.ribbon.group);
@@ -417,6 +530,7 @@ export class App {
       topY: TREE.baseY + TREE.height + 0.52,
       baseY: 0.55,
       height: TREE.height,
+      quality: this.initialLevel,
       touch: this.mobile,
     });
     this.magic.group.visible = false;
@@ -518,9 +632,19 @@ export class App {
       (event) => {
         event.preventDefault();
         this.contextLost = true;
+        this.health.record('context-lost', {});
         this.stopLoop();
-        this.ui.toast('画面暂时中断，正在等待图形上下文恢复…', 5000);
+        this.ui?.showRecovering?.();
+        this.ui.toast('画面暂时中断，正在等待图形上下文恢复…', 4000);
         this.errors.push('webgl context lost');
+        // 恢复事件并不保证一定到达（部分内置浏览器只丢不还）。给用户
+        // 一张可继续打开的静态贺卡，而不是让画面永久停在白色。
+        clearTimeout(this.recoveryTimer);
+        this.recoveryTimer = setTimeout(() => {
+          if (this.contextLost && !this.fallbackMode) {
+            this.startFallback(new Error('WebGL context did not recover')).catch(() => {});
+          }
+        }, 3200);
       },
       { signal },
     );
@@ -529,9 +653,29 @@ export class App {
       'webglcontextrestored',
       () => {
         this.contextLost = false;
+        clearTimeout(this.recoveryTimer);
         this.lastFrame = performance.now();
-        this.startLoop();
-        this.ui.toast('画面已恢复');
+        this.health.record('context-restored', {});
+        this.ui?.hideRecovering?.();
+        // 上下文恢复后不能只恢复循环：先确认叶片纹理仍在、再让渲染器
+        // 重新上传一次核心纹理，最后才揭开“已恢复”提示。
+        const textures = this.tree?.getTextureSnapshot?.() ?? [];
+        for (const item of textures) {
+          if (item.map && this.renderer?.initTexture) {
+            try { this.renderer.initTexture(item.map); } catch { /* context may still settle */ }
+          }
+        }
+        const restore = this.renderer.compileAsync
+          ? this.renderer.compileAsync(this.scene, this.camera).catch(() => null)
+          : Promise.resolve(null);
+        restore.finally(() => {
+          this.health.record('context-restore-render', {
+            textures: textures.length,
+            treeReady: this.tree?.ready ? 'promise' : 'unknown',
+          });
+          this.startLoop();
+          this.ui.toast('画面已恢复');
+        });
       },
       { signal },
     );
@@ -541,6 +685,7 @@ export class App {
       'unhandledrejection',
       (event) => {
         this.errors.push(`promise: ${event.reason}`);
+        this.health.record('unhandled-rejection', { reason: String(event.reason).slice(0, 400) });
       },
       { signal },
     );
@@ -768,6 +913,10 @@ export class App {
 
   toggleStar() {
     if (!this.ready) return;
+    if (this.fallbackMode) {
+      this.staticMagic();
+      return;
+    }
     if (this.egg.act === 'sealed') {
       if (this.haloMode) this.ribbon.setHaloMode(true);
       this.egg.trigger();
@@ -782,6 +931,10 @@ export class App {
   /** 无障碍入口：只负责点亮，不会把已经展开的回忆收起。 */
   illuminate() {
     if (!this.ready) return;
+    if (this.fallbackMode) {
+      this.staticMagic();
+      return;
+    }
     if (this.egg.act === 'sealed') {
       if (this.haloMode) this.ribbon.setHaloMode(true);
       this.egg.trigger();
@@ -791,6 +944,10 @@ export class App {
 
   focusPhoto(index) {
     if (!this.ready) return;
+    if (this.fallbackMode) {
+      this.showStaticPhoto(index);
+      return;
+    }
     const item = this.ribbon?.items[index];
     if (!item || item.reveal < 0.72 || !item.loaded) return;
 
@@ -841,23 +998,24 @@ export class App {
     if (this.decor) this.decor.group.visible = true;
     if (this.star) this.star.group.visible = true;
     if (this.magic) this.magic.group.visible = Boolean(this.egg && this.egg.act !== 'sealed');
-    this.ui.setFocusModeUI(false);
-    this.stage.classList.remove('is-focus');
-    this.cameraRig.clearOverride();
+    this.ui?.setFocusModeUI(false);
+    this.stage?.classList.remove('is-focus');
+    this.cameraRig?.clearOverride();
     this.focusIndex = -1;
     this.idleTime = 0;
-    this.chimes.click();
-    this.post.setFocus(false);
-    if (this.egg && this.egg.act !== 'sealed') {
+    this.chimes?.click();
+    this.post?.setFocus(false);
+    if (!this.fallbackMode && this.egg && this.egg.act !== 'sealed') {
       this.cameraRig.radiusGoal = Math.min(19.5, this.cameraRig.baseRadius * 1.07);
       this.cameraRig.phiGoal = this.cameraRig.basePhi + 0.015;
     }
   }
 
   openLetter() {
-    if (!this.letter?.enabled || this.egg?.act === 'sealed') return;
+    if (!this.letter?.enabled) return;
+    if (!this.fallbackMode && this.egg?.act === 'sealed') return;
     this.letter.show();
-    this.chimes.click();
+    this.chimes?.click();
   }
 
   closeLetter() {
@@ -895,7 +1053,7 @@ export class App {
     if (this.focusIndex >= 0) this.closeFocus();
     this.egg.close();
     this.idleTime = 0;
-    this.ribbon.setHaloMode(false);
+    this.ribbon?.setHaloMode(false);
   }
 
   async toggleSound() {
@@ -975,15 +1133,33 @@ export class App {
     };
   }
 
-  async finishBoot() {
-    this.ui.setLoading(0.3);
-    await this.waitForPhotos();
-    this.ui.setLoading(1);
+  async finishBoot(compilePromise = Promise.resolve(null)) {
+    // 关键路径：核心叶片纹理有结果（成功或回退） -> 首屏 Shader 编译有结果
+    // （完成或超时） -> 主场景至少真正绘制过一帧。照片缩略图不在关键路径里。
+    const treeReady = this.tree?.ready || this.tree?.texturePromise || Promise.resolve(true);
+    await this.boot.wait(treeReady, {
+      timeout: this.mobile ? 6500 : 6000,
+      label: '正在展开树冠',
+      weight: 0.34,
+    });
+    await this.boot.wait(compilePromise, {
+      timeout: this.mobile ? 4200 : 6500,
+      label: '正在点亮灯饰',
+      weight: 0.22,
+    });
+    await this.boot.wait(this.waitForFirstFrame(), {
+      timeout: 3500,
+      label: '正在调整最后一束光',
+      weight: 0.12,
+    });
+
+    this.boot.finish('圣诞夜准备好了');
     this.ready = true;
     this.ui.finishLoading();
     this.ui.setStarKeyVisible(true);
     this.ui.setHint(config.star?.hint || DEFAULT_HINT);
     this.ui.setFocusModeUI(false);
+    this.scheduleMagicPrecompile();
 
     // 首次进入尝试自动播放；被浏览器拒绝时只显示一个克制的“开启声音”
     // 入口，不弹原生提示，也不阻断星星和照片交互。
@@ -1004,6 +1180,94 @@ export class App {
       this.cameraRig.radiusGoal = this.cameraRig.baseRadius;
       this.cameraRig.phiGoal = this.cameraRig.basePhi;
     }
+  }
+
+  waitForFirstFrame(timeout = 3500) {
+    return new Promise((resolve) => {
+      const start = performance.now();
+      const check = () => {
+        const drawn = (this.lastInfo?.drawCalls || 0) > 0 && (this.lastInfo?.triangles || 0) > 0;
+        if (drawn) {
+          this.health.record('first-frame', {
+            drawCalls: this.lastInfo.drawCalls,
+            triangles: this.lastInfo.triangles,
+            textures: this.lastInfo.textures,
+          });
+          resolve(true);
+          return;
+        }
+        if (performance.now() - start > timeout) {
+          this.health.record('first-frame-timeout', { timeout });
+          resolve(false);
+          return;
+        }
+        requestAnimationFrame(check);
+      };
+      check();
+    });
+  }
+
+  /**
+   * 分组编译，避免一次 compileAsync(scene) 把主线程锁死十几秒。
+   * 每完成一组都会让出一次事件循环，加载文案和进度仍能更新。
+   */
+  async compileBootShaders() {
+    if (!this.renderer?.compileAsync) return true;
+    const groups = [
+      ['sky', this.sky?.mesh, this.sky?.dots],
+      ['ground', this.ground?.group],
+      ['tree', this.tree?.group],
+      ['star', this.star?.group],
+      ['decor', this.decor?.group],
+      ['winter', this.winter?.group],
+      ['forest', this.environmentV5?.group],
+      ['ribbon', this.ribbon?.group],
+    ];
+    for (const [name, ...objects] of groups) {
+      for (const object of objects.filter(Boolean)) {
+        const started = performance.now();
+        try {
+          // 故障注入：只用于验证编译失败时首屏仍能降级，不会伪造真实 GPU 错误。
+          if (this.params.get('shaderfail') === '1' && name === 'tree') {
+            throw new Error('injected shader compile failure');
+          }
+          await this.renderer.compileAsync(object, this.camera);
+          this.health.record('shader-compiled', {
+            group: name,
+            ms: Math.round(performance.now() - started),
+            programs: this.renderer.info.programs?.length ?? 0,
+          });
+        } catch (error) {
+          this.health.record('shader-compile-error', {
+            group: name,
+            error: String(error?.message || error),
+          });
+        }
+      }
+      // 让出一帧，加载遮罩的计时器才有机会检查“是否已经够久了”。
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+    return true;
+  }
+
+  scheduleMagicPrecompile() {
+    if (!this.renderer?.compileAsync || !this.magic) return;
+    const timer = setTimeout(() => {
+      if (this.disposed || this.magic.active) return;
+      this.magic.group.visible = true;
+      const started = performance.now();
+      this.renderer.compileAsync(this.magic.group, this.camera)
+        .catch(() => null)
+        .finally(() => {
+          if (!this.magic?.active) this.magic.group.visible = false;
+          this.health.record('magic-precompiled', {
+            ms: Math.round(performance.now() - started),
+            programs: this.renderer.info.programs?.length ?? 0,
+          });
+        });
+    }, 1600);
+    this.timers?.add?.(timer);
+    this.magicPrecompileTimer = timer;
   }
 
   waitForPhotos(timeout = 15000) {
@@ -1052,6 +1316,14 @@ export class App {
       music: this.music?.state ?? null,
       musicContext: this.music?.contextState ?? 'none',
       bootPhases: this.bootPhases || null,
+      assets: this.assets?.snapshot?.() ?? null,
+      health: this.health?.snapshot?.() ?? null,
+      treeTextures: this.tree?.getTextureSnapshot?.() ?? null,
+      loading: {
+        progress: this.boot?.progress ?? null,
+        detail: this.boot?.detail ?? '',
+        visible: !this.ui?.el?.loading?.classList.contains('is-done'),
+      },
       errors: this.errors.slice(),
       heapMB:
         performance.memory && performance.memory.usedJSHeapSize
@@ -1098,6 +1370,7 @@ export class App {
       exitEgg: () => app.exitEgg(),
       photoScreenPosition: (index) => app.photoScreenPosition(index),
       setQuality: (level) => {
+        if (!app.quality) return;
         app.quality.level = clamp(Number(level) || 1, 1, 3);
         app.quality.apply();
       },
@@ -1111,12 +1384,13 @@ export class App {
         app.timeScale = Number(value) || 0;
       },
       advance: (seconds) => app.advance(seconds),
-      hoverPhoto: (index) => app.ribbon.setHover(index),
+      hoverPhoto: (index) => app.ribbon?.setHover(index),
       setHalo: (on) => {
         app.haloMode = Boolean(on);
-        app.ribbon.setHaloMode(app.haloMode);
+        app.ribbon?.setHaloMode(app.haloMode);
       },
       resetCamera: () => {
+        if (!app.cameraRig) return;
         app.cameraRig.clearOverride();
         app.cameraRig.thetaGoal = 0.22;
         app.cameraRig.radiusGoal = app.cameraRig.baseRadius;
@@ -1124,6 +1398,7 @@ export class App {
       },
       setView: (view = {}) => {
         const rig = app.cameraRig;
+        if (!rig) return;
         rig.autoRotate = false;
         rig.clearOverride();
         if (Number.isFinite(view.theta)) rig.theta = rig.thetaGoal = view.theta;
@@ -1145,6 +1420,7 @@ export class App {
     this.destroyed = true;
     this.stopLoop();
     this.abort.abort();
+    if (this.magicPrecompileTimer) clearTimeout(this.magicPrecompileTimer);
     this.input?.destroy();
     this.ribbon?.dispose();
     this.tree?.dispose();

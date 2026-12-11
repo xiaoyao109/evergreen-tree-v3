@@ -5,3 +5,6 @@ delivery/
 .DS_Store
 shots/
 tools/__pycache__/
+
+/standalone-v7.html
+/dist-web-v7/

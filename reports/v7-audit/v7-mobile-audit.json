@@ -1,0 +1,3265 @@
+{
+  "startedAt": "2026-12-11T15:32:53.174Z",
+  "note": "Playwright mobile emulation is not a real phone.",
+  "cases": {
+    "normal-medium": {
+      "readyAt": 13886,
+      "atReady": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 815,
+          "renderer": 977,
+          "preWorld": 977,
+          "world": 3205,
+          "quality": 3206,
+          "loop": 3209,
+          "finishBoot": 3210
+        },
+        "textures": 42,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 2,
+              "error": "texture timeout after 8500ms",
+              "width": 720,
+              "height": 720,
+              "ms": 12345,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 2,
+              "error": "texture timeout after 8500ms",
+              "width": 720,
+              "height": 720,
+              "ms": 12356,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 13366,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 12753,
+              "group": "sky",
+              "ms": 9897,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 12759,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture timeout after 8500ms"
+            },
+            {
+              "type": "texture-error",
+              "at": 12759,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "error": "texture timeout after 8500ms"
+            },
+            {
+              "type": "boot-wait-timeout",
+              "at": 12759,
+              "label": "正在展开树冠",
+              "timeout": 6500
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12802,
+              "group": "sky",
+              "ms": 49,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12829,
+              "group": "ground",
+              "ms": 18,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12923,
+              "group": "tree",
+              "ms": 87,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12972,
+              "group": "star",
+              "ms": 43,
+              "programs": 59
+            },
+            {
+              "type": "texture-ready",
+              "at": 13108,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "ms": 12345
+            },
+            {
+              "type": "texture-ready",
+              "at": 13119,
+              "name": "fir-tuft-b",
+              "attempt": 2,
+              "ms": 12356
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13120,
+              "group": "decor",
+              "ms": 143,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13151,
+              "group": "winter",
+              "ms": 27,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13250,
+              "group": "forest",
+              "ms": 93,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13360,
+              "group": "ribbon",
+              "ms": 105,
+              "programs": 86
+            },
+            {
+              "type": "first-frame",
+              "at": 13366,
+              "drawCalls": 152,
+              "triangles": 724347,
+              "textures": 41
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "after": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 815,
+          "renderer": 977,
+          "preWorld": 977,
+          "world": 3205,
+          "quality": 3206,
+          "loop": 3209,
+          "finishBoot": 3210
+        },
+        "textures": 43,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 2,
+              "error": "texture timeout after 8500ms",
+              "width": 720,
+              "height": 720,
+              "ms": 12345,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 2,
+              "error": "texture timeout after 8500ms",
+              "width": 720,
+              "height": 720,
+              "ms": 12356,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 13366,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 12753,
+              "group": "sky",
+              "ms": 9897,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 12759,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture timeout after 8500ms"
+            },
+            {
+              "type": "texture-error",
+              "at": 12759,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "error": "texture timeout after 8500ms"
+            },
+            {
+              "type": "boot-wait-timeout",
+              "at": 12759,
+              "label": "正在展开树冠",
+              "timeout": 6500
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12802,
+              "group": "sky",
+              "ms": 49,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12829,
+              "group": "ground",
+              "ms": 18,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12923,
+              "group": "tree",
+              "ms": 87,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 12972,
+              "group": "star",
+              "ms": 43,
+              "programs": 59
+            },
+            {
+              "type": "texture-ready",
+              "at": 13108,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "ms": 12345
+            },
+            {
+              "type": "texture-ready",
+              "at": 13119,
+              "name": "fir-tuft-b",
+              "attempt": 2,
+              "ms": 12356
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13120,
+              "group": "decor",
+              "ms": 143,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13151,
+              "group": "winter",
+              "ms": 27,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13250,
+              "group": "forest",
+              "ms": 93,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 13360,
+              "group": "ribbon",
+              "ms": 105,
+              "programs": 86
+            },
+            {
+              "type": "first-frame",
+              "at": 13366,
+              "drawCalls": 152,
+              "triangles": 724347,
+              "textures": 41
+            }
+          ]
+        },
+        "programs": 118,
+        "drawCalls": 178,
+        "triangles": 728065,
+        "points": 3225,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "network": []
+    },
+    "slow-leaf-a5-b10": {
+      "readyAt": 8819,
+      "atReady": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 330,
+          "renderer": 430,
+          "preWorld": 431,
+          "world": 2264,
+          "quality": 2265,
+          "loop": 2267,
+          "finishBoot": 2268
+        },
+        "textures": 41,
+        "assets": {
+          "progress": 0.5,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 6750,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "loading",
+              "attempts": 1,
+              "error": null,
+              "width": 0,
+              "height": 0,
+              "ms": 0,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 8449,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2460,
+              "group": "sky",
+              "ms": 515,
+              "programs": 40
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2495,
+              "group": "sky",
+              "ms": 35,
+              "programs": 42
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2586,
+              "group": "ground",
+              "ms": 24,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2617,
+              "group": "tree",
+              "ms": 26,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2690,
+              "group": "star",
+              "ms": 66,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2725,
+              "group": "decor",
+              "ms": 29,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2751,
+              "group": "winter",
+              "ms": 23,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2835,
+              "group": "forest",
+              "ms": 78,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2890,
+              "group": "ribbon",
+              "ms": 50,
+              "programs": 86
+            },
+            {
+              "type": "texture-ready",
+              "at": 6976,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 6750
+            },
+            {
+              "type": "boot-wait-timeout",
+              "at": 8449,
+              "label": "正在展开树冠",
+              "timeout": 6500
+            },
+            {
+              "type": "first-frame",
+              "at": 8449,
+              "drawCalls": 169,
+              "triangles": 724655,
+              "textures": 41
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": true,
+            "width": 512,
+            "height": 512,
+            "complete": null
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "after": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 330,
+          "renderer": 430,
+          "preWorld": 431,
+          "world": 2264,
+          "quality": 2265,
+          "loop": 2267,
+          "finishBoot": 2268
+        },
+        "textures": 43,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 6750,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 2,
+              "error": "texture timeout after 8500ms",
+              "width": 720,
+              "height": 720,
+              "ms": 11763,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 8449,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2460,
+              "group": "sky",
+              "ms": 515,
+              "programs": 40
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2495,
+              "group": "sky",
+              "ms": 35,
+              "programs": 42
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2586,
+              "group": "ground",
+              "ms": 24,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2617,
+              "group": "tree",
+              "ms": 26,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2690,
+              "group": "star",
+              "ms": 66,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2725,
+              "group": "decor",
+              "ms": 29,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2751,
+              "group": "winter",
+              "ms": 23,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2835,
+              "group": "forest",
+              "ms": 78,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2890,
+              "group": "ribbon",
+              "ms": 50,
+              "programs": 86
+            },
+            {
+              "type": "texture-ready",
+              "at": 6976,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 6750
+            },
+            {
+              "type": "boot-wait-timeout",
+              "at": 8449,
+              "label": "正在展开树冠",
+              "timeout": 6500
+            },
+            {
+              "type": "first-frame",
+              "at": 8449,
+              "drawCalls": 169,
+              "triangles": 724655,
+              "textures": 41
+            },
+            {
+              "type": "texture-error",
+              "at": 8730,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "error": "texture timeout after 8500ms"
+            },
+            {
+              "type": "magic-precompiled",
+              "at": 10344,
+              "ms": 294,
+              "programs": 118
+            },
+            {
+              "type": "texture-ready",
+              "at": 11990,
+              "name": "fir-tuft-b",
+              "attempt": 2,
+              "ms": 11763
+            }
+          ]
+        },
+        "programs": 118,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "network": []
+    },
+    "leaf-a-404": {
+      "readyAt": 3653,
+      "atReady": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 319,
+          "renderer": 414,
+          "preWorld": 414,
+          "world": 2235,
+          "quality": 2236,
+          "loop": 2238,
+          "finishBoot": 2239
+        },
+        "textures": 41,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3075,
+              "fallbackUsed": true
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2265,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 3300,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 1,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2470,
+              "group": "sky",
+              "ms": 543,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 2477,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-ready",
+              "at": 2491,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2265
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2529,
+              "group": "sky",
+              "ms": 59,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2557,
+              "group": "ground",
+              "ms": 16,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2598,
+              "group": "tree",
+              "ms": 30,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "star",
+              "ms": 76,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2720,
+              "group": "decor",
+              "ms": 30,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2745,
+              "group": "winter",
+              "ms": 18,
+              "programs": 72
+            },
+            {
+              "type": "texture-error",
+              "at": 2761,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2833,
+              "group": "forest",
+              "ms": 82,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2877,
+              "group": "ribbon",
+              "ms": 39,
+              "programs": 86
+            },
+            {
+              "type": "texture-error",
+              "at": 3300,
+              "name": "fir-tuft-a",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3300,
+              "name": "fir-tuft-a",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "first-frame",
+              "at": 3300,
+              "drawCalls": 162,
+              "triangles": 724535,
+              "textures": 41
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "after": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 319,
+          "renderer": 414,
+          "preWorld": 414,
+          "world": 2235,
+          "quality": 2236,
+          "loop": 2238,
+          "finishBoot": 2239
+        },
+        "textures": 42,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3075,
+              "fallbackUsed": true
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2265,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 3300,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 1,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2470,
+              "group": "sky",
+              "ms": 543,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 2477,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-ready",
+              "at": 2491,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2265
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2529,
+              "group": "sky",
+              "ms": 59,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2557,
+              "group": "ground",
+              "ms": 16,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2598,
+              "group": "tree",
+              "ms": 30,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "star",
+              "ms": 76,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2720,
+              "group": "decor",
+              "ms": 30,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2745,
+              "group": "winter",
+              "ms": 18,
+              "programs": 72
+            },
+            {
+              "type": "texture-error",
+              "at": 2761,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2833,
+              "group": "forest",
+              "ms": 82,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2877,
+              "group": "ribbon",
+              "ms": 39,
+              "programs": 86
+            },
+            {
+              "type": "texture-error",
+              "at": 3300,
+              "name": "fir-tuft-a",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3300,
+              "name": "fir-tuft-a",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "first-frame",
+              "at": 3300,
+              "drawCalls": 162,
+              "triangles": 724535,
+              "textures": 41
+            },
+            {
+              "type": "magic-precompiled",
+              "at": 5192,
+              "ms": 287,
+              "programs": 118
+            }
+          ]
+        },
+        "programs": 118,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "network": [
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "leaf-both-404": {
+      "readyAt": 3651,
+      "atReady": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 319,
+          "renderer": 411,
+          "preWorld": 412,
+          "world": 2258,
+          "quality": 2259,
+          "loop": 2261,
+          "finishBoot": 2262
+        },
+        "textures": 40,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3079,
+              "fallbackUsed": true
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3079,
+              "fallbackUsed": true
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 3306,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 2,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2499,
+              "group": "sky",
+              "ms": 548,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 2509,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-error",
+              "at": 2510,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2549,
+              "group": "sky",
+              "ms": 49,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2593,
+              "group": "ground",
+              "ms": 34,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2628,
+              "group": "tree",
+              "ms": 26,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2682,
+              "group": "star",
+              "ms": 41,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2719,
+              "group": "decor",
+              "ms": 30,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2748,
+              "group": "winter",
+              "ms": 19,
+              "programs": 72
+            },
+            {
+              "type": "texture-error",
+              "at": 2780,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-error",
+              "at": 2780,
+              "name": "fir-tuft-b",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2825,
+              "group": "forest",
+              "ms": 69,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2883,
+              "group": "ribbon",
+              "ms": 49,
+              "programs": 86
+            },
+            {
+              "type": "texture-error",
+              "at": 3306,
+              "name": "fir-tuft-a",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3306,
+              "name": "fir-tuft-a",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "texture-error",
+              "at": 3306,
+              "name": "fir-tuft-b",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3306,
+              "name": "fir-tuft-b",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "first-frame",
+              "at": 3306,
+              "drawCalls": 162,
+              "triangles": 724535,
+              "textures": 40
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": true,
+            "width": 512,
+            "height": 512,
+            "complete": null
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": true,
+            "width": 512,
+            "height": 512,
+            "complete": null
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "after": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 319,
+          "renderer": 411,
+          "preWorld": 412,
+          "world": 2258,
+          "quality": 2259,
+          "loop": 2261,
+          "finishBoot": 2262
+        },
+        "textures": 41,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3079,
+              "fallbackUsed": true
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "fallback",
+              "attempts": 3,
+              "error": "texture network/decode error",
+              "width": 512,
+              "height": 512,
+              "ms": 3079,
+              "fallbackUsed": true
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 3306,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 2,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2499,
+              "group": "sky",
+              "ms": 548,
+              "programs": 42
+            },
+            {
+              "type": "texture-error",
+              "at": 2509,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-error",
+              "at": 2510,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2549,
+              "group": "sky",
+              "ms": 49,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2593,
+              "group": "ground",
+              "ms": 34,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2628,
+              "group": "tree",
+              "ms": 26,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2682,
+              "group": "star",
+              "ms": 41,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2719,
+              "group": "decor",
+              "ms": 30,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2748,
+              "group": "winter",
+              "ms": 19,
+              "programs": 72
+            },
+            {
+              "type": "texture-error",
+              "at": 2780,
+              "name": "fir-tuft-a",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-error",
+              "at": 2780,
+              "name": "fir-tuft-b",
+              "attempt": 2,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2825,
+              "group": "forest",
+              "ms": 69,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2883,
+              "group": "ribbon",
+              "ms": 49,
+              "programs": 86
+            },
+            {
+              "type": "texture-error",
+              "at": 3306,
+              "name": "fir-tuft-a",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3306,
+              "name": "fir-tuft-a",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "texture-error",
+              "at": 3306,
+              "name": "fir-tuft-b",
+              "attempt": 3,
+              "error": "texture network/decode error"
+            },
+            {
+              "type": "texture-fallback",
+              "at": 3306,
+              "name": "fir-tuft-b",
+              "error": "texture network/decode error",
+              "attempts": 3
+            },
+            {
+              "type": "first-frame",
+              "at": 3306,
+              "drawCalls": 162,
+              "triangles": 724535,
+              "textures": 40
+            },
+            {
+              "type": "magic-precompiled",
+              "at": 5203,
+              "ms": 294,
+              "programs": 118
+            }
+          ]
+        },
+        "programs": 118,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": true,
+            "width": 512,
+            "height": 512,
+            "complete": null
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": true,
+            "width": 512,
+            "height": 512,
+            "complete": null
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapSrc": null
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "network": [
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "low-quality": {
+      "readyAt": 3197,
+      "atReady": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 308,
+          "renderer": 411,
+          "preWorld": 411,
+          "world": 2235,
+          "quality": 2235,
+          "loop": 2240,
+          "finishBoot": 2241
+        },
+        "textures": 31,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2283,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2270,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 2859,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2476,
+              "group": "sky",
+              "ms": 536,
+              "programs": 34
+            },
+            {
+              "type": "texture-ready",
+              "at": 2490,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2270
+            },
+            {
+              "type": "texture-ready",
+              "at": 2503,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 2283
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2545,
+              "group": "sky",
+              "ms": 69,
+              "programs": 35
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2574,
+              "group": "ground",
+              "ms": 17,
+              "programs": 38
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2610,
+              "group": "tree",
+              "ms": 26,
+              "programs": 45
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "star",
+              "ms": 67,
+              "programs": 51
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2718,
+              "group": "decor",
+              "ms": 31,
+              "programs": 61
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2749,
+              "group": "winter",
+              "ms": 21,
+              "programs": 64
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2806,
+              "group": "forest",
+              "ms": 52,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2855,
+              "group": "ribbon",
+              "ms": 39,
+              "programs": 78
+            },
+            {
+              "type": "first-frame",
+              "at": 2859,
+              "drawCalls": 125,
+              "triangles": 619178,
+              "textures": 30
+            }
+          ]
+        },
+        "programs": 78,
+        "drawCalls": 156,
+        "triangles": 619982,
+        "points": 1856,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 3160,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 29426,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 29426,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1062,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1062,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4203,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 100,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "after": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 308,
+          "renderer": 411,
+          "preWorld": 411,
+          "world": 2235,
+          "quality": 2235,
+          "loop": 2240,
+          "finishBoot": 2241
+        },
+        "textures": 32,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2283,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2270,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 2859,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2476,
+              "group": "sky",
+              "ms": 536,
+              "programs": 34
+            },
+            {
+              "type": "texture-ready",
+              "at": 2490,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2270
+            },
+            {
+              "type": "texture-ready",
+              "at": 2503,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 2283
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2545,
+              "group": "sky",
+              "ms": 69,
+              "programs": 35
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2574,
+              "group": "ground",
+              "ms": 17,
+              "programs": 38
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2610,
+              "group": "tree",
+              "ms": 26,
+              "programs": 45
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "star",
+              "ms": 67,
+              "programs": 51
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2718,
+              "group": "decor",
+              "ms": 31,
+              "programs": 61
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2749,
+              "group": "winter",
+              "ms": 21,
+              "programs": 64
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2806,
+              "group": "forest",
+              "ms": 52,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2855,
+              "group": "ribbon",
+              "ms": 39,
+              "programs": 78
+            },
+            {
+              "type": "first-frame",
+              "at": 2859,
+              "drawCalls": 125,
+              "triangles": 619178,
+              "textures": 30
+            },
+            {
+              "type": "magic-precompiled",
+              "at": 4759,
+              "ms": 295,
+              "programs": 110
+            }
+          ]
+        },
+        "programs": 110,
+        "drawCalls": 156,
+        "triangles": 619982,
+        "points": 1856,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 3160,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 29426,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 29426,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1062,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1062,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4203,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 100,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "network": []
+    },
+    "context-loss": {
+      "before": {
+        "ready": true,
+        "mode": "idle",
+        "bootPhases": {
+          "start": 298,
+          "renderer": 394,
+          "preWorld": 395,
+          "world": 2264,
+          "quality": 2265,
+          "loop": 2271,
+          "finishBoot": 2271
+        },
+        "textures": 42,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2323,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2334,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 2923,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2489,
+              "group": "sky",
+              "ms": 511,
+              "programs": 40
+            },
+            {
+              "type": "texture-ready",
+              "at": 2560,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 2323
+            },
+            {
+              "type": "texture-ready",
+              "at": 2571,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2334
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2574,
+              "group": "sky",
+              "ms": 85,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2643,
+              "group": "ground",
+              "ms": 26,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "tree",
+              "ms": 29,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2756,
+              "group": "star",
+              "ms": 64,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2797,
+              "group": "decor",
+              "ms": 32,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2825,
+              "group": "winter",
+              "ms": 17,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2879,
+              "group": "forest",
+              "ms": 42,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2917,
+              "group": "ribbon",
+              "ms": 34,
+              "programs": 86
+            },
+            {
+              "type": "first-frame",
+              "at": 2923,
+              "drawCalls": 137,
+              "triangles": 723839,
+              "textures": 41
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "圣诞夜准备好了",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "lost": {
+        "supported": true
+      },
+      "after": {
+        "ready": true,
+        "mode": "fallback",
+        "bootPhases": {
+          "start": 298,
+          "renderer": 394,
+          "preWorld": 395,
+          "world": 2264,
+          "quality": 2265,
+          "loop": 2271,
+          "finishBoot": 2271
+        },
+        "textures": 42,
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2323,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2334,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 2923,
+          "contextLostCount": 1,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "shader-compiled",
+              "at": 2489,
+              "group": "sky",
+              "ms": 511,
+              "programs": 40
+            },
+            {
+              "type": "texture-ready",
+              "at": 2560,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 2323
+            },
+            {
+              "type": "texture-ready",
+              "at": 2571,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 2334
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2574,
+              "group": "sky",
+              "ms": 85,
+              "programs": 43
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2643,
+              "group": "ground",
+              "ms": 26,
+              "programs": 46
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2683,
+              "group": "tree",
+              "ms": 29,
+              "programs": 53
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2756,
+              "group": "star",
+              "ms": 64,
+              "programs": 59
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2797,
+              "group": "decor",
+              "ms": 32,
+              "programs": 69
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2825,
+              "group": "winter",
+              "ms": 17,
+              "programs": 72
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2879,
+              "group": "forest",
+              "ms": 42,
+              "programs": 77
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2917,
+              "group": "ribbon",
+              "ms": 34,
+              "programs": 86
+            },
+            {
+              "type": "first-frame",
+              "at": 2923,
+              "drawCalls": 137,
+              "triangles": 723839,
+              "textures": 41
+            },
+            {
+              "type": "context-lost",
+              "at": 3000
+            },
+            {
+              "type": "magic-precompiled",
+              "at": 4525,
+              "ms": 1,
+              "programs": 92
+            },
+            {
+              "type": "static-fallback",
+              "at": 6203,
+              "error": "WebGL context did not recover"
+            }
+          ]
+        },
+        "programs": 86,
+        "drawCalls": 169,
+        "triangles": 724655,
+        "points": 2902,
+        "loadingVisible": false,
+        "loadingProgress": "100%",
+        "loadingDetail": "",
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-a.png"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapSrc": "fir-tuft-b.png"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapSrc": null
+          }
+        ],
+        "errors": [
+          "webgl context lost"
+        ],
+        "dpr": 1.5,
+        "size": [
+          585,
+          1266
+        ]
+      },
+      "errors": []
+    },
+    "orientation": {
+      "landscape": {
+        "size": [
+          1266,
+          585
+        ],
+        "dpr": 1.5,
+        "errors": []
+      },
+      "portrait": {
+        "size": [
+          585,
+          1266
+        ],
+        "dpr": 1.5,
+        "errors": []
+      }
+    }
+  }
+}

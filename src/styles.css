@@ -170,7 +170,7 @@ body {
   z-index: 5;
   font-size: 11px;
   letter-spacing: 0.28em;
-  color: rgba(244, 232, 212, 0.52);
+  color: rgba(248, 238, 220, 0.76);
   white-space: nowrap;
   pointer-events: none;
   text-shadow: 0 1px 10px rgba(3, 10, 14, 0.9), 0 0 24px rgba(3, 10, 14, 0.7);
@@ -629,7 +629,7 @@ body {
 
   .hint {
     bottom: max(66px, calc(env(safe-area-inset-bottom) + 58px));
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.2em;
     white-space: normal;
     text-align: center;

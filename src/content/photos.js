@@ -3,15 +3,64 @@ import photoSources from 'virtual:photo-sources';
 import { normalizePhotoEntries } from './photoModel.js';
 
 /**
- * 照片清单（V6）
+ * 照片清单（V7）
  * ---------------------------------------------------------------------
- * 常规云端版本：照片是独立静态资源，启动时只取 480px 缩略图，
- * 点亮圣诞树后再按需加载原图。standalone 构建时由 Vite 插件
- * 换成 ?inline，单文件里仍然自包含。
- *
- * 文案匹配已从“按文件名排序 + 数组下标”改为 file / id 映射，
- * 因此换照片、改文件名或插入新照片不会把文案串到别人身上。
+ * V6 在启动时等全部缩略图解码完宽高比，手机上这会和 1.5 MB 叶片纹理
+ * 抢带宽，导致首屏先看到半棵树。V7 对配置里已经写明 aspect 的照片直接
+ * 构建清单，缩略图由 Ribbon 之后按需加载；只有缺少 aspect 的新照片才
+ * 在启动阶段探测尺寸，保证比例仍然准确。
  */
+export async function buildPhotoList({ onProgress = null, deferAspect = true, onAspect = null } = {}) {
+  const entries = Object.entries(photoSources).map(([path, src]) => ({ path, src }));
+  const fulls = entries.filter(
+    (entry) => !entry.path.includes('/thumbs/') && !entry.path.includes('\\thumbs\\'),
+  );
+
+  if (fulls.length === 0) {
+    onProgress?.(1);
+    return placeholderPhotos();
+  }
+
+  const probeAspects = async () => {
+    const aspectMap = new Map();
+    let done = 0;
+    await Promise.all(
+      fulls.map(async (entry) => {
+        const thumbEntry = entries.find(
+          (candidate) =>
+            (candidate.path.includes('/thumbs/') || candidate.path.includes('\\thumbs\\')) &&
+            candidate.path.split(/[\\/]/).pop() === entry.path.split(/[\\/]/).pop(),
+        );
+        const aspect = await imageAspect(thumbEntry?.src || entry.src);
+        if (aspect) aspectMap.set(entry.path, aspect);
+        done += 1;
+        onProgress?.(done / fulls.length);
+      }),
+    );
+    return aspectMap;
+  };
+
+  if (deferAspect) {
+    const preview = normalizePhotoEntries(entries, config.photos, new Map());
+    const needsProbe = preview.some((photo) => !photo.configuredAspect);
+    if (!needsProbe) {
+      onProgress?.(1);
+      return preview;
+    }
+    // 只有新照片没写 aspect 时才走完整探测，避免旧配置被误判。
+    const aspectMap = await probeAspects();
+    return normalizePhotoEntries(entries, config.photos, aspectMap);
+  }
+
+  const aspectMap = await probeAspects();
+  // 背景探测到更准确的比例时通知调用方，但不阻塞当前首屏。
+  if (onAspect) {
+    setTimeout(() => {
+      for (const [path, aspect] of aspectMap) onAspect(path, aspect);
+    }, 0);
+  }
+  return normalizePhotoEntries(entries, config.photos, aspectMap);
+}
 
 function makePlaceholder(index) {
   const canvas = document.createElement('canvas');
@@ -91,36 +140,3 @@ function imageAspect(src) {
   });
 }
 
-/**
- * 启动前读取缩略图真实宽高比；只有尺寸探测，不把整张原图塞进内存。
- * 若照片为空，回退到至少 12 张占位卡，保持丝带和布局可测试。
- */
-export async function buildPhotoList({ onProgress = null } = {}) {
-  const entries = Object.entries(photoSources).map(([path, src]) => ({ path, src }));
-  const fulls = entries.filter(
-    (entry) => !entry.path.includes('/thumbs/') && !entry.path.includes('\\thumbs\\'),
-  );
-
-  if (fulls.length === 0) {
-    onProgress?.(1);
-    return placeholderPhotos();
-  }
-
-  const aspectMap = new Map();
-  let done = 0;
-  await Promise.all(
-    fulls.map(async (entry) => {
-      const thumbEntry = entries.find(
-        (candidate) =>
-          (candidate.path.includes('/thumbs/') || candidate.path.includes('\\thumbs\\')) &&
-          candidate.path.split(/[\\/]/).pop() === entry.path.split(/[\\/]/).pop(),
-      );
-      const aspect = await imageAspect(thumbEntry?.src || entry.src);
-      if (aspect) aspectMap.set(entry.path, aspect);
-      done += 1;
-      onProgress?.(done / fulls.length);
-    }),
-  );
-
-  return normalizePhotoEntries(entries, config.photos, aspectMap);
-}

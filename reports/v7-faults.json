@@ -1,0 +1,50 @@
+{
+  "shaderfail": {
+    "ready": true,
+    "loadingVisible": false,
+    "treeTextures": [
+      {
+        "name": "fir-tuft-a",
+        "fallback": false,
+        "width": 720,
+        "height": 720,
+        "complete": true
+      },
+      {
+        "name": "fir-tuft-b",
+        "fallback": false,
+        "width": 720,
+        "height": 720,
+        "complete": true
+      }
+    ],
+    "shaderCompileErrors": [
+      {
+        "type": "shader-compile-error",
+        "at": 12519,
+        "group": "tree",
+        "error": "injected shader compile failure"
+      }
+    ],
+    "errors": []
+  },
+  "memoryDelay": {
+    "musicScene": "open",
+    "musicEnabled": true,
+    "act": "revealing",
+    "errors": []
+  },
+  "thumbFallback": {
+    "blocked": true,
+    "loaded": 12,
+    "visiblePhotos": 4,
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  "rapidStar": {
+    "act": "open",
+    "musicScene": "open",
+    "errors": []
+  }
+}

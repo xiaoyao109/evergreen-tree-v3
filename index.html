@@ -13,11 +13,11 @@
     />
     <meta
       name="description"
-      content="长夜常青 V6：一棵可以点亮的三维圣诞树。点击树顶的五角星，金色光流掠过树冠，照片会沿着酒红丝带逐张亮起。"
+      content="长夜常青 V7：一棵可以点亮的三维圣诞树。点击树顶的五角星，金色魔法沿树冠流淌，灯饰依次亮起，照片沿着酒红丝带逐张显形。移动端也有完整的树冠与温柔降级。"
     />
     <title>长夜常青 · Evergreen Nocturne</title>
   </head>
-  <body>
+  <body class="is-booting">
     <main id="stage" class="stage" aria-label="长夜常青 3D 圣诞树">
       <canvas id="scene" aria-label="可交互的三维圣诞树"></canvas>
       <div class="screen-grain" aria-hidden="true"></div>
@@ -109,9 +109,16 @@
       </section>
 
       <div class="loading" id="loading" role="status" aria-live="polite">
-        <span class="loading-mark" aria-hidden="true">✦</span>
-        <p class="loading-text">正在点亮圣诞树</p>
-        <div class="loading-track" aria-hidden="true"><i id="loading-bar"></i></div>
+        <div class="loading-scene" aria-hidden="true">
+          <img src="./loading-poster.webp" alt="" decoding="async" fetchpriority="high" />
+          <i class="loading-scene-veil"></i>
+        </div>
+        <div class="loading-content">
+          <span class="loading-mark" aria-hidden="true">✦</span>
+          <p class="loading-text">正在点亮圣诞树</p>
+          <div class="loading-track" aria-hidden="true"><i id="loading-bar"></i></div>
+          <p class="loading-detail" id="loading-detail">正在准备第一束灯光</p>
+        </div>
       </div>
 
       <button class="star-key" id="star-key" type="button">点亮树顶的星</button>

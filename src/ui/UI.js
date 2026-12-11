@@ -6,6 +6,8 @@ export class UI {
     this.el = {
       loading: document.getElementById('loading'),
       loadingBar: document.getElementById('loading-bar'),
+      loadingTrack: document.querySelector('.loading-track'),
+      loadingDetail: document.getElementById('loading-detail'),
       masthead: document.getElementById('masthead'),
       eyebrow: document.getElementById('masthead-eyebrow'),
       title: document.getElementById('masthead-title'),
@@ -66,14 +68,87 @@ export class UI {
   setLoading(progress) {
     const pct = Math.round(progress * 100);
     this.el.loadingBar.style.width = `${pct}%`;
+    this.el.loadingTrack?.classList.toggle('is-busy', progress > 0.58 && progress < 1);
+  }
+
+  setLoadingDetail(text) {
+    if (this.el.loadingDetail) this.el.loadingDetail.textContent = text || '';
   }
 
   finishLoading() {
     this.el.loading.classList.add('is-done');
+    // 让海报先淡出，再把直播 UI 接回来，避免两层标题叠在一起。
+    window.setTimeout(() => document.body.classList.remove('is-booting'), 1050);
+  }
+
+  showRecovering() {
+    document.body.classList.add('is-booting');
+    this.el.loading.classList.remove('is-done');
+    this.setLoading(0.34);
+    this.setLoadingDetail('画面暂时中断，正在恢复这一夜的光');
+  }
+
+  hideRecovering() {
+    this.el.loading.classList.add('is-done');
+    window.setTimeout(() => document.body.classList.remove('is-booting'), 1050);
   }
 
   showFallback() {
     this.el.fallback.hidden = false;
+  }
+
+  /**
+   * WebGL 不可用时的静态贺卡。它不是“浏览器不支持”的告示牌：
+   * 背景是同一套场景的高保真渲染图，仍可点星、听两首 BGM、看完整相册和信。
+   */
+  showStaticCard({ onStar, onPhoto, onOpenLetter, onToggleSound } = {}) {
+    const letter = config.letter || {};
+    const blessing = config.blessing || '愿这一夜的光，留到很远的以后。';
+    const base = import.meta.env.BASE_URL || '/';
+    const staticSrc = window.__EVERGREEN_STATIC_SCENE__ || `${base}fallback-scene.webp`;
+    this.el.fallback.hidden = false;
+    this.el.fallback.classList.add('is-card');
+    this.el.fallback.innerHTML = `
+      <img class="static-scene" src="${staticSrc}" alt="雪夜里的常青圣诞树" />
+      <div class="static-veil" aria-hidden="true"></div>
+      <div class="static-content">
+        <p class="eyebrow">${config.eyebrow || 'EVERGREEN · NOCTURNE'}</p>
+        <h1>${config.title || '长夜常青'}</h1>
+        <p class="static-lede">${config.subtitle || '一棵属于你的圣诞树'}</p>
+        <p class="static-blessing">${blessing}</p>
+        <button class="static-star" id="static-star" type="button" aria-label="点亮树顶的星">
+          <span aria-hidden="true">✦</span>
+          <b>点亮树顶的星</b>
+        </button>
+        <p class="static-hint" id="static-hint">轻触星星，让这个圣诞夜亮起来</p>
+        <div class="static-actions">
+          <button id="static-album" type="button">打开回忆相册</button>
+          ${letter.enabled ? '<button id="static-letter" type="button">还有一封信</button>' : ''}
+          <button id="static-sound" type="button">开启声音</button>
+        </div>
+        <p class="static-foot">MERRY CHRISTMAS &middot; ${config.year || '2026'}</p>
+      </div>
+    `;
+    document.getElementById('static-star')?.addEventListener('click', () => onStar?.());
+    document.getElementById('static-album')?.addEventListener('click', () => onPhoto?.(0));
+    document.getElementById('static-letter')?.addEventListener('click', () => onOpenLetter?.());
+    document.getElementById('static-sound')?.addEventListener('click', () => onToggleSound?.());
+  }
+
+  playStaticMagic() {
+    const card = this.el.fallback;
+    if (!card) return;
+    card.classList.remove('is-magic');
+    // 强制重启动画，连续点击星星时仍有反馈，但不会堆积计时器。
+    void card.offsetWidth;
+    card.classList.add('is-magic');
+    const hint = document.getElementById('static-hint');
+    if (hint) hint.textContent = '金色星尘正沿着树冠落下来';
+    clearTimeout(this.staticMagicTimer);
+    this.staticMagicTimer = setTimeout(() => {
+      card.classList.remove('is-magic');
+      if (hint) hint.textContent = '轻触照片，慢慢看这一晚的回忆';
+    }, 5200);
   }
 
   /**
@@ -94,6 +169,12 @@ export class UI {
 
     this.el.soundCue.hidden = !showCue;
     if (showCue) this.el.soundCue.lastElementChild.textContent = '开启声音，聆听这个圣诞夜';
+
+    const staticSound = document.getElementById('static-sound');
+    if (staticSound) {
+      staticSound.textContent = playing ? '音乐开启' : loading ? '正在开启声音' : '开启声音';
+      staticSound.setAttribute('aria-pressed', String(playing));
+    }
 
     if (state && Number.isFinite(state.volume)) {
       const value = String(Math.round(state.volume * 100) / 100);
@@ -201,6 +282,7 @@ export class UI {
   destroy() {
     this.abort.abort();
     clearTimeout(this.toastTimer);
+    clearTimeout(this.staticMagicTimer);
     this.el.a11y.innerHTML = '';
   }
 }

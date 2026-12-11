@@ -43,6 +43,24 @@ function clampVolume(value) {
   return Math.max(0, Math.min(1, Number(value)));
 }
 
+/**
+ * 真正的等功率淡化：两条音轨的功率相加约等于 1，主观听感不会在中间
+ * 出现一个明显的“凹下去”。V6 文档写的是等功率，实际代码却是线性 ramp；
+ * V7 在同一个 GainNode 上使用 32 点 value curve，避免移动端 ramp 粒度过粗。
+ */
+function equalPowerCurve(from, to, steps = 32, direction = 'in') {
+  const curve = new Float32Array(steps + 1);
+  for (let i = 0; i <= steps; i += 1) {
+    const p = i / steps;
+    const shape = direction === 'out' ? Math.cos(p * Math.PI / 2) : Math.sin(p * Math.PI / 2);
+    const value = direction === 'out'
+      ? from * shape
+      : from + (to - from) * shape;
+    curve[i] = Math.max(0.0001, value);
+  }
+  return curve;
+}
+
 export class MusicManager {
   constructor({ enabled = true, volume = 1, onState = null } = {}) {
     const storedSound = storageGet(audioConfig.storageKey);
@@ -229,9 +247,14 @@ export class MusicManager {
     const now = this.context.currentTime;
     const dur = Math.max(0.05, fade);
     const gain = node.gain.gain;
+    const current = Math.max(0.0001, gain.value);
     gain.cancelScheduledValues(now);
-    gain.setValueAtTime(Math.max(0.0001, gain.value), now);
-    gain.linearRampToValueAtTime(0.0001, now + dur);
+    gain.setValueAtTime(current, now);
+    try {
+      gain.setValueCurveAtTime(equalPowerCurve(current, 0.0001, 32, 'out'), now, dur);
+    } catch {
+      gain.linearRampToValueAtTime(0.0001, now + dur);
+    }
     this.positions.set(id, this._positionOf(node));
     try {
       node.source.stop(now + dur + 0.06);
@@ -293,7 +316,15 @@ export class MusicManager {
       const now = ctx.currentTime;
       current.gain.gain.cancelScheduledValues(now);
       current.gain.gain.setValueAtTime(Math.max(0.0001, current.gain.gain.value), now);
-      current.gain.gain.linearRampToValueAtTime(audioConfig.tracks[id].volume, now + Math.max(0.2, fade));
+      try {
+        current.gain.gain.setValueCurveAtTime(
+          equalPowerCurve(current.gain.gain.value, audioConfig.tracks[id].volume, 32, 'in'),
+          now,
+          Math.max(0.2, fade),
+        );
+      } catch {
+        current.gain.gain.linearRampToValueAtTime(audioConfig.tracks[id].volume, now + Math.max(0.2, fade));
+      }
       this.state.playing = true;
       this.state.loading = false;
       this.emit();
@@ -321,7 +352,11 @@ export class MusicManager {
     const dur = Math.max(0.18, fade);
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(track.volume, now + dur);
+    try {
+      gain.gain.setValueCurveAtTime(equalPowerCurve(0.0001, track.volume, 32, 'in'), now, dur);
+    } catch {
+      gain.gain.linearRampToValueAtTime(track.volume, now + dur);
+    }
 
     this.active.set(id, {
       source,
@@ -345,7 +380,7 @@ export class MusicManager {
             if (other !== id) this._load(other).catch(() => {});
           }
         }
-      }, 1400);
+      }, 650);
       this.timers.add(timer);
     }
     return true;
@@ -353,8 +388,17 @@ export class MusicManager {
 
   fail(error) {
     this.state.loading = false;
-    this.state.playing = false;
     this.state.error = String(error?.message || error || 'music error');
+    // 回忆音轨失败时，圣诞音轨可能仍在播放。V6 这里直接把 playing 置 false，
+    // 导致 UI 说“未播放”但耳朵里还有声音。V7 按真实 active 节点记录状态。
+    const stillPlaying = [...this.active.entries()].find(([id]) => id !== this.state.desiredTrack);
+    if (stillPlaying) {
+      this.state.playing = true;
+      this.state.currentTrack = stillPlaying[0];
+    } else {
+      this.state.playing = false;
+      this.state.currentTrack = null;
+    }
     this.emit();
   }
 

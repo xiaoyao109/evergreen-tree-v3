@@ -1,0 +1,305 @@
+/* V7 首屏、静态贺卡和轻量动效 */
+
+.loading {
+  background: #030c11;
+  overflow: hidden;
+}
+
+/* 首屏海报本身已经包含标题和按钮，直播 UI 在遮罩淡出前先隐藏，避免出现两层标题。 */
+body.is-booting .masthead,
+body.is-booting .hint,
+body.is-booting .sound-cluster,
+body.is-booting .foot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.masthead,
+.hint,
+.sound-cluster,
+.foot {
+  transition: opacity 0.55s ease;
+}
+
+.loading-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.loading-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
+  filter: saturate(0.92) brightness(0.92) blur(1.4px);
+  transform: scale(1.025);
+}
+
+.loading-scene-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 46%, rgba(8, 27, 33, 0.0), rgba(3, 12, 17, 0.58) 78%),
+    linear-gradient(to bottom, rgba(2, 9, 13, 0.3), rgba(2, 9, 13, 0.1) 48%, rgba(2, 9, 13, 0.78));
+}
+
+.loading-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 28px;
+}
+
+.loading-text {
+  font-size: 10px;
+  letter-spacing: 0.42em;
+}
+
+.loading-detail {
+  margin: 2px 0 0;
+  min-height: 1.2em;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(244, 232, 212, 0.46);
+}
+
+.loading-track.is-busy i {
+  animation: loading-breathe 1.7s ease-in-out infinite;
+}
+
+@keyframes loading-breathe {
+  0%, 100% { opacity: 0.56; }
+  50% { opacity: 1; }
+}
+
+.loading.is-done .loading-scene {
+  animation: scene-release 1.4s ease both;
+}
+
+@keyframes scene-release {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* 静态贺卡：不是错误页，是可完整收下的礼物 */
+.fallback.is-card {
+  display: block;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #04121a;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fallback.is-card[hidden] {
+  display: none;
+}
+
+.static-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: saturate(0.9) brightness(0.88);
+}
+
+.static-veil {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 34%, transparent 28%, rgba(2, 9, 13, 0.35) 76%),
+    linear-gradient(to bottom, rgba(2, 9, 13, 0.58), transparent 24%, rgba(2, 9, 13, 0.18) 52%, rgba(2, 9, 13, 0.92) 88%);
+}
+
+.static-content {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 620px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 0 max(30px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+}
+
+.static-content .eyebrow {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.static-content h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(38px, 8vw, 66px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.18em;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.6);
+}
+
+.static-lede {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: 14px;
+  letter-spacing: 0.26em;
+  color: var(--cream-dim);
+}
+
+.static-blessing {
+  max-width: 32em;
+  margin: 22px 0 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 2;
+  letter-spacing: 0.08em;
+  color: rgba(244, 232, 212, 0.76);
+}
+
+.static-star {
+  position: relative;
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: 1px solid rgba(217, 183, 118, 0.58);
+  border-radius: 999px;
+  background: rgba(7, 20, 24, 0.56);
+  color: var(--cream);
+  font: inherit;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s ease;
+}
+
+.static-star span {
+  display: inline-block;
+  margin-right: 9px;
+  color: var(--gold);
+  font-size: 16px;
+  text-shadow: 0 0 18px rgba(255, 201, 122, 0.8);
+}
+
+.static-star:active {
+  transform: scale(0.97);
+}
+
+.static-hint {
+  margin: 10px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(244, 232, 212, 0.5);
+}
+
+.static-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.static-actions button {
+  padding: 8px 13px;
+  border: 1px solid rgba(244, 232, 212, 0.16);
+  border-radius: 2px;
+  background: rgba(4, 15, 19, 0.5);
+  color: rgba(244, 232, 212, 0.74);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.static-foot {
+  margin: 28px 0 0;
+  font-size: 8px;
+  letter-spacing: 0.36em;
+  color: rgba(217, 183, 118, 0.72);
+}
+
+/* 点星后：金色星尘、树冠呼吸、光带从树顶落下 */
+.fallback.is-card .static-star span {
+  animation: static-star-breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes static-star-breathe {
+  0%, 100% { opacity: 0.7; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.fallback.is-card.is-magic .static-star span {
+  animation: static-star-burst 1.4s ease-out both;
+}
+
+@keyframes static-star-burst {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.7); filter: brightness(2.2); }
+  100% { transform: scale(1.08); filter: brightness(1.2); }
+}
+
+.fallback.is-card.is-magic .static-scene {
+  animation: static-scene-wake 5.2s ease-out both;
+}
+
+@keyframes static-scene-wake {
+  0% { filter: saturate(0.9) brightness(0.88); }
+  18% { filter: saturate(1.08) brightness(1.03); }
+  100% { filter: saturate(1) brightness(0.92); }
+}
+
+.fallback.is-card.is-magic .static-veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 48% 18%, rgba(255, 216, 153, 0.34), transparent 18%),
+    radial-gradient(circle at 36% 34%, rgba(255, 194, 113, 0.18), transparent 14%),
+    radial-gradient(circle at 63% 47%, rgba(255, 226, 178, 0.16), transparent 16%),
+    radial-gradient(circle at 44% 62%, rgba(255, 184, 96, 0.14), transparent 15%);
+  animation: static-dust 4.8s ease-out both;
+  mix-blend-mode: screen;
+}
+
+@keyframes static-dust {
+  0% { opacity: 0; transform: translateY(-12%); }
+  22% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(16%); }
+}
+
+@media (max-width: 760px) {
+  .static-content {
+    width: min(92vw, 460px);
+    justify-content: flex-end;
+    padding-bottom: max(26px, env(safe-area-inset-bottom));
+  }
+
+  .static-content h1 {
+    font-size: clamp(34px, 11vw, 48px);
+  }
+
+  .static-blessing {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fallback.is-card .static-star span,
+  .fallback.is-card.is-magic .static-star span,
+  .fallback.is-card.is-magic .static-scene,
+  .fallback.is-card.is-magic .static-veil::after,
+  .loading.is-done .loading-scene {
+    animation: none !important;
+  }
+}

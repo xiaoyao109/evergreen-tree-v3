@@ -23,16 +23,19 @@ const haloVertex = /* glsl */ `
   uniform float uViewScale;
   uniform float uSizeMul;
   uniform float uOpacity;
+  uniform float uWaveY;
+  uniform float uWaveStrength;
 
   varying vec3 vColor;
   varying float vAlpha;
 
   void main() {
+    float waveBand = exp(-pow((position.y - uWaveY) / 0.48, 2.0)) * uWaveStrength;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float twinkle = 0.55 + 0.45 * sin(uTime * aSpeed + aPhase);
-    gl_PointSize = clamp(aSize * uSizeMul * uViewScale / max(1.0, -mv.z), 2.0, 54.0);
-    vAlpha = uOpacity * (0.25 + 0.75 * twinkle);
-    vColor = aColor;
+    gl_PointSize = clamp(aSize * uSizeMul * uViewScale / max(1.0, -mv.z), 2.0, 32.0) * (1.0 + waveBand * 0.12);
+    vAlpha = clamp(uOpacity * (0.25 + 0.75 * twinkle) + waveBand * 0.04, 0.0, uOpacity * 1.12 + 0.02);
+    vColor = mix(aColor, vec3(1.0, 0.88, 0.62), min(1.0, waveBand * 0.32));
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -48,7 +51,7 @@ const haloFragment = /* glsl */ `
     if (d > 0.5) discard;
     float core = exp(-d * 10.0);
     float halo = exp(-d * 4.2);
-    gl_FragColor = vec4(vColor * (0.75 + 1.5 * core), (core * 0.9 + halo * 0.35) * vAlpha);
+    gl_FragColor = vec4(vColor * (0.75 + 1.5 * core), (core * 0.9 + halo * 0.22) * vAlpha);
   }
 `;
 
@@ -237,6 +240,8 @@ export function createDecor(treeData) {
   const random = makeRandom(2301);
   const lights = treeData.lightPoints ?? [];
   const ornamentMeshes = [];
+  let waveY = -20;
+  let waveStrength = 0;
 
   // ---- 灯串 -------------------------------------------------------------
   const lightPositions = [];
@@ -280,6 +285,8 @@ export function createDecor(treeData) {
         uViewScale: { value: 1000 },
         uSizeMul: { value: sizeMul },
         uOpacity: { value: opacity },
+        uWaveY: { value: -20 },
+        uWaveStrength: { value: 0 },
       },
       vertexShader: haloVertex,
       fragmentShader: haloFragment,
@@ -336,7 +343,7 @@ export function createDecor(treeData) {
   const bulbMaterial = new THREE.MeshStandardMaterial({
     color: '#ffe0ad',
     emissive: '#ffb15c',
-    emissiveIntensity: 1.9,
+    emissiveIntensity: 1.3,
     roughness: 0.28,
     metalness: 0.08,
     toneMapped: false,
@@ -351,6 +358,13 @@ export function createDecor(treeData) {
   bulbs.name = 'v5-bulbs';
   bulbs.frustumCulled = false;
   group.add(bulbs);
+
+  // 魔法光流经过时，这盏局部暖光跟着高度移动。它不做全树补光，
+  // 只在光带所在高度让枝叶、灯壳和装饰球同时亮一下，形成因果。
+  const waveLight = new THREE.PointLight('#ffbd72', 0, 5.2, 2);
+  waveLight.name = 'v5-wave-light';
+  waveLight.position.set(0, 5.5, 5.8);
+  group.add(waveLight);
 
   // ---- 装饰球 -----------------------------------------------------------
   const candidates = [...(treeData.tips ?? [])]
@@ -611,15 +625,26 @@ export function createDecor(treeData) {
       bowMaterial.envMap = env;
       bowMaterial.needsUpdate = true;
     },
-    setWave() {},
+    setWave(y = -20, strength = 0) {
+      waveY = Number.isFinite(y) ? y : -20;
+      waveStrength = clamp(Number(strength) || 0, 0, 2.2);
+      haloMaterial.uniforms.uWaveY.value = waveY;
+      haloMaterial.uniforms.uWaveStrength.value = waveStrength;
+      coreMaterial.uniforms.uWaveY.value = waveY;
+      coreMaterial.uniforms.uWaveStrength.value = waveStrength;
+      waveLight.position.y = waveY;
+      waveLight.intensity = waveStrength * 0.16;
+    },
     update(camera, heightPx, eggStrength = 0) {
       const fov = THREE.MathUtils.degToRad(camera.fov);
       const viewScale = heightPx / (2 * Math.tan(fov / 2));
       haloMaterial.uniforms.uViewScale.value = viewScale;
       coreMaterial.uniforms.uViewScale.value = viewScale;
-      haloMaterial.uniforms.uOpacity.value = 0.09 + eggStrength * 0.05;
-      coreMaterial.uniforms.uOpacity.value = 0.46 + eggStrength * 0.12;
-      bulbMaterial.emissiveIntensity = 1.8 + Math.sin(shared.time.value * 1.8) * 0.12;
+      haloMaterial.uniforms.uOpacity.value = 0.07 + eggStrength * 0.035 + waveStrength * 0.012;
+      coreMaterial.uniforms.uOpacity.value = 0.46 + eggStrength * 0.12 + waveStrength * 0.09;
+      bulbMaterial.emissiveIntensity = 1.15 + Math.sin(shared.time.value * 1.8) * 0.08 + waveStrength * 0.22;
+      // 波纹所在高度前后摆动一点，避免灯串只像整体调亮。
+      waveLight.position.z = 5.8 + Math.sin(shared.time.value * 2.2) * 0.2;
     },
     dispose() {
       lightGeometry.dispose();

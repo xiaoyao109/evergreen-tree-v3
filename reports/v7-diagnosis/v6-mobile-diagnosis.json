@@ -1,0 +1,709 @@
+{
+  "startedAt": "2026-12-11T13:51:13.649Z",
+  "cases": {
+    "mobile-normal": {
+      "readyAt": 29046,
+      "atReady": {
+        "ready": true,
+        "bootPhases": {
+          "start": 950,
+          "renderer": 1064,
+          "preWorld": 1065,
+          "world": 3289,
+          "quality": 3289,
+          "loop": 4922,
+          "finishBoot": 4922
+        },
+        "textures": 43,
+        "programs": 112,
+        "drawCalls": 169,
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ],
+        "loadingVisible": false,
+        "loadingBar": "100%",
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-a.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-a.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          }
+        ],
+        "treeCounts": {
+          "cardCount": 80728,
+          "sprayCount": 5221
+        }
+      },
+      "after12s": {
+        "textures": 43,
+        "maps": [
+          {
+            "name": "v5-foliage-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-foliage-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          }
+        ],
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ]
+      },
+      "errors": []
+    },
+    "mobile-delay-a5-b10": {
+      "readyAt": 8921,
+      "atReady": {
+        "ready": true,
+        "bootPhases": {
+          "start": 319,
+          "renderer": 420,
+          "preWorld": 421,
+          "world": 2298,
+          "quality": 2299,
+          "loop": 2378,
+          "finishBoot": 2378
+        },
+        "textures": 42,
+        "programs": 112,
+        "drawCalls": 169,
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ],
+        "loadingVisible": false,
+        "loadingBar": "100%",
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-a.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-a.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          }
+        ],
+        "treeCounts": {
+          "cardCount": 80728,
+          "sprayCount": 5221
+        }
+      },
+      "after12s": {
+        "textures": 43,
+        "maps": [
+          {
+            "name": "v5-foliage-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-foliage-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          }
+        ],
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ]
+      },
+      "errors": []
+    },
+    "mobile-abort-a": {
+      "readyAt": 4273,
+      "atReady": {
+        "ready": true,
+        "bootPhases": {
+          "start": 322,
+          "renderer": 434,
+          "preWorld": 435,
+          "world": 2404,
+          "quality": 2404,
+          "loop": 2487,
+          "finishBoot": 2487
+        },
+        "textures": 42,
+        "programs": 112,
+        "drawCalls": 169,
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ],
+        "loadingVisible": false,
+        "loadingBar": "100%",
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              720,
+              720
+            ],
+            "mapComplete": true,
+            "mapSrc": "fir-tuft-b.png",
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          }
+        ],
+        "treeCounts": {
+          "cardCount": 80728,
+          "sprayCount": 5221
+        }
+      },
+      "after12s": {
+        "textures": 42,
+        "maps": [
+          {
+            "name": "v5-foliage-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-foliage-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-a",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          },
+          {
+            "name": "v5-fine-b",
+            "size": [
+              720,
+              720
+            ],
+            "complete": true
+          }
+        ],
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ]
+      },
+      "errors": [
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ]
+    },
+    "mobile-abort-both": {
+      "readyAt": 4329,
+      "atReady": {
+        "ready": true,
+        "bootPhases": {
+          "start": 338,
+          "renderer": 446,
+          "preWorld": 447,
+          "world": 2452,
+          "quality": 2452,
+          "loop": 2533,
+          "finishBoot": 2533
+        },
+        "textures": 41,
+        "programs": 112,
+        "drawCalls": 169,
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ],
+        "loadingVisible": false,
+        "loadingBar": "100%",
+        "treeMeshes": [
+          {
+            "name": "v5-needles",
+            "visible": true,
+            "count": 4594,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-a",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-foliage-b",
+            "visible": true,
+            "count": 38708,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-a",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-fine-b",
+            "visible": true,
+            "count": 1457,
+            "hasMap": true,
+            "mapSize": [
+              512,
+              512
+            ],
+            "mapComplete": false,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-branches",
+            "visible": true,
+            "count": 4983,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-core",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-trunk",
+            "visible": true,
+            "count": 1,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          },
+          {
+            "name": "v5-snow-caps",
+            "visible": true,
+            "count": 122,
+            "hasMap": false,
+            "mapSize": null,
+            "mapComplete": null,
+            "mapSrc": null,
+            "materialType": "MeshStandardMaterial"
+          }
+        ],
+        "treeCounts": {
+          "cardCount": 80728,
+          "sprayCount": 5221
+        }
+      },
+      "after12s": {
+        "textures": 41,
+        "maps": [
+          {
+            "name": "v5-foliage-a",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "v5-foliage-b",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "v5-fine-a",
+            "size": [
+              512,
+              512
+            ]
+          },
+          {
+            "name": "v5-fine-b",
+            "size": [
+              512,
+              512
+            ]
+          }
+        ],
+        "errors": [
+          "shader: Vertex shader is not compiled.\n"
+        ]
+      },
+      "errors": [
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-a.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED",
+        "requestfailed: http://127.0.0.1:5173/src/assets/v5/fir-tuft-b.png net::ERR_FAILED",
+        "console: Failed to load resource: net::ERR_FAILED"
+      ]
+    }
+  }
+}

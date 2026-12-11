@@ -1,9 +1,9 @@
 {
   "name": "evergreen-nocturne",
   "private": true,
-  "version": "6.0.0",
+  "version": "7.0.0",
   "type": "module",
-  "description": "Evergreen Nocturne V6 - two-scene music, couple-photo memories, hidden letter and final quality polish.",
+  "description": "Evergreen Nocturne V7 - mobile-safe canopy, staged loading, cinematic five-act star magic, two-scene music and photo memories.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",

@@ -6,8 +6,13 @@ export function pickQuality({ mobile, forced }) {
   if (forced === 'high') return 1;
 
   const cores = navigator.hardwareConcurrency || 4;
-  if (mobile) return cores <= 4 ? 3 : 2;
-  if (cores <= 4) return 2;
+  const memory = navigator.deviceMemory || 4;
+  if (mobile) {
+    // 真机首屏优先稳定：默认轻量 3D，只有显式 ?quality=medium/high
+    // 才进入更高档位。移动端自适应仍会在运行中继续降级。
+    return 3;
+  }
+  if (cores <= 4 || memory <= 4) return 2;
   return 1;
 }
 

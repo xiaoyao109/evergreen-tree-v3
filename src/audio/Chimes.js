@@ -86,6 +86,52 @@ export class Chimes {
     this.bell(1318.5, 0.72, 0.18, 2.2);
   }
 
+  charge() {
+    if (!this.enabled) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    // 很轻的高音碎光，像星尘被吸向树顶，不能盖过 BGM。
+    [1567.98, 1975.53, 2349.32].forEach((note, i) => {
+      this.bell(note, i * 0.09, 0.07 - i * 0.015, 0.8);
+    });
+  }
+
+  magicBurst() {
+    if (!this.enabled) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    [523.25, 659.25, 987.77, 1318.5].forEach((note, i) => {
+      this.bell(note, i * 0.055, 0.2 - i * 0.025, 1.5);
+    });
+  }
+
+  magicFlow() {
+    if (!this.enabled) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    // 光带下行：音符向下走，和视觉方向一致。
+    [1046.5, 880, 783.99, 659.25, 523.25].forEach((note, i) => {
+      this.bell(note, i * 0.19, 0.12, 1.2);
+    });
+  }
+
+  photoReveal() {
+    if (!this.enabled) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    this.bell(783.99, 0, 0.11, 1.0);
+    this.bell(1174.66, 0.08, 0.08, 1.1);
+  }
+
+  finale() {
+    if (!this.enabled) return;
+    const ctx = this.ensure();
+    if (!ctx) return;
+    [392, 523.25, 659.25, 783.99].forEach((note, i) => {
+      this.bell(note, i * 0.12, 0.11 - i * 0.018, 2.0);
+    });
+  }
+
   photo() {
     if (!this.enabled) return;
     const ctx = this.ensure();

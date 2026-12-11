@@ -1,0 +1,130 @@
+{
+  "recovering": {
+    "fallbackMode": false,
+    "loadingVisible": true,
+    "detail": "画面暂时中断，正在恢复这一夜的光"
+  },
+  "after": {
+    "fallbackMode": true,
+    "staticCard": true,
+    "ready": true,
+    "health": {
+      "firstFrameAt": 14209,
+      "contextLostCount": 1,
+      "contextRestoredCount": 0,
+      "textureFallbacks": 0,
+      "shaderErrors": 0,
+      "photoErrors": 0,
+      "events": [
+        {
+          "type": "shader-compiled",
+          "at": 13448,
+          "group": "sky",
+          "ms": 10463,
+          "programs": 34
+        },
+        {
+          "type": "texture-ready",
+          "at": 13478,
+          "name": "fir-tuft-a",
+          "attempt": 1,
+          "ms": 12651
+        },
+        {
+          "type": "texture-ready",
+          "at": 13493,
+          "name": "fir-tuft-b",
+          "attempt": 1,
+          "ms": 12666
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13540,
+          "group": "sky",
+          "ms": 92,
+          "programs": 35
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13632,
+          "group": "ground",
+          "ms": 37,
+          "programs": 38
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13724,
+          "group": "tree",
+          "ms": 84,
+          "programs": 45
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13771,
+          "group": "star",
+          "ms": 41,
+          "programs": 51
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13913,
+          "group": "decor",
+          "ms": 138,
+          "programs": 61
+        },
+        {
+          "type": "shader-compiled",
+          "at": 13970,
+          "group": "winter",
+          "ms": 52,
+          "programs": 64
+        },
+        {
+          "type": "shader-compiled",
+          "at": 14082,
+          "group": "forest",
+          "ms": 106,
+          "programs": 69
+        },
+        {
+          "type": "shader-compiled",
+          "at": 14203,
+          "group": "ribbon",
+          "ms": 116,
+          "programs": 78
+        },
+        {
+          "type": "first-frame",
+          "at": 14209,
+          "drawCalls": 142,
+          "triangles": 619736,
+          "textures": 31
+        },
+        {
+          "type": "context-lost",
+          "at": 14439
+        },
+        {
+          "type": "magic-precompiled",
+          "at": 15812,
+          "ms": 1,
+          "programs": 84
+        },
+        {
+          "type": "static-fallback",
+          "at": 17646,
+          "error": "WebGL context did not recover"
+        }
+      ]
+    },
+    "loadingVisible": false,
+    "action": "✦\n          点亮树顶的星"
+  },
+  "magic": {
+    "magic": true,
+    "hint": "金色星尘正沿着树冠落下来"
+  },
+  "errors": [
+    "[evergreen] Error: WebGL context did not recover\n    at http://127.0.0.1:5173/src/App.js?t=1796999733567:645:32"
+  ]
+}

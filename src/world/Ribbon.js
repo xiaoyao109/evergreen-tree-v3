@@ -90,6 +90,7 @@ const bandFragment = /* glsl */ `
   uniform vec3 uGold;
   uniform float uOpacity;
   uniform float uReveal;
+  uniform float uMagic;
   uniform float uTime;
   varying vec2 vUv;
   varying float vRipple;
@@ -105,8 +106,10 @@ const bandFragment = /* glsl */ `
     velvet *= weave;
     vec3 color = mix(velvet, uGold, edge * 0.62);
     color += uGold * vRipple * 0.55;
+    // 照片显形前，丝带先是魔法金光；第一张照片清晰后，再慢慢回到酒红绒布。
+    color = mix(color, uGold * (0.52 + 0.2 * facing), uMagic * 0.9);
     float alpha = uOpacity * (1.0 - smoothstep(0.46, 0.5, abs(vUv.y - 0.5)) * 0.1);
-    gl_FragColor = vec4(color, alpha);
+    gl_FragColor = vec4(color, alpha * 0.86);
   }
 `;
 
@@ -220,6 +223,7 @@ export function createRibbon(photos, options = {}) {
     uWine: { value: new THREE.Color('#511722') },
     uWineDeep: { value: new THREE.Color('#1d060b') },
     uGold: { value: new THREE.Color('#c9a45c') },
+    uMagic: { value: 0 },
     uTime: { value: 0 },
   };
 
@@ -389,27 +393,37 @@ export function createRibbon(photos, options = {}) {
     );
     item.haloOutward.set(Math.sin(haloAngle), 0, Math.cos(haloAngle));
 
+    const onPhotoLoaded = (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = options.anisotropy ?? 8;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      photoTextures.push(texture);
+      photoMaterial.uniforms.uPhoto.value = texture;
+      photoMaterial.uniforms.uImageAspect.value =
+        texture.image?.width && texture.image?.height
+          ? texture.image.width / texture.image.height
+          : slot.aspect;
+      photoMaterial.needsUpdate = true;
+      item.loaded = true;
+      options.onPhotoReady?.(index);
+    };
+    const onPhotoFailed = (error) => {
+      item.failed = true;
+      options.onPhotoError?.(index, error);
+    };
+    const primary = photo.thumb || photo.src;
     loader.load(
-      photo.thumb || photo.src,
-      (texture) => {
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = options.anisotropy ?? 8;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        photoTextures.push(texture);
-        photoMaterial.uniforms.uPhoto.value = texture;
-        photoMaterial.uniforms.uImageAspect.value =
-          texture.image?.width && texture.image?.height
-            ? texture.image.width / texture.image.height
-            : slot.aspect;
-        photoMaterial.needsUpdate = true;
-        item.loaded = true;
-        options.onPhotoReady?.(index);
-      },
+      primary,
+      onPhotoLoaded,
       undefined,
       (error) => {
-        item.failed = true;
-        options.onPhotoError?.(index, error);
+        // 缩略图失败时退回原图；原图也失败才把相框标记为失败，避免整条丝带卡住。
+        if (photo.src && photo.src !== primary) {
+          loader.load(photo.src, onPhotoLoaded, undefined, onPhotoFailed);
+        } else {
+          onPhotoFailed(error);
+        }
       },
     );
 
@@ -421,6 +435,7 @@ export function createRibbon(photos, options = {}) {
     revealed: false,
     revealing: false,
     revealClock: 0,
+    revealDelay: 0,
     collapsing: false,
     collapseClock: 0,
     visibleCount: 0,
@@ -519,12 +534,15 @@ export function createRibbon(photos, options = {}) {
     // 不能再套用“正面才显示”的规则，否则会进入一个空镜头的焦点模式。
     item.opacity = isFocused ? 1 : baseAlpha * focusDim * (1 - state.haloAmount * 0.1);
 
-    item.frame.material.opacity = item.opacity;
-    item.mat.material.opacity = item.opacity;
-    item.photo.material.uniforms.uOpacity.value = item.opacity;
+    item.frame.material.opacity = Math.min(1, item.opacity * 1.55);
+    item.mat.material.opacity = Math.min(1, item.opacity * 1.16);
+    const photoReveal = smoothstep(0.06, 0.72, reveal);
+    item.photo.material.uniforms.uOpacity.value = item.opacity * photoReveal;
     item.photo.material.uniforms.uFocus.value = focus;
     item.back.material.opacity = item.opacity;
-    item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24);
+    // 金色轮廓先于照片出现，照片清晰后再把轮廓收回到普通木框。
+    item.frame.material.emissiveIntensity = 0.16 + (1 - photoReveal) * 1.15 + focus * 0.25;
+    item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24) + reveal * (1 - reveal) * 0.55;
 
     // 背面卡片完全隐藏：宁可让用户转动镜头，也不留下半透明幽灵相框。
     item.group.visible = isFocused || (item.reveal > 0.006 && item.opacity > 0.004 && item.frontFactor > 0.38);
@@ -611,9 +629,16 @@ export function createRibbon(photos, options = {}) {
     );
     const targetReveal = state.revealed ? 1 : 0;
     bandUniforms.uReveal.value = damp(bandUniforms.uReveal.value, targetReveal, 2.2, dt);
-    // 封印状态不露出红丝带；点亮星星后丝带随照片一起出现。
-    const bandTarget = state.revealed ? (state.focusIndex >= 0 ? 0.5 : 0.9) : 0;
+    // 封印状态不露出红丝带；点亮星星后，丝带也要等光带走到树腰、
+    // 照片开始显形时才出现，不能抢在星芒爆发之前铺满树。
+    const revealStarted = state.revealed && state.revealClock >= 0;
+    const firstPhoto = state.revealed
+      ? smoothstep(layout.leadIn + 0.55, layout.leadIn + 1.05, state.revealClock)
+      : 0;
+    const bandTarget = revealStarted ? (state.focusIndex >= 0 ? 0.42 : 0.66) * firstPhoto : 0;
     bandUniforms.uOpacity.value = damp(bandUniforms.uOpacity.value, bandTarget, 3, dt);
+    const goldWindow = 1 - smoothstep(layout.leadIn + 0.55, layout.leadIn + 1.5, state.revealClock);
+    bandUniforms.uMagic.value = damp(bandUniforms.uMagic.value, goldWindow, 2.6, dt);
   }
 
   const api = {
@@ -657,13 +682,15 @@ export function createRibbon(photos, options = {}) {
       state.haloMixTarget = state.haloMode ? 1 : 0;
       if (state.haloMode) api.setRevealed(true);
     },
-    setRevealed(on) {
+    setRevealed(on, { delay = 0 } = {}) {
       const next = Boolean(on);
       if (next === state.revealed) return;
       if (next) {
         state.revealed = true;
         state.revealing = true;
-        state.revealClock = 0;
+        state.revealDelay = Math.max(0, Number(delay) || 0);
+        // 负的起点让照片在魔法光带走到树腰之后才真正开始显形。
+        state.revealClock = -state.revealDelay;
         state.collapsing = false;
         state.focusIndex = -1;
         // 原图按需加载：先第一张，其余在 update 里逐张取，避免一次打满请求
@@ -676,7 +703,9 @@ export function createRibbon(photos, options = {}) {
         state.revealed = false;
         state.revealing = false;
         state.collapsing = true;
+        state.revealDelay = 0;
         state.collapseClock = 0;
+        state.revealClock = 0;
         state.focusIndex = -1;
       }
     },

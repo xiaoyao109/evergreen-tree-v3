@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { clamp, lerp, makeRandom } from '../utils/math.js';
+import { makeFallbackFirTexture } from '../utils/textures.js';
 import { TREE, profileRadius, yAt } from './treeShape.js';
 
 /**
@@ -21,6 +22,8 @@ const VERT_PARS = /* glsl */ `
   attribute vec4 aSeed;
   uniform float uTime;
   uniform float uSway;
+  uniform float uWaveY;
+  uniform float uWaveStrength;
   varying vec3 vTreePos;
 `;
 
@@ -30,6 +33,8 @@ const VERT_PROJECT = /* glsl */ `
   float swayPhase = uTime * 0.48 + treePos.y * 0.34 + aSeed.x * 6.2831853;
   treePos.x += sin( swayPhase ) * swayAmp;
   treePos.z += cos( swayPhase * 0.83 + 1.1 ) * swayAmp * 0.7;
+  float waveBand = exp( -pow( ( treePos.y - uWaveY ) / 0.52, 2.0 ) ) * uWaveStrength;
+  treePos.xz *= 1.0 + waveBand * 0.012;
   vTreePos = treePos.xyz;
   vec4 mvPosition = modelViewMatrix * treePos;
   gl_Position = projectionMatrix * mvPosition;
@@ -37,13 +42,17 @@ const VERT_PROJECT = /* glsl */ `
 
 const FRAG_PARS = /* glsl */ `
   uniform float uWarm;
+  uniform float uWaveY;
+  uniform float uWaveStrength;
   varying vec3 vTreePos;
 `;
 
 const FRAG_GLOW = /* glsl */ `
   {
     float warmHeight = smoothstep( 0.4, 3.0, vTreePos.y );
+    float waveBand = exp( -pow( ( vTreePos.y - uWaveY ) / 0.52, 2.0 ) ) * uWaveStrength;
     totalEmissiveRadiance += diffuseColor.rgb * uWarm * 0.10 * warmHeight;
+    totalEmissiveRadiance += vec3( 1.0, 0.63, 0.27 ) * waveBand * 0.24;
   }
 `;
 
@@ -424,17 +433,50 @@ export function buildV5Tree(options = {}) {
 
   const group = new THREE.Group();
   group.name = 'tree';
-  const textureA = new THREE.TextureLoader().load(new URL('../assets/v5/fir-tuft-a.png', import.meta.url).href);
-  const textureB = new THREE.TextureLoader().load(new URL('../assets/v5/fir-tuft-b.png', import.meta.url).href);
-  for (const texture of [textureA, textureB]) {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
-  }
+  const assets = options.assets || null;
+  const fallbackA = makeFallbackFirTexture(0);
+  const fallbackB = makeFallbackFirTexture(1);
+  let textureA = fallbackA;
+  let textureB = fallbackB;
+  const textureUrlA = new URL('../assets/v5/fir-tuft-a.png', import.meta.url).href;
+  const textureUrlB = new URL('../assets/v5/fir-tuft-b.png', import.meta.url).href;
+
+  const loadLegacy = (url, fallback, onReady) => {
+    if (!assets) {
+      const loader = new THREE.TextureLoader();
+      return new Promise((resolve) => {
+        loader.load(
+          url,
+          (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            texture.anisotropy = 8;
+            texture.minFilter = THREE.LinearMipmapLinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            onReady(texture);
+            resolve(texture);
+          },
+          undefined,
+          () => resolve(fallback),
+        );
+      });
+    }
+    return assets.loadTexture(url === textureUrlA ? 'fir-tuft-a' : 'fir-tuft-b', url, {
+      fallback,
+      anisotropy: 8,
+      timeout: 8500,
+      retries: 2,
+    }).then((texture) => {
+      onReady(texture);
+      return texture;
+    });
+  };
 
   const uniforms = {
     uTime: { value: 0 },
     uSway: { value: 1 },
     uWarm: { value: 0 },
+    uWaveY: { value: -20 },
+    uWaveStrength: { value: 0 },
   };
 
   function makeMaterial(map, key) {
@@ -463,8 +505,43 @@ export function buildV5Tree(options = {}) {
     return material;
   }
 
+  // 先用本地回退纹理建材质：网络再慢，第一帧也有完整树冠。
   const materialA = makeMaterial(textureA, 'a');
   const materialB = makeMaterial(textureB, 'b');
+
+  let resolveReady;
+  const ready = new Promise((resolve) => { resolveReady = resolve; });
+  let settled = 0;
+  const settle = () => {
+    settled += 1;
+    if (settled < 2) return;
+    // 只要有一张原图成功，就让两侧共用它，避免半边树冠是回退纹理。
+    if (textureA === fallbackA && textureB !== fallbackB) {
+      textureA = textureB;
+      materialA.map = textureB;
+      materialA.needsUpdate = true;
+    } else if (textureB === fallbackB && textureA !== fallbackA) {
+      textureB = textureA;
+      materialB.map = textureA;
+      materialB.needsUpdate = true;
+    }
+    resolveReady({ a: textureA, b: textureB, fallbackA: textureA === fallbackA, fallbackB: textureB === fallbackB });
+  };
+
+  const promiseA = loadLegacy(textureUrlA, fallbackA, (texture) => {
+    textureA = texture || fallbackA;
+    if (textureA !== fallbackA) {
+      materialA.map = textureA;
+      materialA.needsUpdate = true;
+    }
+  }).finally(settle);
+  const promiseB = loadLegacy(textureUrlB, fallbackB, (texture) => {
+    textureB = texture || fallbackB;
+    if (textureB !== fallbackB) {
+      materialB.map = textureB;
+      materialB.needsUpdate = true;
+    }
+  }).finally(settle);
 
   // 打乱顺序后再实例化：低画质截断实例数量时是均匀变稀，而不是整片树冠消失。
   for (let i = needleSprays.length - 1; i > 0; i -= 1) {
@@ -621,6 +698,20 @@ export function buildV5Tree(options = {}) {
     cardCount: cards.length + fineCards.length,
     sprayCount: needleSprays.length,
     scheme: 'v5',
+    ready,
+    texturePromise: Promise.all([promiseA, promiseB]),
+    getTextureSnapshot() {
+      return [
+        { name: 'fir-tuft-a', map: materialA.map, fallback: textureA === fallbackA },
+        { name: 'fir-tuft-b', map: materialB.map, fallback: textureB === fallbackB },
+      ].map((item) => ({
+        name: item.name,
+        fallback: item.fallback,
+        width: item.map?.image?.width || 0,
+        height: item.map?.image?.height || 0,
+        complete: item.map?.image?.complete ?? null,
+      }));
+    },
     setNeedleRatio(ratio) {
       const r = clamp(ratio, 0.55, 1);
       needleMesh.count = Math.max(200, Math.floor(needleSprays.length * r));
@@ -628,7 +719,10 @@ export function buildV5Tree(options = {}) {
       fineFoliageB.count = Math.max(10, Math.floor(fineB.length * r));
       snowCaps.count = Math.min(snowCount, Math.max(12, Math.floor(snowCount * (0.55 + 0.45 * r))));
     },
-    setWave() {},
+    setWave(y = -20, strength = 0) {
+      uniforms.uWaveY.value = Number.isFinite(y) ? y : -20;
+      uniforms.uWaveStrength.value = clamp(Number(strength) || 0, 0, 2.2);
+    },
     setWarm(value) {
       uniforms.uWarm.value = clamp(value, 0, 1);
     },
@@ -641,8 +735,8 @@ export function buildV5Tree(options = {}) {
       needleMaterial.dispose();
       materialA.dispose();
       materialB.dispose();
-      textureA.dispose();
-      textureB.dispose();
+      const maps = new Set([textureA, textureB, fallbackA, fallbackB]);
+      for (const texture of maps) texture?.dispose?.();
       branchMaterial.dispose();
       coreGeometry.dispose();
       coreMaterial.dispose();

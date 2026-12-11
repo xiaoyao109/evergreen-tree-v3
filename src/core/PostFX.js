@@ -80,7 +80,7 @@ const GradeShader = {
         }
       }
 
-      float vignette = smoothstep(0.92, 0.18, radius);
+      float vignette = 1.0 - smoothstep(0.18, 0.92, radius);
       color *= mix(1.0, vignette, uVignette);
 
       float grain = hash(uv * uResolution + fract(uTime) * 60.0) - 0.5;
@@ -163,6 +163,10 @@ export class PostFX {
   }
 
   setQuality(level) {
+    // 低画质不再保留一条完整的 Bloom 后期链：Bloom 的多次降采样和模糊
+    // 在低端移动 GPU 上比树冠本身更贵。低画质仍有灯点、加法光晕和调色，
+    // 只是把成本最高的全屏泛光关掉。
+    this.bloomPass.enabled = level < 3;
     if (level <= 1) {
       this.bloomPass.strength = this.mobile ? 0.5 : 0.58;
       this.bloomPass.radius = 0.8;

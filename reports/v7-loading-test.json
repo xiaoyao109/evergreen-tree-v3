@@ -1,0 +1,64 @@
+{
+  "timeline": [
+    {
+      "at": 400,
+      "state": {
+        "loadingVisible": true,
+        "progress": "64%",
+        "detail": "正在点亮灯饰",
+        "text": "正在点亮圣诞树"
+      }
+    },
+    {
+      "at": 1200,
+      "state": {
+        "loadingVisible": true,
+        "progress": "64%",
+        "detail": "正在点亮灯饰",
+        "text": "正在点亮圣诞树"
+      }
+    },
+    {
+      "at": 2600,
+      "state": {
+        "loadingVisible": false,
+        "progress": "100%",
+        "detail": "圣诞夜准备好了",
+        "text": "正在点亮圣诞树"
+      }
+    }
+  ],
+  "readyAt": 15778,
+  "ready": {
+    "mode": "idle",
+    "quality": 3,
+    "bootPhases": {
+      "start": 921,
+      "renderer": 1079,
+      "preWorld": 1079,
+      "world": 3260,
+      "quality": 3260,
+      "loop": 3264,
+      "finishBoot": 3264
+    },
+    "treeTextures": [
+      {
+        "name": "fir-tuft-a",
+        "fallback": false,
+        "width": 720,
+        "height": 720,
+        "complete": true
+      },
+      {
+        "name": "fir-tuft-b",
+        "fallback": false,
+        "width": 720,
+        "height": 720,
+        "complete": true
+      }
+    ],
+    "loadingVisible": false,
+    "errors": []
+  },
+  "errors": []
+}

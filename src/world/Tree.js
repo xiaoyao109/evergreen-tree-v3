@@ -399,6 +399,7 @@ function createV5Canopy(options = {}) {
   const tree = buildV5Tree({
     density: clamp(options.density ?? 1, 0.6, 1.2),
     seed: options.seed ?? 20261225,
+    assets: options.assets,
   });
   return {
     ...tree,

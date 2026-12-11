@@ -43,7 +43,7 @@ const fragmentShader = /* glsl */ `
     // slow aurora curtains
     float azimuth = atan(dir.z, dir.x);
     float band = 0.5 + 0.5 * sin(azimuth * 3.0 + uTime * 0.018);
-    float curtain = smoothstep(0.16, 0.46, height) * smoothstep(0.86, 0.5, height);
+    float curtain = smoothstep(0.16, 0.46, height) * (1.0 - smoothstep(0.5, 0.86, height));
     color += uCool * pow(band, 3.0) * curtain * (0.035 + uEgg * 0.05);
 
     // cold pin stars
@@ -52,7 +52,7 @@ const fragmentShader = /* glsl */ `
     vec2 id = floor(grid);
     vec2 local = fract(grid) - 0.5;
     float rnd = hash(id);
-    float star = step(0.9885, rnd) * smoothstep(0.5, 0.0, length(local));
+    float star = step(0.9885, rnd) * (1.0 - smoothstep(0.0, 0.5, length(local)));
     float twinkle = 0.6 + 0.4 * sin(uTime * 1.1 + rnd * 19.0);
     color += vec3(0.82, 0.9, 1.0) * star * twinkle * smoothstep(-0.02, 0.2, height) * 0.85;
 
@@ -136,7 +136,7 @@ export function createSky() {
         vec2 p = gl_PointCoord - 0.5;
         float d = length(p);
         if (d > 0.5) discard;
-        gl_FragColor = vec4(vColor, smoothstep(0.5, 0.0, d) * vAlpha);
+        gl_FragColor = vec4(vColor, 1.0 - smoothstep(0.0, 0.5, d) * vAlpha);
       }
     `,
     transparent: true,
