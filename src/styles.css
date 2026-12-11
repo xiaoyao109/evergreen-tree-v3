@@ -93,6 +93,14 @@ body {
   opacity: 1;
 }
 
+/* 焦点模式只留下照片和说明条，标题、页脚与操作提示都退场。 */
+.stage.is-focus .masthead,
+.stage.is-focus .hint,
+.stage.is-focus .foot {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .masthead {
   position: absolute;
   top: max(30px, env(safe-area-inset-top));

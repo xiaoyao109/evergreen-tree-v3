@@ -5,6 +5,7 @@ import { makeNeedleTexture } from '../utils/textures.js';
 import { TREE, profileRadius, yAt, radiusAtY } from './treeShape.js';
 import { buildNeedleTree } from './needleTree.js';
 import { buildV4Tree } from './v4Tree.js';
+import { buildV5Tree } from './v5Tree.js';
 
 /**
  * V3 keeps two candidate canopies side by side:
@@ -393,8 +394,21 @@ function createV4Canopy(options = {}) {
   };
 }
 
+/** V5 默认树冠：三维枝干 + 随机朝向叶簇，不再使用水平枝盘。 */
+function createV5Canopy(options = {}) {
+  const tree = buildV5Tree({
+    density: clamp(options.density ?? 1, 0.6, 1.2),
+    seed: options.seed ?? 20261225,
+  });
+  return {
+    ...tree,
+    scheme: 'v5',
+  };
+}
+
 export function createTree(options = {}) {
   if (options.scheme === 'card') return createCardTree(options);
   if (options.scheme === 'needle') return createNeedleCanopy(options);
-  return createV4Canopy(options);
+  if (options.scheme === 'v4') return createV4Canopy(options);
+  return createV5Canopy(options);
 }

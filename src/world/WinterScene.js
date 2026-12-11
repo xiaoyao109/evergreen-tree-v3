@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeGlowTexture, makeShadowTexture } from '../utils/textures.js';
 import { makeRandom } from '../utils/math.js';
 
@@ -120,7 +121,7 @@ function makeForestTexture({
   return texture;
 }
 
-function makePaperTexture(base, accent, seed = 1) {
+function makePaperTexture(base, accent, seed = 1, pattern = 'dots') {
   const size = 256;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -143,6 +144,54 @@ function makePaperTexture(base, accent, seed = 1) {
     ctx.moveTo(x, y);
     ctx.lineTo(x + len, y + random.range(-0.8, 0.8));
     ctx.stroke();
+  }
+
+  // 纸张本身的花纹：细条纹、雪晶或烫金点，远看是材质，近看才读出图案。
+  if (pattern === 'stripes') {
+    ctx.strokeStyle = 'rgba(232,196,132,0.42)';
+    ctx.lineWidth = 5;
+    for (let x = -size; x < size * 2; x += 34) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + size * 0.55, size);
+      ctx.stroke();
+    }
+  } else if (pattern === 'snowflakes') {
+    ctx.strokeStyle = 'rgba(226,190,122,0.5)';
+    ctx.lineWidth = 2.6;
+    const flakes = 22;
+    for (let i = 0; i < flakes; i += 1) {
+      const fx = random.range(16, size - 16);
+      const fy = random.range(16, size - 16);
+      const r = random.range(9, 16);
+      for (let arm = 0; arm < 6; arm += 1) {
+        const a = (arm / 6) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(fx + Math.cos(a) * r, fy + Math.sin(a) * r);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx + Math.cos(a) * r * 0.58, fy + Math.sin(a) * r * 0.58);
+        ctx.lineTo(fx + Math.cos(a + 0.55) * r * 0.82, fy + Math.sin(a + 0.55) * r * 0.82);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(fx + Math.cos(a) * r * 0.58, fy + Math.sin(a) * r * 0.58);
+        ctx.lineTo(fx + Math.cos(a - 0.55) * r * 0.82, fy + Math.sin(a - 0.55) * r * 0.82);
+        ctx.stroke();
+      }
+    }
+  } else if (pattern === 'dots') {
+    ctx.fillStyle = accent;
+    ctx.globalAlpha = 0.55;
+    for (let gy = 0; gy < size + 32; gy += 32) {
+      for (let gx = 0; gx < size + 32; gx += 32) {
+        const ox = (Math.floor(gy / 32) % 2) * 16;
+        ctx.beginPath();
+        ctx.arc(gx + ox, gy + 16, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   // 稀疏烫金点，只在近看时出现
@@ -194,30 +243,99 @@ function makeRibbonGrain() {
   return texture;
 }
 
-function makeBow(material, scale = 1) {
-  const group = new THREE.Group();
+function mergeParts(parts) {
+  const normalized = parts.map((part) => (part.index ? part.toNonIndexed() : part));
+  const merged = mergeGeometries(normalized, false);
+  parts.forEach((part) => part.dispose());
+  normalized.forEach((part) => {
+    if (!parts.includes(part)) part.dispose();
+  });
+  return merged;
+}
 
-  // 压扁的缎带环：保留真实蝴蝶结的“孔”和折面，而不是实心花瓣。
-  const loopGeo = new THREE.TorusGeometry(0.115, 0.019, 8, 28);
+function makeBowGeometry(w, d, h, bowScale = 1) {
+  const s = Math.max(0.55, Math.min(1.05, Math.min(w, d) * 0.85 * bowScale));
+  const parts = [];
+
+  // 缎带蝴蝶结不是圆管，而是有宽度、有折面的扁带。用带孔的椭圆挤出，
+  // 得到真正能看懂的“环”，再叠加两层折面。
   for (const side of [-1, 1]) {
-    for (let i = 0; i < 2; i += 1) {
-      const loop = new THREE.Mesh(loopGeo, material);
-      const s = i === 0 ? 1.18 : 0.86;
-      loop.scale.set(s * 1.22, s * 0.5, s * 0.34);
-      loop.position.set(side * (0.085 + i * 0.036), 0.026 + i * 0.012, i === 0 ? 0.025 : -0.022);
-      loop.rotation.z = side * (0.3 + i * 0.2);
-      loop.rotation.y = side * (i === 0 ? -0.34 : 0.28);
-      group.add(loop);
-    }
+    const shape = new THREE.Shape();
+    shape.absellipse(0, 0, 0.3 * s, 0.145 * s, 0, Math.PI * 2, false, 0);
+    const hole = new THREE.Path();
+    hole.absellipse(0, 0, 0.155 * s, 0.058 * s, 0, Math.PI * 2, true, 0);
+    shape.holes.push(hole);
+    const loop = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.036 * s,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      steps: 1,
+      bevelSize: 0.011 * s,
+      bevelThickness: 0.011 * s,
+      curveSegments: 24,
+    });
+    loop.rotateZ(side * 0.34);
+    loop.rotateY(side * -0.3);
+    loop.rotateX(-0.16);
+    loop.translate(side * 0.16 * s, h + 0.135 * s, 0.02 * s);
+    parts.push(loop);
+
+    const innerShape = new THREE.Shape();
+    innerShape.absellipse(0, 0, 0.19 * s, 0.085 * s, 0, Math.PI * 2, false, 0);
+    const innerHole = new THREE.Path();
+    innerHole.absellipse(0, 0, 0.078 * s, 0.028 * s, 0, Math.PI * 2, true, 0);
+    innerShape.holes.push(innerHole);
+    const innerLoop = new THREE.ExtrudeGeometry(innerShape, {
+      depth: 0.03 * s,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      steps: 1,
+      bevelSize: 0.009 * s,
+      bevelThickness: 0.009 * s,
+      curveSegments: 20,
+    });
+    innerLoop.rotateZ(side * 0.62);
+    innerLoop.rotateY(side * 0.12);
+    innerLoop.rotateX(-0.24);
+    innerLoop.translate(side * 0.09 * s, h + 0.17 * s, 0.075 * s);
+    parts.push(innerLoop);
   }
 
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), material);
-  knot.scale.set(1.2, 0.78, 0.72);
-  group.add(knot);
+  for (const side of [-1, 1]) {
+    const tailShape = new THREE.Shape();
+    tailShape.moveTo(-0.055 * s, 0);
+    tailShape.lineTo(0.055 * s, 0);
+    tailShape.lineTo(0.085 * s, -0.2 * s);
+    tailShape.lineTo(0.05 * s, -0.4 * s);
+    tailShape.lineTo(0.015 * s, -0.32 * s);
+    tailShape.lineTo(0, -0.45 * s);
+    tailShape.lineTo(-0.015 * s, -0.32 * s);
+    tailShape.lineTo(-0.05 * s, -0.4 * s);
+    tailShape.lineTo(-0.085 * s, -0.2 * s);
+    tailShape.closePath();
+    const tail = new THREE.ExtrudeGeometry(tailShape, {
+      depth: 0.026 * s,
+      bevelEnabled: true,
+      bevelSegments: 1,
+      steps: 1,
+      bevelSize: 0.007 * s,
+      bevelThickness: 0.007 * s,
+      curveSegments: 8,
+    });
+    tail.rotateZ(side * 0.3);
+    tail.rotateX(0.12);
+    tail.translate(side * 0.06 * s, h - 0.02, 0.03);
+    parts.push(tail);
+  }
 
-  group.scale.setScalar(scale);
-  return group;
+  const knot = new RoundedBoxGeometry(0.13 * s, 0.1 * s, 0.085 * s, 3, 0.028 * s);
+  knot.rotateY(0.2);
+  knot.translate(0, h + 0.04 * s, 0.055 * s);
+  parts.push(knot);
+
+  return mergeParts(parts);
 }
+
 function makeGift({
   x,
   z,
@@ -235,165 +353,123 @@ function makeGift({
   gift.position.set(x, baseY, z);
   gift.rotation.y = rotation;
 
-  const bodyGeo = new RoundedBoxGeometry(w, h, d, 3, Math.min(0.07, h * 0.14));
-  const body = new THREE.Mesh(bodyGeo, paper);
-  body.position.y = h * 0.5;
-  gift.add(body);
+  // 盒身和盒盖分别建模，再按同一种纸材合并，保留接缝又不增加 draw call。
+  const bodyParts = [];
+  const bodyGeo = new RoundedBoxGeometry(w, h, d, 4, Math.min(0.055, h * 0.12));
+  bodyGeo.translate(0, h * 0.5, 0);
+  bodyParts.push(bodyGeo);
+  const lidH = Math.max(0.07, h * 0.17);
+  const lidGeo = new RoundedBoxGeometry(w * 1.045, lidH, d * 1.045, 3, Math.min(0.035, lidH * 0.28));
+  lidGeo.translate(0, h - lidH * 0.5 + 0.004, 0);
+  bodyParts.push(lidGeo);
+  const bodyMesh = new THREE.Mesh(mergeParts(bodyParts), paper);
+  gift.add(bodyMesh);
 
-  // 独立盒盖：略大一圈、压在盒身上，给礼物一个真实的上下结构和接缝阴影。
-  const lidH = Math.max(0.06, h * 0.16);
-  const lidGeo = new RoundedBoxGeometry(w * 1.035, lidH, d * 1.035, 3, Math.min(0.05, lidH * 0.3));
-  const lid = new THREE.Mesh(lidGeo, paper);
-  lid.position.y = h - lidH * 0.5 + 0.006;
-  gift.add(lid);
-
-  // 缎带：横向与纵向两条带子，都是带圆角的薄板，贴在盒面上
-  const bandH = new RoundedBoxGeometry(w * 1.018, h * 0.14, d * 1.018, 2, 0.012);
-  const bandV = new RoundedBoxGeometry(w * 0.15, h * 1.014, d * 1.018, 2, 0.012);
-  const bandA = new THREE.Mesh(bandH, ribbon);
-  const bandB = new THREE.Mesh(bandV, ribbon);
-  bandA.position.y = h * 0.5;
-  bandB.position.y = h * 0.5;
-  gift.add(bandA, bandB);
-
-  const bow = makeBow(ribbon, Math.max(0.95, Math.min(w, d) * 1.5 * bowScale));
-  bow.position.y = h + 0.018;
-  gift.add(bow);
+  // 横向和纵向缎带都是带厚度的软带，而不是贴图线。
+  const ribbonParts = [];
+  const bandH = new RoundedBoxGeometry(w * 1.015, h * 0.135, d * 1.015, 2, 0.018);
+  bandH.translate(0, h * 0.49, 0);
+  ribbonParts.push(bandH);
+  const bandV = new RoundedBoxGeometry(w * 0.14, h * 1.012, d * 1.015, 2, 0.016);
+  bandV.translate(0, h * 0.5, 0);
+  ribbonParts.push(bandV);
+  const topBand = new RoundedBoxGeometry(w * 1.02, 0.014, d * 0.14, 2, 0.006);
+  topBand.translate(0, h + 0.01, 0);
+  ribbonParts.push(topBand);
+  ribbonParts.push(makeBowGeometry(w, d, h, bowScale));
+  const ribbonMesh = new THREE.Mesh(mergeParts(ribbonParts), ribbon);
+  gift.add(ribbonMesh);
 
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(w * 2.1, d * 2.1),
+    new THREE.PlaneGeometry(w * 2.05, d * 2.05),
     new THREE.MeshBasicMaterial({
       map: shadowTexture,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.46,
       depthWrite: false,
     }),
   );
   shadow.rotation.x = -Math.PI / 2;
-  shadow.position.y = 0.006;
+  shadow.position.y = 0.008;
   gift.add(shadow);
 
   gift.userData.size = { w, h, d };
   return gift;
 }
 
-export function createWinterScene() {
+function makeDriftAlpha() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.5);
+  g.addColorStop(0, '#ffffff');
+  g.addColorStop(0.52, '#e8e8e8');
+  g.addColorStop(0.82, '#5a5a5a');
+  g.addColorStop(1, '#000000');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  return texture;
+}
+
+function makeDriftGeometry(sx, sz, amp) {
+  const geo = new THREE.PlaneGeometry(1, 1, 32, 24);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i += 1) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const r = Math.min(1, Math.hypot(x * 2, y * 2));
+    const h = amp * Math.pow(1 - r * r, 2);
+    pos.setZ(i, h);
+  }
+  geo.rotateX(-Math.PI / 2);
+  geo.scale(sx, 1, sz);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function createWinterScene({ sampleHeight = () => 0 } = {}) {
   const group = new THREE.Group();
   group.name = 'winter-scenery';
   const shadowTexture = makeShadowTexture(256);
   const glowTexture = makeGlowTexture(128);
 
-  // ---- 远景森林树线 -----------------------------------------------------
-  const bands = [
-    {
-      // 一条足够远、足够密的树线：远到不会露出重复的单棵轮廓，
-      // 近处不再摆任何大圣诞树剪影，把层次交给雾、月光和空气透视。
-      radius: 68,
-      height: 10,
-      count: 165,
-      color: '#28474b',
-      opacity: 0.24,
-      y: 4.6,
-      seed: 19,
-      minHeight: 0.2,
-      maxHeight: 0.54,
-      blur: 1.15,
-      order: -8,
-    },
-    {
-      radius: 82,
-      height: 12,
-      count: 95,
-      color: '#163236',
-      opacity: 0.16,
-      y: 4.4,
-      seed: 71,
-      minHeight: 0.2,
-      maxHeight: 0.56,
-      blur: 1.3,
-      order: -9,
-    },
-  ];
-
-  const forestTextures = [];
-  for (const band of bands) {
-    const texture = makeForestTexture({
-      treeCount: band.count,
-      color: band.color,
-      seed: band.seed,
-      minHeight: band.minHeight,
-      maxHeight: band.maxHeight,
-      blur: band.blur,
-    });
-    forestTextures.push(texture);
-    const geometry = new THREE.CylinderGeometry(
-      band.radius,
-      band.radius,
-      band.height,
-      128,
-      1,
-      true,
-    );
-    const material = new THREE.MeshBasicMaterial({
-      map: texture,
-      transparent: true,
-      opacity: band.opacity,
-      side: THREE.BackSide,
-      depthWrite: false,
-      fog: false,
-      color: '#ffffff',
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = `forest-band-${band.radius}`;
-    mesh.position.y = band.y;
-    mesh.renderOrder = band.order;
-    mesh.frustumCulled = false;
-    group.add(mesh);
-  }
+  // ---- 远景森林已迁移到 V5Environment 的照片树实例 ---------------------
 
   // 雾交给场景 FogExp2 与地面 shader，不再叠加矩形 Sprite；
   // 之前 12 张雾 Sprite 在实拍里会露出方形边缘。
   const mists = [];
 
-  // ---- 远处的窗光，不建模木屋 ------------------------------------------
-  const windowLights = [];
-  for (const spec of [
-    { x: 18, y: 1.3, z: -28, scale: 2.6, opacity: 0.3 },
-    { x: -26, y: 1.0, z: 8, scale: 1.8, opacity: 0.16 },
-  ]) {
-    const sprite = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: glowTexture,
-        color: '#ffb46a',
-        transparent: true,
-        opacity: spec.opacity,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        fog: false,
-      }),
-    );
-    sprite.position.set(spec.x, spec.y, spec.z);
-    sprite.scale.set(spec.scale, spec.scale, 1);
-    group.add(sprite);
-    windowLights.push(sprite);
-  }
+  // ---- 窗光由 V5Environment 的真实木屋负责，不再保留悬浮光点 ----------
 
   // ---- 树根雪堆 ---------------------------------------------------------
   // 树不是插在平板上的：用几层压扁的雪堆盖住树干根部，形成真实的接触过渡。
+  const driftAlpha = makeDriftAlpha();
   const moundMaterial = new THREE.MeshStandardMaterial({
-    color: '#7b9698',
-    roughness: 0.94,
+    color: '#d8e3df',
+    roughness: 0.93,
     metalness: 0,
+    alphaMap: driftAlpha,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
   });
   const moundSpecs = [
     { x: 0, z: 0, sx: 2.25, sz: 1.75, sy: 0.16 },
     { x: -0.55, z: 0.5, sx: 1.45, sz: 1.1, sy: 0.12 },
     { x: 0.7, z: -0.35, sx: 1.5, sz: 1.15, sy: 0.11 },
   ];
+  // 树根周围只保留贴着树干的低矮雪台，前景不再放会露出边界的椭圆贴片。
   for (const spec of moundSpecs) {
-    const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), moundMaterial);
-    mound.scale.set(spec.sx, spec.sy, spec.sz);
-    mound.position.set(spec.x, 0.01, spec.z);
+    const mound = new THREE.Mesh(makeDriftGeometry(spec.sx, spec.sz, spec.sy), moundMaterial);
+    mound.position.set(spec.x, sampleHeight(spec.x, spec.z) + 0.005, spec.z);
     mound.name = 'tree-snow-mound';
     group.add(mound);
   }
@@ -401,7 +477,7 @@ export function createWinterScene() {
   // ---- 礼物 -------------------------------------------------------------
   const papers = {
     cranberry: new THREE.MeshPhysicalMaterial({
-      map: makePaperTexture('#6e2230', '#d6ad69', 3),
+      map: makePaperTexture('#6e2230', '#d6ad69', 3, 'dots'),
       roughness: 0.62,
       metalness: 0,
       clearcoat: 0.06,
@@ -412,7 +488,7 @@ export function createWinterScene() {
       bumpScale: 0.012,
     }),
     cream: new THREE.MeshPhysicalMaterial({
-      map: makePaperTexture('#cdbb9f', '#b48b4f', 7),
+      map: makePaperTexture('#cdbb9f', '#b48b4f', 7, 'stripes'),
       roughness: 0.7,
       metalness: 0,
       clearcoat: 0.03,
@@ -421,7 +497,7 @@ export function createWinterScene() {
       bumpScale: 0.014,
     }),
     pine: new THREE.MeshPhysicalMaterial({
-      map: makePaperTexture('#1d3c31', '#c5a264', 13),
+      map: makePaperTexture('#1d3c31', '#c5a264', 13, 'snowflakes'),
       roughness: 0.6,
       metalness: 0,
       clearcoat: 0.05,
@@ -430,7 +506,7 @@ export function createWinterScene() {
       bumpScale: 0.012,
     }),
     plum: new THREE.MeshPhysicalMaterial({
-      map: makePaperTexture('#432d3e', '#c7a66a', 19),
+      map: makePaperTexture('#432d3e', '#c7a66a', 19, 'dots'),
       roughness: 0.58,
       metalness: 0,
       clearcoat: 0.05,
@@ -490,7 +566,11 @@ export function createWinterScene() {
     { x: 4.26, z: 1.75, w: 0.48, h: 0.42, d: 0.48, rotation: -0.24, paper: papers.plum, ribbon: goldRibbon },
   ];
   for (const spec of giftSpecs) {
-    gifts.add(makeGift({ ...spec, shadowTexture }));
+    gifts.add(makeGift({
+      ...spec,
+      baseY: sampleHeight(spec.x, spec.z) + (spec.baseY || 0) - 0.012,
+      shadowTexture,
+    }));
   }
   group.add(gifts);
 
@@ -506,13 +586,13 @@ export function createWinterScene() {
   );
   heroShadow.name = 'tree-contact-shadow';
   heroShadow.rotation.x = -Math.PI / 2;
-  heroShadow.position.y = 0.008;
+  heroShadow.position.y = sampleHeight(0, 0) + 0.012;
   heroShadow.renderOrder = -1;
   group.add(heroShadow);
 
   const ownedGeometries = new Set();
   const ownedMaterials = new Set();
-  const ownedTextures = new Set([shadowTexture, glowTexture, ...forestTextures]);
+  const ownedTextures = new Set([shadowTexture, glowTexture, driftAlpha]);
   group.traverse((object) => {
     if (object.geometry) ownedGeometries.add(object.geometry);
     const materials = Array.isArray(object.material) ? object.material : [object.material];
@@ -537,9 +617,6 @@ export function createWinterScene() {
         mist.sprite.position.x = mist.baseX + Math.sin(time * 0.015 + mist.phase) * 0.9;
         mist.sprite.position.z = mist.baseZ + Math.cos(time * 0.012 + mist.phase) * 0.5;
         mist.sprite.material.opacity = mist.baseOpacity * (0.8 + 0.2 * Math.sin(time * 0.05 + mist.phase));
-      }
-      for (let i = 0; i < windowLights.length; i += 1) {
-        windowLights[i].material.opacity = (i === 0 ? 0.26 : 0.13) + Math.sin(time * 0.7 + i * 2) * 0.025;
       }
     },
     dispose() {

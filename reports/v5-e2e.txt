@@ -1,0 +1,18 @@
+
+> evergreen-nocturne@4.0.0 e2e
+> node tools/v4-audit.mjs
+
+PASS 桌面：12 张照片全部加载 :: loaded=12, photos=12
+PASS 桌面：封印态无照片 :: visible=0, act=sealed
+PASS 桌面：无运行时错误
+PASS 桌面：点星后全部照片进入已揭晓状态 :: revealed=true, act=open
+PASS 桌面：正面同时可见的照片不少于 4 张 :: visible=5
+PASS 桌面：12 张照片均可逐张进入焦点模式 :: focusOk=12/12
+PASS 手机：12 张照片全部加载 :: loaded=12, photos=12
+PASS 手机：点星后全部照片进入已揭晓状态 :: revealed=true, act=open
+PASS 手机：正面同时可见的照片不少于 2 张 :: visible=6
+PASS 手机：12 张照片均可逐张进入焦点模式 :: focusOk=12/12
+PASS 压力：24 张照片全部加载 :: loaded=24, photos=24
+PASS 压力：24 张时间线走完且无错误 :: revealed=true, errors=0
+PASS 压力：draw calls 不超过 260 :: drawCalls=239, tri=831571, tex=63
+SUMMARY 13/13

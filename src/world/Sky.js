@@ -52,16 +52,16 @@ const fragmentShader = /* glsl */ `
     vec2 id = floor(grid);
     vec2 local = fract(grid) - 0.5;
     float rnd = hash(id);
-    float star = step(0.9915, rnd) * smoothstep(0.5, 0.0, length(local));
+    float star = step(0.9885, rnd) * smoothstep(0.5, 0.0, length(local));
     float twinkle = 0.6 + 0.4 * sin(uTime * 1.1 + rnd * 19.0);
-    color += vec3(0.82, 0.9, 1.0) * star * twinkle * smoothstep(-0.02, 0.2, height) * 0.55;
+    color += vec3(0.82, 0.9, 1.0) * star * twinkle * smoothstep(-0.02, 0.2, height) * 0.85;
 
     // a low winter moon, mostly a soft halo; placed to balance the title
-    vec3 moonDir = normalize(vec3(0.28, 0.1, -0.95));
+    vec3 moonDir = normalize(vec3(0.52, 0.36, -0.78));
     float moonDot = max(dot(dir, moonDir), 0.0);
-    float moonHalo = pow(moonDot, 18.0);
-    float moonDisc = smoothstep(0.99994, 0.999985, moonDot);
-    color += vec3(0.84, 0.9, 0.95) * (moonDisc * 0.72 + moonHalo * 0.06);
+    float moonHalo = pow(moonDot, 12.0);
+    float moonDisc = smoothstep(0.99990, 0.99998, moonDot);
+    color += vec3(0.84, 0.9, 0.95) * (moonDisc * 0.58 + moonHalo * 0.075);
 
     gl_FragColor = vec4(color, 1.0);
   }

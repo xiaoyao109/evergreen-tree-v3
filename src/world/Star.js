@@ -17,7 +17,7 @@ import { TREE } from './treeShape.js';
 const GOLD = new THREE.Color('#f4c66d');
 const GOLD_DEEP = new THREE.Color('#a8761f');
 
-function makeStarGeometry(outer = 0.56, inner = 0.222, depth = 0.17) {
+function makeStarGeometry(outer = 0.49, inner = 0.194, depth = 0.15) {
   const shape = new THREE.Shape();
   for (let i = 0; i < 10; i += 1) {
     const radius = i % 2 === 0 ? outer : inner;

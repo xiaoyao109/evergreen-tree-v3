@@ -1,0 +1,110 @@
+
+> evergreen-nocturne@4.0.0 test
+> node --test tests/unit/*.test.js
+
+TAP version 13
+# Subtest: config exposes the public content and the twelve memories
+ok 1 - config exposes the public content and the twelve memories
+  ---
+  duration_ms: 1.3879
+  type: 'test'
+  ...
+# Subtest: config options define the four interactive switches
+ok 2 - config options define the four interactive switches
+  ---
+  duration_ms: 0.2303
+  type: 'test'
+  ...
+# Subtest: tree profile stays inside the designed envelope
+ok 3 - tree profile stays inside the designed envelope
+  ---
+  duration_ms: 0.6661
+  type: 'test'
+  ...
+# Subtest: tree height mapping is monotonic and anchored at baseY
+ok 4 - tree height mapping is monotonic and anchored at baseY
+  ---
+  duration_ms: 0.2576
+  type: 'test'
+  ...
+# Subtest: clamp keeps values inside the range
+ok 5 - clamp keeps values inside the range
+  ---
+  duration_ms: 1.8838
+  type: 'test'
+  ...
+# Subtest: lerp and smoothstep have stable endpoints
+ok 6 - lerp and smoothstep have stable endpoints
+  ---
+  duration_ms: 1.3097
+  type: 'test'
+  ...
+# Subtest: easings preserve their endpoints and monotonic character
+ok 7 - easings preserve their endpoints and monotonic character
+  ---
+  duration_ms: 0.5263
+  type: 'test'
+  ...
+# Subtest: damp converges toward its target
+ok 8 - damp converges toward its target
+  ---
+  duration_ms: 0.2937
+  type: 'test'
+  ...
+# Subtest: seeded random is reproducible and stays in range
+ok 9 - seeded random is reproducible and stays in range
+  ---
+  duration_ms: 0.7657
+  type: 'test'
+  ...
+# Subtest: Animator completes, calls onComplete once and removes the item
+ok 10 - Animator completes, calls onComplete once and removes the item
+  ---
+  duration_ms: 1.1388
+  type: 'test'
+  ...
+# Subtest: Animator cancelTag removes only the matching tween
+ok 11 - Animator cancelTag removes only the matching tween
+  ---
+  duration_ms: 0.4554
+  type: 'test'
+  ...
+# Subtest: formatIndex keeps two-digit numbering
+ok 12 - formatIndex keeps two-digit numbering
+  ---
+  duration_ms: 0.2104
+  type: 'test'
+  ...
+# Subtest: ribbon layout supports 1/8/12/16/20/24 photos without collapsing spacing
+ok 13 - ribbon layout supports 1/8/12/16/20/24 photos without collapsing spacing
+  ---
+  duration_ms: 5.7972
+  type: 'test'
+  ...
+# Subtest: twelve photos use a longer spiral than V3 and more cards shrink gracefully
+ok 14 - twelve photos use a longer spiral than V3 and more cards shrink gracefully
+  ---
+  duration_ms: 0.3669
+  type: 'test'
+  ...
+# Subtest: every count reveals the final card before open
+ok 15 - every count reveals the final card before open
+  ---
+  duration_ms: 0.566
+  type: 'test'
+  ...
+# Subtest: presetFor keeps portrait phones compact and wide screens landscape
+ok 16 - presetFor keeps portrait phones compact and wide screens landscape
+  ---
+  duration_ms: 0.2511
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 340.4436

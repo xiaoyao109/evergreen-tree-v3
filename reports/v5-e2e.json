@@ -1,0 +1,205 @@
+{
+  "startedAt": "2026-12-11T10:21:24.413Z",
+  "chrome": "C:\\Users\\Lenovo\\AppData\\Local\\Google\\Chrome\\Application\\chrome.exe",
+  "checks": [
+    {
+      "name": "桌面：12 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=12, photos=12"
+    },
+    {
+      "name": "桌面：封印态无照片",
+      "pass": true,
+      "detail": "visible=0, act=sealed"
+    },
+    {
+      "name": "桌面：无运行时错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面：点星后全部照片进入已揭晓状态",
+      "pass": true,
+      "detail": "revealed=true, act=open"
+    },
+    {
+      "name": "桌面：正面同时可见的照片不少于 4 张",
+      "pass": true,
+      "detail": "visible=5"
+    },
+    {
+      "name": "桌面：12 张照片均可逐张进入焦点模式",
+      "pass": true,
+      "detail": "focusOk=12/12"
+    },
+    {
+      "name": "手机：12 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=12, photos=12"
+    },
+    {
+      "name": "手机：点星后全部照片进入已揭晓状态",
+      "pass": true,
+      "detail": "revealed=true, act=open"
+    },
+    {
+      "name": "手机：正面同时可见的照片不少于 2 张",
+      "pass": true,
+      "detail": "visible=6"
+    },
+    {
+      "name": "手机：12 张照片均可逐张进入焦点模式",
+      "pass": true,
+      "detail": "focusOk=12/12"
+    },
+    {
+      "name": "压力：24 张照片全部加载",
+      "pass": true,
+      "detail": "loaded=24, photos=24"
+    },
+    {
+      "name": "压力：24 张时间线走完且无错误",
+      "pass": true,
+      "detail": "revealed=true, errors=0"
+    },
+    {
+      "name": "压力：draw calls 不超过 260",
+      "pass": true,
+      "detail": "drawCalls=239, tri=831571, tex=63"
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "desktop": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "camera": [
+        6.4,
+        8.98,
+        16.09
+      ],
+      "fps": 44.4,
+      "drawCalls": 197,
+      "triangles": 829195,
+      "points": 4018,
+      "lines": 68,
+      "geometries": 165,
+      "textures": 52,
+      "programs": 92,
+      "dpr": 1,
+      "size": [
+        900,
+        620
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "visiblePhotos": 5,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 820,
+        "renderer": 957,
+        "preWorld": 958,
+        "world": 2997,
+        "quality": 2998,
+        "loop": 3616,
+        "finishBoot": 3616
+      },
+      "errors": [],
+      "heapMB": 60
+    },
+    "mobile": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "camera": [
+        7,
+        9.13,
+        17.52
+      ],
+      "fps": 41.7,
+      "drawCalls": 204,
+      "triangles": 829591,
+      "points": 4018,
+      "lines": 68,
+      "geometries": 169,
+      "textures": 54,
+      "programs": 92,
+      "dpr": 1,
+      "size": [
+        390,
+        844
+      ],
+      "photos": 12,
+      "loaded": 12,
+      "visiblePhotos": 6,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 228,
+        "renderer": 511,
+        "preWorld": 511,
+        "world": 4006,
+        "quality": 4007,
+        "loop": 4456,
+        "finishBoot": 4457
+      },
+      "errors": [],
+      "heapMB": 60
+    },
+    "stress": {
+      "ready": true,
+      "mode": "egg",
+      "act": "open",
+      "camera": [
+        6.43,
+        8.98,
+        16.07
+      ],
+      "fps": 50.5,
+      "drawCalls": 239,
+      "triangles": 831571,
+      "points": 4018,
+      "lines": 68,
+      "geometries": 185,
+      "textures": 63,
+      "programs": 89,
+      "dpr": 1,
+      "size": [
+        900,
+        620
+      ],
+      "photos": 24,
+      "loaded": 24,
+      "visiblePhotos": 11,
+      "revealed": true,
+      "needles": 0,
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 1,
+      "software": true,
+      "bootPhases": {
+        "start": 600,
+        "renderer": 1096,
+        "preWorld": 1097,
+        "world": 5091,
+        "quality": 5098,
+        "loop": 6193,
+        "finishBoot": 6193
+      },
+      "errors": [],
+      "heapMB": 60
+    },
+    "passed": 13,
+    "total": 13
+  }
+}

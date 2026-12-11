@@ -15,6 +15,7 @@ import { createSnow } from './world/Snow.js';
 import { createSky } from './world/Sky.js';
 import { createGround } from './world/Ground.js';
 import { createWinterScene } from './world/WinterScene.js';
+import { createV5Environment } from './world/V5Environment.js';
 import { createEasterEgg } from './world/EasterEgg.js';
 import { createMagicFlow } from './effects/MagicFlow.js';
 import { presetFor } from './world/ribbonLayout.js';
@@ -61,7 +62,9 @@ export class App {
       ? 'card'
       : this.params.get('tree') === 'needle'
         ? 'needle'
-        : 'v4';
+        : this.params.get('tree') === 'v4'
+          ? 'v4'
+          : 'v5';
     this.haloMode = this.params.get('ring') === '1';
 
     this.errors = [];
@@ -154,7 +157,7 @@ export class App {
     this.renderer.info.autoReset = false;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.16;
     this.renderer.setClearColor(new THREE.Color(config.theme.ink), 1);
 
     const width = Math.max(1, this.stage.clientWidth);
@@ -256,32 +259,52 @@ export class App {
   }
 
   setupLights() {
-    this.hemi = new THREE.HemisphereLight('#a8d7c9', '#07181b', 1.18);
+    this.hemi = new THREE.HemisphereLight('#7fa8ad', '#040d11', 0.78);
     this.scene.add(this.hemi);
 
-    this.keyLight = new THREE.DirectionalLight('#e6d8c2', 1.75);
-    this.keyLight.position.set(-4.5, 9, 6);
+    this.keyLight = new THREE.DirectionalLight('#c4d9de', 1.35);
+    this.keyLight.position.set(-5.5, 10, 7);
     this.scene.add(this.keyLight);
 
     // 暖光放在树冠外侧，只给前景枝叶一点透光，不再在树体中心烧出白斑。
-    this.treeGlow = new THREE.PointLight('#ffbe83', 4.4, 13, 2);
+    this.treeGlow = new THREE.PointLight('#ffb26e', 7.2, 13, 2);
     this.treeGlow.position.set(0, 3.9, 4.8);
     this.scene.add(this.treeGlow);
 
+    // 上层树冠的暖补光：树顶不能黑成剪影，否则上半棵树的针叶和装饰都看不见。
+    this.treeTopGlow = new THREE.PointLight('#ffc07a', 4.6, 8.0, 2);
+    this.treeTopGlow.position.set(-0.4, 6.5, 4.2);
+    this.scene.add(this.treeTopGlow);
+
     // 正面暖补光：让最近的针叶有一点透光，避免整棵树变成黑剪影
-    this.fillLight = new THREE.PointLight('#ffd4a5', 3.1, 14, 2);
+    this.fillLight = new THREE.PointLight('#ffd0a3', 2.8, 13, 2);
     this.fillLight.position.set(3.6, 2.2, 6.2);
     this.scene.add(this.fillLight);
 
-    this.rimLight = new THREE.PointLight('#7fd0c0', 7.5, 15, 2);
+    this.rimLight = new THREE.PointLight('#70c9c3', 5.6, 16, 2);
     this.rimLight.position.set(-5.5, 4.2, -6);
     this.scene.add(this.rimLight);
 
     // 底部暖光：冷杉下层枝条离主光最远，没有这盏灯会黑成一团灌木。
     // 只覆盖树根与礼物附近，不参与树冠上半部的造型。
-    this.baseGlow = new THREE.PointLight('#ffc98f', 7.0, 8.5, 2);
+    this.baseGlow = new THREE.PointLight('#ffc185', 5.8, 8.5, 2);
     this.baseGlow.position.set(0.9, 1.15, 3.8);
     this.scene.add(this.baseGlow);
+
+    // 冷色侧补：把树体左侧从黑块里拉回来，同时保留暖冷对比。
+    this.leftFill = new THREE.PointLight('#b9dcd6', 2.5, 14, 2);
+    this.leftFill.position.set(-5.6, 5.2, 5.4);
+    this.scene.add(this.leftFill);
+
+    // 月光方向光：给中景冷杉一层蓝灰轮廓，让森林有纵深而不是黑纸片。
+    this.moonLight = new THREE.DirectionalLight('#8fc6d2', 0.8);
+    this.moonLight.position.set(-12, 16, -18);
+    this.scene.add(this.moonLight);
+
+    // 低角度月光擦过雪面，让法线起伏和雪脊有可读的明暗。
+    this.snowRake = new THREE.DirectionalLight('#a9cdd5', 0.68);
+    this.snowRake.position.set(-14, 4.0, 7);
+    this.scene.add(this.snowRake);
   }
 
   setupWorld() {
@@ -352,9 +375,14 @@ export class App {
     this.ground = createGround();
     this.scene.add(this.ground.group);
 
-    this.winter = createWinterScene();
+    this.winter = createWinterScene({ sampleHeight: this.ground.sampleHeight });
     this.winter.setViewport(width, height);
     this.scene.add(this.winter.group);
+
+    this.environmentV5 = createV5Environment({
+      sampleHeight: this.ground.sampleHeight,
+    });
+    this.scene.add(this.environmentV5.group);
 
     this.magic = createMagicFlow({
       topY: TREE.baseY + TREE.height + 0.52,
@@ -388,6 +416,11 @@ export class App {
 
   applyNeedleDensity(level) {
     if (!this.tree) return;
+    if (this.tree.scheme === 'v5') {
+      // 低画质只收最细的枝尖簇和积雪，枝叶体积与灯饰不动。
+      this.tree.setNeedleRatio(level === 3 ? 0.72 : level === 2 ? 0.88 : 1);
+      return;
+    }
     if (this.tree.scheme === 'v4') {
       // 只收最细小的近景枝条；树冠外轮廓和体积保持完整。
       this.tree.setNeedleRatio(level === 3 ? 0.82 : level === 2 ? 0.92 : 1);
@@ -548,6 +581,7 @@ export class App {
     this.ribbon.update(dt, this.elapsed, this.camera);
     this.snow.update(dt, this.camera, this.renderer.domElement.height, 1);
     this.winter.update(dt, this.elapsed);
+    this.environmentV5.update(this.elapsed, this.camera);
 
     if (this.focusIndex >= 0) {
       const card = this.photoScreenRect(this.focusIndex);
@@ -922,6 +956,7 @@ export class App {
       ready: this.ready,
       mode: this.mode,
       act: this.act,
+      camera: this.camera ? this.camera.position.toArray().map((v) => Number(v.toFixed(2))) : null,
       fps: Number(this.fps.toFixed(1)),
       drawCalls: info.drawCalls ?? 0,
       triangles: info.triangles ?? 0,
@@ -998,6 +1033,20 @@ export class App {
         app.cameraRig.radiusGoal = app.cameraRig.baseRadius;
         app.cameraRig.phiGoal = app.cameraRig.basePhi;
       },
+      setView: (view = {}) => {
+        const rig = app.cameraRig;
+        rig.autoRotate = false;
+        rig.clearOverride();
+        if (Number.isFinite(view.theta)) rig.theta = rig.thetaGoal = view.theta;
+        if (Number.isFinite(view.radius)) rig.radius = rig.radiusGoal = view.radius;
+        if (Number.isFinite(view.phi)) rig.phi = rig.phiGoal = view.phi;
+        if (Number.isFinite(view.targetY)) rig.target.y = view.targetY;
+        if (Number.isFinite(view.targetX)) rig.target.x = view.targetX;
+        if (Number.isFinite(view.targetZ)) rig.target.z = view.targetZ;
+        if (Number.isFinite(view.fov)) {
+          rig.fov = rig.fovGoal = view.fov;
+        }
+      },
       errors: app.errors,
     };
   }
@@ -1017,6 +1066,7 @@ export class App {
     this.sky?.dispose();
     this.ground?.dispose();
     this.winter?.dispose();
+    this.environmentV5?.dispose();
     this.environment?.dispose();
     this.post?.dispose();
     this.chimes?.dispose();

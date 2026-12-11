@@ -44,3 +44,17 @@ with an image generation tool. They are placeholder memories, not a licensed
 stock photo library. Replace them with images you have permission to use.
 No external fonts, HDR files, GLTF models, or stock textures are included.
 All procedural textures and shaders are original to this project.
+
+V5 AI-generated fir assets
+--------------------------
+Generated with Doubao image generation on 2026-12-11 for this project.
+Source URLs and usage are recorded in docs/V5-资产许可与来源.md.
+
+- fir-tuft-a/b.png       tree canopy tuft cards
+- fir-full-photo.png     outer forest layer
+- fir-alt-a.png          inner forest / midground
+- fir-alt-b.png          inner forest / midground
+
+The V5 snow, gift paper, ribbon, cabin and decoration textures are
+procedurally generated in project code and carry no separate third-party
+license. The 12 photographs remain the same assets used in V3/V4.
