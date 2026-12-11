@@ -51,8 +51,8 @@ const FRAG_GLOW = /* glsl */ `
   {
     float warmHeight = smoothstep( 0.4, 3.0, vTreePos.y );
     float waveBand = exp( -pow( ( vTreePos.y - uWaveY ) / 0.52, 2.0 ) ) * uWaveStrength;
-    totalEmissiveRadiance += diffuseColor.rgb * uWarm * 0.10 * warmHeight;
-    totalEmissiveRadiance += vec3( 1.0, 0.63, 0.27 ) * waveBand * 0.24;
+    totalEmissiveRadiance += diffuseColor.rgb * uWarm * 0.055 * warmHeight;
+    totalEmissiveRadiance += vec3( 1.0, 0.58, 0.22 ) * waveBand * 0.11;
   }
 `;
 
