@@ -17,6 +17,7 @@ V9 的工程、自动化测试、独立轻量版和公网预览已经可用；�
 - 首帧校验会检查主树冠对象、树冠纹理或兜底、森林纹理状态、真实 draw calls / triangles、画布尺寸和 WebGL 上下文。
 - 森林三张纹理纳入 AssetManager；全部森林纹理失败时仍生成可辨认的程序化森林，不再只剩空雪地。
 - 独立 `lite.html` 不导入 Three.js、`App.js` 或 EffectComposer；初始隐藏照片和信件，点星后才揭晓。
+- lite 的点击热区已按背景中金色树顶星的实际位置对齐（约 55.5% / 28%），直接点看到的星即可触发；展开后不再重复显示同一句提示。
 - 主 JS 404、解析错误、下载超时、WebGL 不可用都会显示海报、`lite.html` 入口和诊断入口。
 - 静态贺卡的相册/信件按钮初始隐藏，点星后才出现；此前“直接打开相册和信件”的 P1 已修复。
 - 移动低画质使用直接渲染路径，绕过 EffectComposer；实测 390×844 下 358,172 triangles、129 draw calls、DPR 2、buffer 780×1688。
@@ -62,7 +63,7 @@ V9 的工程、自动化测试、独立轻量版和公网预览已经可用；�
 - V9 诊断：https://xiaoyao109.github.io/evergreen-tree-v6/v9/diag.html
 - V8 原入口：https://xiaoyao109.github.io/evergreen-tree-v6/v8/
 - 源码分支：`v9`
-- 部署提交：`9c4336b`（`gh-pages` 的 V9 目录）
+- 部署提交：`2cdc089`（`gh-pages` 的 V9 目录；包含最终 lite 星星点击目标修复）
 
 ## 验收记录位置
 
