@@ -1,0 +1,756 @@
+{
+  "generatedAt": "2026-12-12T07:03:31.690Z",
+  "note": "Chromium mobile emulation, not a real Honor/WeChat device.",
+  "devices": [
+    {
+      "name": "360x800-dpr3",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "mobile": true,
+      "ua": "Mozilla/5.0 (Linux; Android 14; SM-S9210) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+      "pass": true,
+      "state": {
+        "boot": "READY_3D",
+        "errors": [],
+        "photos": 12,
+        "loaded": 12,
+        "forest": [
+          [
+            "v8-forest-backdrop-80",
+            true,
+            "ready"
+          ],
+          [
+            "v8-forest-backdrop-59",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-31",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-46",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-47",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58.5",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ]
+        ],
+        "tree": {
+          "foliageCards": {
+            "visible": 36488,
+            "total": 58852
+          },
+          "fineCards": {
+            "visible": 9258,
+            "total": 10152
+          },
+          "skirtCards": {
+            "visible": 4416,
+            "total": 4800
+          },
+          "needles": {
+            "visible": 3423,
+            "total": 4389
+          },
+          "branches": {
+            "visible": 3851,
+            "total": 4203
+          }
+        },
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 360,
+            "height": 800
+          },
+          "buffer": {
+            "width": 720,
+            "height": 1600
+          },
+          "avgFps": 60,
+          "measuredFps": 60,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 7.2,
+          "frameMsP99": 24.7,
+          "longFrames": 1,
+          "severeFrames": 0,
+          "severeMs": 0,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false,
+          "manual": true,
+          "manualLevel": 3
+        },
+        "canvas": [
+          360,
+          800
+        ],
+        "buffer": [
+          720,
+          1600
+        ],
+        "overflow": 0,
+        "star": {
+          "x": 205.1767873743835,
+          "y": 224.12724908826132
+        },
+        "starButton": {
+          "x": 125,
+          "y": 80,
+          "w": 110,
+          "h": 36
+        },
+        "titleBox": {
+          "y": 22,
+          "h": 70.546875
+        }
+      },
+      "opened": {
+        "act": "open",
+        "cards": 12,
+        "letter": true,
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "390x844-dpr3",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "mobile": true,
+      "ua": "Mozilla/5.0 (Linux; Android 13; PGK110) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+      "pass": true,
+      "state": {
+        "boot": "READY_3D",
+        "errors": [],
+        "photos": 12,
+        "loaded": 12,
+        "forest": [
+          [
+            "v8-forest-backdrop-80",
+            true,
+            "ready"
+          ],
+          [
+            "v8-forest-backdrop-59",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-31",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-46",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-47",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58.5",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ]
+        ],
+        "tree": {
+          "foliageCards": {
+            "visible": 36488,
+            "total": 58852
+          },
+          "fineCards": {
+            "visible": 9258,
+            "total": 10152
+          },
+          "skirtCards": {
+            "visible": 4416,
+            "total": 4800
+          },
+          "needles": {
+            "visible": 3423,
+            "total": 4389
+          },
+          "branches": {
+            "visible": 3851,
+            "total": 4203
+          }
+        },
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "measuredFps": 105.9,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 5.9,
+          "frameMsP99": 26.1,
+          "longFrames": 1,
+          "severeFrames": 1,
+          "severeMs": 601,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false,
+          "manual": true,
+          "manualLevel": 3
+        },
+        "canvas": [
+          390,
+          844
+        ],
+        "buffer": [
+          780,
+          1688
+        ],
+        "overflow": 0,
+        "star": {
+          "x": 221.54056452518844,
+          "y": 236.6905458265016
+        },
+        "starButton": {
+          "x": 140,
+          "y": 84.390625,
+          "w": 110,
+          "h": 36
+        },
+        "titleBox": {
+          "y": 22,
+          "h": 73
+        }
+      },
+      "opened": {
+        "act": "open",
+        "cards": 12,
+        "letter": true,
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "430x932-dpr3",
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "mobile": true,
+      "ua": "Mozilla/5.0 (Linux; Android 14; 23127PN0CC) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+      "pass": true,
+      "state": {
+        "boot": "READY_3D",
+        "errors": [],
+        "photos": 12,
+        "loaded": 12,
+        "forest": [
+          [
+            "v8-forest-backdrop-80",
+            true,
+            "ready"
+          ],
+          [
+            "v8-forest-backdrop-59",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-31",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-46",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-47",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58.5",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ]
+        ],
+        "tree": {
+          "foliageCards": {
+            "visible": 36488,
+            "total": 58852
+          },
+          "fineCards": {
+            "visible": 9258,
+            "total": 10152
+          },
+          "skirtCards": {
+            "visible": 4416,
+            "total": 4800
+          },
+          "needles": {
+            "visible": 3423,
+            "total": 4389
+          },
+          "branches": {
+            "visible": 3851,
+            "total": 4203
+          }
+        },
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 430,
+            "height": 932
+          },
+          "buffer": {
+            "width": 860,
+            "height": 1864
+          },
+          "avgFps": 60,
+          "measuredFps": 106.6,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 5.8,
+          "frameMsP99": 24.8,
+          "longFrames": 1,
+          "severeFrames": 1,
+          "severeMs": 603,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false,
+          "manual": true,
+          "manualLevel": 3
+        },
+        "canvas": [
+          430,
+          932
+        ],
+        "buffer": [
+          860,
+          1864
+        ],
+        "overflow": 0,
+        "star": {
+          "x": 244.3081642582166,
+          "y": 261.365969212937
+        },
+        "starButton": {
+          "x": 160,
+          "y": 93.1875,
+          "w": 110,
+          "h": 36
+        },
+        "titleBox": {
+          "y": 22,
+          "h": 76.296875
+        }
+      },
+      "opened": {
+        "act": "open",
+        "cards": 12,
+        "letter": true,
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "844x390-landscape",
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "mobile": true,
+      "ua": "Mozilla/5.0 (Linux; Android 14; SM-S9210) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36",
+      "pass": true,
+      "state": {
+        "boot": "READY_3D",
+        "errors": [],
+        "photos": 12,
+        "loaded": 12,
+        "forest": [
+          [
+            "v8-forest-backdrop-80",
+            true,
+            "ready"
+          ],
+          [
+            "v8-forest-backdrop-59",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-31",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-46",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-47",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58.5",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ]
+        ],
+        "tree": {
+          "foliageCards": {
+            "visible": 36488,
+            "total": 58852
+          },
+          "fineCards": {
+            "visible": 9258,
+            "total": 10152
+          },
+          "skirtCards": {
+            "visible": 4416,
+            "total": 4800
+          },
+          "needles": {
+            "visible": 3423,
+            "total": 4389
+          },
+          "branches": {
+            "visible": 3851,
+            "total": 4203
+          }
+        },
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 844,
+            "height": 390
+          },
+          "buffer": {
+            "width": 1688,
+            "height": 780
+          },
+          "avgFps": 60,
+          "measuredFps": 106.9,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.5,
+          "frameMsP95": 6,
+          "frameMsP99": 19.6,
+          "longFrames": 1,
+          "severeFrames": 1,
+          "severeMs": 598,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false,
+          "manual": true,
+          "manualLevel": 3
+        },
+        "canvas": [
+          844,
+          390
+        ],
+        "buffer": [
+          1688,
+          780
+        ],
+        "overflow": 0,
+        "star": {
+          "x": 422,
+          "y": 48.0141278396681
+        },
+        "starButton": {
+          "x": 367,
+          "y": 54.59375,
+          "w": 110,
+          "h": 36
+        },
+        "titleBox": {
+          "y": 16,
+          "h": 59.390625
+        }
+      },
+      "opened": {
+        "act": "open",
+        "cards": 12,
+        "letter": true,
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "1440x1000-desktop",
+      "width": 1440,
+      "height": 1000,
+      "dpr": 1,
+      "mobile": false,
+      "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "pass": true,
+      "state": {
+        "boot": "READY_3D",
+        "errors": [],
+        "photos": 12,
+        "loaded": 12,
+        "forest": [
+          [
+            "v8-forest-backdrop-80",
+            true,
+            "ready"
+          ],
+          [
+            "v8-forest-backdrop-59",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-31",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-46",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-47",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-forest-58.5",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ],
+          [
+            "v5-photo-midground",
+            true,
+            "ready"
+          ]
+        ],
+        "tree": {
+          "foliageCards": {
+            "visible": 36488,
+            "total": 58852
+          },
+          "fineCards": {
+            "visible": 9258,
+            "total": 10152
+          },
+          "skirtCards": {
+            "visible": 4416,
+            "total": 4800
+          },
+          "needles": {
+            "visible": 3423,
+            "total": 4389
+          },
+          "branches": {
+            "visible": 3851,
+            "total": 4203
+          }
+        },
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 1.25,
+          "maxDpr": 1.75,
+          "minDpr": 1.25,
+          "css": {
+            "width": 1440,
+            "height": 1000
+          },
+          "buffer": {
+            "width": 1800,
+            "height": 1250
+          },
+          "avgFps": 60,
+          "measuredFps": 60,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 6,
+          "frameMsP99": 11.5,
+          "longFrames": 0,
+          "severeFrames": 0,
+          "severeMs": 0,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false,
+          "manual": true,
+          "manualLevel": 3
+        },
+        "canvas": [
+          1440,
+          1000
+        ],
+        "buffer": [
+          1800,
+          1250
+        ],
+        "overflow": 0,
+        "star": {
+          "x": 720,
+          "y": 76.69291749301021
+        },
+        "starButton": {
+          "x": 665,
+          "y": 140,
+          "w": 110,
+          "h": 36
+        },
+        "titleBox": {
+          "y": 30,
+          "h": 128.421875
+        }
+      },
+      "opened": {
+        "act": "open",
+        "cards": 12,
+        "letter": true,
+        "errors": []
+      },
+      "pageErrors": []
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}

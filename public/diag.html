@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#04121a" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>长夜常青 V8 · 独立诊断</title>
+    <title>长夜常青 V9 · 独立诊断</title>
     <style>
       :root {
         color-scheme: dark;
@@ -201,7 +201,7 @@
           const nav = performance.getEntriesByType('navigation')[0];
           const base = new URL('./', location.href);
           const basic = {
-            project: 'Evergreen Nocturne V8',
+            project: 'Evergreen Nocturne V9',
             url: location.href,
             online: navigator.onLine,
             ua,
@@ -297,7 +297,7 @@
           const blob = new Blob([$('report').textContent || ''], { type: 'application/json' });
           const link = document.createElement('a');
           link.href = URL.createObjectURL(blob);
-          link.download = `evergreen-v8-diag-${Date.now()}.json`;
+          link.download = `evergreen-v9-diag-${Date.now()}.json`;
           document.body.appendChild(link);
           link.click();
           setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 2000);

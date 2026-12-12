@@ -1,12 +1,6 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
 
-/**
- * Photos live in two shapes:
- *   - normal web build: hashed static URLs (photo bytes stay out of the JS chunk,
- *     thumbnails load first, full images only after the star is touched);
- *   - standalone build (`INLINE_PHOTOS=1`): everything inlined for file://.
- * The virtual module keeps both paths in one place without shipping both.
- */
 function photoSources() {
   const virtualId = 'virtual:photo-sources';
   const resolved = `\0${virtualId}`;
@@ -20,25 +14,30 @@ function photoSources() {
       if (id !== resolved) return null;
       const inline = process.env.INLINE_PHOTOS === '1';
       const query = inline ? ", query: '?inline'" : '';
-      // 默认读取正式照片；测试 24 张压力场景时可用 PHOTO_GLOB 指向测试夹具。
       const photoGlob = process.env.PHOTO_GLOB || '/src/assets/photos/**/*.{jpg,jpeg,png,webp}';
       return `export default import.meta.glob('${photoGlob}', { eager: true${query}, import: 'default' });`;
     },
   };
 }
 
-// base './' keeps the bundle portable: it can be served from any sub-path,
-// including a plain static host or a CDN folder.
 export default defineConfig({
   base: './',
   plugins: [photoSources()],
   build: {
     target: 'es2020',
-    // standalone 单文件需要把照片、缩略图和两首 BGM 全部内联；普通云端
-    // 构建仍保持 0，让照片和音频走可缓存的独立静态文件。
     assetsInlineLimit: process.env.INLINE_PHOTOS === '1' ? 100000000 : 0,
     chunkSizeWarningLimit: 2400,
     cssCodeSplit: false,
+    rollupOptions: {
+      // The offline single-file build must not leave a shared MusicManager
+      // chunk next to the HTML. Build only the main entry for standalone.
+      input: process.env.STANDALONE === '1'
+        ? { main: resolve(process.cwd(), 'index.html') }
+        : {
+          main: resolve(process.cwd(), 'index.html'),
+          lite: resolve(process.cwd(), 'lite.html'),
+        },
+    },
   },
   server: {
     host: '127.0.0.1',

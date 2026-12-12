@@ -98,6 +98,34 @@ export class UI {
   }
 
   /**
+   * Non-blocking compatibility offer for a phone that has stayed below the
+   * 3D budget for a long time. The user keeps control: no silent reload, no
+   * lost music, no fake "already compatible" state.
+   */
+  showCompatibilityPrompt(reason = '', onAccept = null) {
+    if (document.getElementById('compat-prompt')) return;
+    const prompt = document.createElement('aside');
+    prompt.id = 'compat-prompt';
+    prompt.className = 'compat-prompt';
+    prompt.setAttribute('role', 'status');
+    prompt.innerHTML = `
+      <p class="compat-kicker">为了让这封信完整抵达</p>
+      <p class="compat-copy">${reason ? `${String(reason)}。` : ''}当前 3D 场景对这台手机负担较重，可以换成同样完整的轻量礼物。</p>
+      <div class="compat-actions">
+        <button type="button" data-compat-accept>打开轻量版</button>
+        <button type="button" data-compat-dismiss>继续看 3D</button>
+      </div>
+    `;
+    const stage = document.getElementById('stage') || document.body;
+    stage.appendChild(prompt);
+    prompt.querySelector('[data-compat-accept]')?.addEventListener('click', () => {
+      prompt.remove();
+      onAccept?.();
+    });
+    prompt.querySelector('[data-compat-dismiss]')?.addEventListener('click', () => prompt.remove());
+  }
+
+  /**
    * WebGL 不可用时的静态贺卡。它不是“浏览器不支持”的告示牌：
    * 背景是同一套场景的高保真渲染图，仍可点星、听两首 BGM、看完整相册和信。
    */
@@ -123,11 +151,16 @@ export class UI {
         </button>
         <p class="static-hint" id="static-hint">轻触星星，让这个圣诞夜亮起来</p>
         <div class="static-actions">
-          <button id="static-album" type="button">打开回忆相册</button>
-          ${letter.enabled ? '<button id="static-letter" type="button">还有一封信</button>' : ''}
+          <button id="static-album" type="button" hidden>打开回忆相册</button>
+          ${letter.enabled ? '<button id="static-letter" type="button" hidden>还有一封信</button>' : ''}
           <button id="static-sound" type="button">开启声音</button>
         </div>
         <p class="static-foot">MERRY CHRISTMAS &middot; ${config.year || '2026'}</p>
+        <p class="static-links">
+          <a href="./lite.html">轻量版礼物</a>
+          <span aria-hidden="true">·</span>
+          <a href="?diag=1">查看诊断</a>
+        </p>
       </div>
     `;
     document.getElementById('static-star')?.addEventListener('click', () => onStar?.());
@@ -145,10 +178,19 @@ export class UI {
     card.classList.add('is-magic');
     const hint = document.getElementById('static-hint');
     if (hint) hint.textContent = '金色星尘正沿着树冠落下来';
+    // Keep the surprise: the album and letter stay hidden until the star is
+    // actually touched. A returning visitor can reveal them again with one tap.
+    clearTimeout(this.staticRevealTimer);
+    this.staticRevealTimer = setTimeout(() => {
+      const album = document.getElementById('static-album');
+      const letter = document.getElementById('static-letter');
+      if (album) album.hidden = false;
+      if (letter) letter.hidden = false;
+      if (hint) hint.textContent = '轻触照片，慢慢看这一晚的回忆';
+    }, 1150);
     clearTimeout(this.staticMagicTimer);
     this.staticMagicTimer = setTimeout(() => {
       card.classList.remove('is-magic');
-      if (hint) hint.textContent = '轻触照片，慢慢看这一晚的回忆';
     }, 5200);
   }
 
@@ -284,6 +326,7 @@ export class UI {
     this.abort.abort();
     clearTimeout(this.toastTimer);
     clearTimeout(this.staticMagicTimer);
+    clearTimeout(this.staticRevealTimer);
     this.el.a11y.innerHTML = '';
   }
 }

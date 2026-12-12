@@ -1,0 +1,596 @@
+{
+  "generatedAt": "2026-12-12T07:38:12.352Z",
+  "note": "Headless fault injection. Real-phone confirmation still required.",
+  "checks": [
+    {
+      "name": "main JS 404: poster + independent lite remain",
+      "pass": true,
+      "detail": {
+        "fallback": true,
+        "liteHref": "./lite.html",
+        "loading": true,
+        "title": "长夜常青 V9 · Evergreen Nocturne",
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "main JS parse-error: poster + independent lite remain",
+      "pass": true,
+      "detail": {
+        "fallback": true,
+        "liteHref": "./lite.html",
+        "loading": true,
+        "title": "长夜常青 V9 · Evergreen Nocturne",
+        "pageErrors": [
+          "injected parse failure"
+        ]
+      }
+    },
+    {
+      "name": "main JS timeout: poster + independent lite remain",
+      "pass": true,
+      "detail": {
+        "fallback": true,
+        "liteHref": "./lite.html",
+        "loading": true,
+        "title": "长夜常青 · Evergreen Nocturne",
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "all forest textures fail: recognisable fallback still visible",
+      "pass": true,
+      "detail": {
+        "status": {
+          "full": {
+            "name": "fir-full-photo",
+            "status": "fallback",
+            "fallback": true,
+            "width": 512,
+            "height": 256
+          },
+          "a": {
+            "name": "fir-alt-a",
+            "status": "fallback",
+            "fallback": true,
+            "width": 512,
+            "height": 256
+          },
+          "b": {
+            "name": "fir-alt-b",
+            "status": "fallback",
+            "fallback": true,
+            "width": 512,
+            "height": 256
+          }
+        },
+        "objects": [
+          {
+            "name": "v8-forest-backdrop-80",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v8-forest-backdrop-59",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-31",
+            "slot": "a",
+            "visible": true,
+            "instances": 24,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-46",
+            "slot": "a",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-47",
+            "slot": "b",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58",
+            "slot": "full",
+            "visible": true,
+            "instances": 100,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58.5",
+            "slot": "a",
+            "visible": true,
+            "instances": 64,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 5,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 4,
+            "textureStatus": "fallback",
+            "textureFallback": true,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 256
+            },
+            "materialVisible": true
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "name": "shader failure: explicit degraded/fallback, never white fake-ready",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "bootState": "READY_DEGRADED_3D",
+        "fallback": false,
+        "loading": false,
+        "shaderErrors": null
+      }
+    },
+    {
+      "name": "WebGL unavailable: static poster and lite entry are visible",
+      "pass": true,
+      "detail": {
+        "fallback": true,
+        "lite": true,
+        "loading": true
+      }
+    },
+    {
+      "name": "context loss: app records the event and stays in an explicit state",
+      "pass": true,
+      "detail": {
+        "lost": true,
+        "before": {
+          "firstFrameAt": 2704,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "boot-state",
+              "at": 2010,
+              "state": "CORE_ASSET_LOADING",
+              "detail": "正在展开树冠"
+            },
+            {
+              "type": "texture-ready",
+              "at": 1900,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 1721
+            },
+            {
+              "type": "texture-ready",
+              "at": 1919,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 1740
+            },
+            {
+              "type": "boot-state",
+              "at": 2168,
+              "state": "CORE_ASSET_LOADING",
+              "detail": "正在唤醒远处森林"
+            },
+            {
+              "type": "texture-ready",
+              "at": 1998,
+              "name": "fir-full-photo",
+              "attempt": 1,
+              "ms": 274
+            },
+            {
+              "type": "texture-ready",
+              "at": 2009,
+              "name": "fir-alt-a",
+              "attempt": 1,
+              "ms": 284
+            },
+            {
+              "type": "texture-ready",
+              "at": 2020,
+              "name": "fir-alt-b",
+              "attempt": 1,
+              "ms": 296
+            },
+            {
+              "type": "boot-state",
+              "at": 2204,
+              "state": "SHADER_PREPARING",
+              "detail": "正在编译第一束灯光"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2080,
+              "group": "core-scene",
+              "ms": 160,
+              "programs": 36
+            },
+            {
+              "type": "textures-warmed",
+              "at": 2124,
+              "group": "core-scene",
+              "count": 35,
+              "ms": 43
+            },
+            {
+              "type": "boot-state",
+              "at": 2308,
+              "state": "RENDER_VALIDATING",
+              "detail": "正在检查树冠与森林"
+            },
+            {
+              "type": "first-frame",
+              "at": 2704,
+              "drawCalls": 85,
+              "triangles": 356844,
+              "textures": 37,
+              "programs": 72
+            },
+            {
+              "type": "boot-state",
+              "at": 2889,
+              "state": "READY_3D",
+              "detail": "主树冠、森林与首帧均已验证"
+            },
+            {
+              "type": "long-frame",
+              "at": 2733,
+              "ms": 604
+            }
+          ]
+        },
+        "after": {
+          "health": {
+            "firstFrameAt": 2704,
+            "contextLostCount": 1,
+            "contextRestoredCount": 1,
+            "textureFallbacks": 0,
+            "shaderErrors": 0,
+            "photoErrors": 0,
+            "events": [
+              {
+                "type": "boot-state",
+                "at": 2010,
+                "state": "CORE_ASSET_LOADING",
+                "detail": "正在展开树冠"
+              },
+              {
+                "type": "texture-ready",
+                "at": 1900,
+                "name": "fir-tuft-b",
+                "attempt": 1,
+                "ms": 1721
+              },
+              {
+                "type": "texture-ready",
+                "at": 1919,
+                "name": "fir-tuft-a",
+                "attempt": 1,
+                "ms": 1740
+              },
+              {
+                "type": "boot-state",
+                "at": 2168,
+                "state": "CORE_ASSET_LOADING",
+                "detail": "正在唤醒远处森林"
+              },
+              {
+                "type": "texture-ready",
+                "at": 1998,
+                "name": "fir-full-photo",
+                "attempt": 1,
+                "ms": 274
+              },
+              {
+                "type": "texture-ready",
+                "at": 2009,
+                "name": "fir-alt-a",
+                "attempt": 1,
+                "ms": 284
+              },
+              {
+                "type": "texture-ready",
+                "at": 2020,
+                "name": "fir-alt-b",
+                "attempt": 1,
+                "ms": 296
+              },
+              {
+                "type": "boot-state",
+                "at": 2204,
+                "state": "SHADER_PREPARING",
+                "detail": "正在编译第一束灯光"
+              },
+              {
+                "type": "shader-compiled",
+                "at": 2080,
+                "group": "core-scene",
+                "ms": 160,
+                "programs": 36
+              },
+              {
+                "type": "textures-warmed",
+                "at": 2124,
+                "group": "core-scene",
+                "count": 35,
+                "ms": 43
+              },
+              {
+                "type": "boot-state",
+                "at": 2308,
+                "state": "RENDER_VALIDATING",
+                "detail": "正在检查树冠与森林"
+              },
+              {
+                "type": "first-frame",
+                "at": 2704,
+                "drawCalls": 85,
+                "triangles": 356844,
+                "textures": 37,
+                "programs": 72
+              },
+              {
+                "type": "boot-state",
+                "at": 2889,
+                "state": "READY_3D",
+                "detail": "主树冠、森林与首帧均已验证"
+              },
+              {
+                "type": "long-frame",
+                "at": 2733,
+                "ms": 604
+              },
+              {
+                "type": "context-lost",
+                "at": 2793
+              },
+              {
+                "type": "context-restored",
+                "at": 3301
+              },
+              {
+                "type": "context-restore-render",
+                "at": 3416,
+                "textures": 2,
+                "treeReady": "promise"
+              },
+              {
+                "type": "textures-warmed",
+                "at": 4384,
+                "group": "ribbon-deferred",
+                "count": 26,
+                "ms": 70
+              },
+              {
+                "type": "ribbon-precompiled",
+                "at": 4384,
+                "ms": 74,
+                "programs": 49
+              }
+            ]
+          },
+          "boot": "READY_3D",
+          "loading": false,
+          "fallback": false
+        }
+      }
+    },
+    {
+      "name": "one photo fails: gift boots and records the failed asset",
+      "pass": true,
+      "detail": {
+        "loaded": 11,
+        "photos": 12,
+        "errors": [
+          "photo 1 failed to decode"
+        ],
+        "health": {
+          "firstFrameAt": 2667,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 1,
+          "events": [
+            {
+              "type": "boot-state",
+              "at": 1976,
+              "state": "CORE_ASSET_LOADING",
+              "detail": "正在展开树冠"
+            },
+            {
+              "type": "texture-ready",
+              "at": 1862,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 1685
+            },
+            {
+              "type": "texture-ready",
+              "at": 1879,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 1702
+            },
+            {
+              "type": "boot-state",
+              "at": 2124,
+              "state": "CORE_ASSET_LOADING",
+              "detail": "正在唤醒远处森林"
+            },
+            {
+              "type": "photo-error",
+              "at": 1952,
+              "index": 0,
+              "source": "ribbon-thumb"
+            },
+            {
+              "type": "texture-ready",
+              "at": 1964,
+              "name": "fir-full-photo",
+              "attempt": 1,
+              "ms": 271
+            },
+            {
+              "type": "texture-ready",
+              "at": 1974,
+              "name": "fir-alt-a",
+              "attempt": 1,
+              "ms": 281
+            },
+            {
+              "type": "texture-ready",
+              "at": 1985,
+              "name": "fir-alt-b",
+              "attempt": 1,
+              "ms": 292
+            },
+            {
+              "type": "boot-state",
+              "at": 2169,
+              "state": "SHADER_PREPARING",
+              "detail": "正在编译第一束灯光"
+            },
+            {
+              "type": "shader-compiled",
+              "at": 2021,
+              "group": "core-scene",
+              "ms": 142,
+              "programs": 36
+            },
+            {
+              "type": "textures-warmed",
+              "at": 2062,
+              "group": "core-scene",
+              "count": 35,
+              "ms": 40
+            },
+            {
+              "type": "boot-state",
+              "at": 2246,
+              "state": "RENDER_VALIDATING",
+              "detail": "正在检查树冠与森林"
+            },
+            {
+              "type": "first-frame",
+              "at": 2667,
+              "drawCalls": 85,
+              "triangles": 356844,
+              "textures": 37,
+              "programs": 72
+            },
+            {
+              "type": "boot-state",
+              "at": 2851,
+              "state": "READY_3D",
+              "detail": "主树冠、森林与首帧均已验证"
+            },
+            {
+              "type": "long-frame",
+              "at": 2696,
+              "ms": 628
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "shots": [
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/main-js-404.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/main-js-parse-error.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/main-js-timeout.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/all-forest-textures-fail.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/shader-failure.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/webgl-unavailable.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/context-loss.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/faults/one-photo-fails.png"
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  }
+}

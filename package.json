@@ -1,24 +1,23 @@
 {
   "name": "evergreen-nocturne",
   "private": true,
-  "version": "8.0.0",
+  "version": "9.0.0",
   "type": "module",
-  "description": "Evergreen Nocturne V8 - real-phone resilience, warm bulb lighting, refined cabin and a private Christmas letter.",
+  "description": "Evergreen Nocturne V9 - real-device resilience, an independent lite gift, honest performance metrics and a reproducible delivery.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",
-    "build:standalone": "node tools/build-standalone-v8.mjs",
+    "build:standalone": "node tools/build-standalone-v9.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "single": "npm run build && npm run build:standalone",
-    "test": "node --test tests/unit/*.test.js",
-    "e2e:v6": "node tools/v6-audit.mjs",
-    "build:24": "node tools/build-24.mjs",
-    "preview:24": "vite preview --outDir dist24 --host 127.0.0.1 --port 4174",
-    "compare:v6": "node tools/make-compare.mjs",
-    "shots": "node tools/final-shots.mjs",
-    "e2e": "node tools/v4-audit.mjs",
-    "e2e:v29-legacy": "node tools/audit-tests.mjs",
-    "stability:v29-legacy": "node tools/stability-tests.mjs",
+    "test": "node tools/run-unit-tests.mjs",
+    "test:unit": "node tools/run-unit-tests.mjs",
+    "test:e2e": "node tools/v9-e2e.mjs",
+    "test:mobile": "node tools/v9-mobile-audit.mjs",
+    "test:faults": "node tools/v9-faults.mjs",
+    "verify:delivery": "node tools/verify-delivery.mjs",
+    "e2e:v8-legacy": "node tools/v8-release-audit.mjs",
+    "e2e:v6-legacy": "node tools/v6-audit.mjs",
     "e2e:v3-legacy": "node tools/v3-audit.mjs"
   },
   "dependencies": {
@@ -30,4 +29,3 @@
     "vite": "^7.0.0"
   }
 }
-

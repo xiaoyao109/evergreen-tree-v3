@@ -1054,7 +1054,7 @@ function createForestBackdrop({ mobile = false } = {}) {
   };
 }
 
-export function createV5Environment({ sampleHeight = () => 0, mobile = false } = {}) {
+export function createV5Environment({ sampleHeight = () => 0, mobile = false, assets = null } = {}) {
   const group = new THREE.Group();
   group.name = 'v5-environment';
 
@@ -1064,21 +1064,72 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
   // ---- 远景与中景：真实冷杉照片剪影 -------------------------------------
   // 程序化锥体在夜里会露出整齐的齿状边缘，改成带透明通道的完整冷杉照片。
   // 每棵树用两片交叉平面，既有体积又只占一个 draw call。
-  const photoTree = new THREE.TextureLoader().load(new URL('../assets/v5/fir-full-photo.png', import.meta.url).href);
-  photoTree.colorSpace = THREE.SRGBColorSpace;
-  photoTree.anisotropy = 8;
-  photoTree.minFilter = THREE.LinearMipmapLinearFilter;
-  const photoTreeAltA = new THREE.TextureLoader().load(new URL('../assets/v5/fir-alt-a.png', import.meta.url).href);
-  const photoTreeAltB = new THREE.TextureLoader().load(new URL('../assets/v5/fir-alt-b.png', import.meta.url).href);
-  for (const texture of [photoTreeAltA, photoTreeAltB]) {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
-    texture.minFilter = THREE.LinearMipmapLinearFilter;
-  }
+  // V9: these three textures are critical scene assets, not decorative
+  // afterthoughts. They go through AssetManager so a slow/failed request has
+  // an explicit record, a local fallback and a state that diagnostics can
+  // prove. The procedural forest backdrop remains visible during the wait.
+  const fallbackFull = makeForestTexture({ width: 512, height: 256, treeCount: 40, seed: 87, color: '#314750', snow: '#9fb7b8', minHeight: 0.55, maxHeight: 0.9, blur: 1.0 });
+  const fallbackA = makeForestTexture({ width: 512, height: 256, treeCount: 44, seed: 88, color: '#314750', snow: '#9fb7b8', minHeight: 0.55, maxHeight: 0.9, blur: 1.0 });
+  const fallbackB = makeForestTexture({ width: 512, height: 256, treeCount: 36, seed: 89, color: '#314750', snow: '#9fb7b8', minHeight: 0.55, maxHeight: 0.9, blur: 1.0 });
+  const forestTextures = { full: fallbackFull, a: fallbackA, b: fallbackB };
+  const forestStatus = {
+    full: { name: 'fir-full-photo', status: 'fallback', fallback: true },
+    a: { name: 'fir-alt-a', status: 'fallback', fallback: true },
+    b: { name: 'fir-alt-b', status: 'fallback', fallback: true },
+  };
+  const forestMeshes = { full: [], a: [], b: [] };
+  const forestSources = [
+    { slot: 'full', name: 'fir-full-photo', url: new URL('../assets/v5/fir-full-photo.png', import.meta.url).href, fallback: fallbackFull },
+    { slot: 'a', name: 'fir-alt-a', url: new URL('../assets/v5/fir-alt-a.png', import.meta.url).href, fallback: fallbackA },
+    { slot: 'b', name: 'fir-alt-b', url: new URL('../assets/v5/fir-alt-b.png', import.meta.url).href, fallback: fallbackB },
+  ];
+  const applyForestTexture = (slot, texture) => {
+    forestTextures[slot] = texture;
+    for (const mesh of forestMeshes[slot]) {
+      if (!mesh.material) continue;
+      mesh.material.map = texture;
+      mesh.material.needsUpdate = true;
+    }
+  };
+  const forestPromises = forestSources.map((source) => {
+    if (!assets?.loadTexture) {
+      // Direct world tests / static tools may create the environment without
+      // an AssetManager. The local fallback is still a real forest image.
+      return Promise.resolve(source.fallback);
+    }
+    return assets.loadTexture(source.name, source.url, {
+      fallback: source.fallback,
+      anisotropy: 8,
+      timeout: mobile ? 9000 : 7500,
+      retries: 1,
+    }).then((texture) => {
+      applyForestTexture(source.slot, texture || source.fallback);
+      forestStatus[source.slot] = {
+        name: source.name,
+        status: texture && texture !== source.fallback ? 'ready' : 'fallback',
+        fallback: texture === source.fallback,
+        width: texture?.image?.width || 0,
+        height: texture?.image?.height || 0,
+      };
+      return texture || source.fallback;
+    });
+  });
+  const addForest = (slot, mesh) => {
+    forestMeshes[slot].push(mesh);
+    group.add(mesh);
+    // Promise callbacks are asynchronous; this catches the case where the
+    // texture resolved before createPhotoForest returned.
+    if (forestTextures[slot] && mesh.material.map !== forestTextures[slot]) {
+      mesh.material.map = forestTextures[slot];
+      mesh.material.needsUpdate = true;
+    }
+    return mesh;
+  };
+  const forestReady = Promise.all(forestPromises).then(() => true);
 
-  group.add(createPhotoForest({
+  addForest('a', createPhotoForest({
     sampleHeight,
-    texture: photoTreeAltA,
+    texture: fallbackA,
     radius: 31,
     count: 24,
     minHeight: 7.6,
@@ -1087,9 +1138,9 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
     seed: 27,
     jitter: 4.5,
   }));
-  group.add(createPhotoForest({
+  addForest('a', createPhotoForest({
     sampleHeight,
-    texture: photoTreeAltA,
+    texture: fallbackA,
     radius: 46,
     count: 68,
     minHeight: 9.2,
@@ -1097,9 +1148,9 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
     color: '#69828c',
     seed: 41,
   }));
-  group.add(createPhotoForest({
+  addForest('b', createPhotoForest({
     sampleHeight,
-    texture: photoTreeAltB,
+    texture: fallbackB,
     radius: 47,
     count: 68,
     minHeight: 9.6,
@@ -1108,9 +1159,9 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
     seed: 47,
     jitter: 3.4,
   }));
-  group.add(createPhotoForest({
+  addForest('full', createPhotoForest({
     sampleHeight,
-    texture: photoTree,
+    texture: fallbackFull,
     radius: 58,
     count: 100,
     minHeight: 13,
@@ -1121,9 +1172,9 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
   }));
   // 最外圈是默认视角里面积最大的森林。V5 的 164 棵全用同一张树图，
   // 局部能看出同形重复；V6 拆成两张树图，仍保持密度，只多一个 draw call。
-  group.add(createPhotoForest({
+  addForest('a', createPhotoForest({
     sampleHeight,
-    texture: photoTreeAltA,
+    texture: fallbackA,
     radius: 58.5,
     count: 64,
     minHeight: 13.4,
@@ -1144,14 +1195,14 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
     { x: -25, z: -8, h: 9.6, seed: 18 },
     { x: 20, z: -6, h: 8.8, seed: 19 },
   ];
-  group.add(createMidgroundTrees({
+  addForest('a', createMidgroundTrees({
     sampleHeight,
-    texture: photoTreeAltA,
+    texture: fallbackA,
     specs: treeSpecs.slice(0, 5),
   }));
-  group.add(createMidgroundTrees({
+  addForest('b', createMidgroundTrees({
     sampleHeight,
-    texture: photoTreeAltB,
+    texture: fallbackB,
     specs: treeSpecs.slice(5),
   }));
 
@@ -1199,15 +1250,25 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
   return {
     group,
     cabin,
+    forestReady,
+    getForestStatus() {
+      return { ...forestStatus };
+    },
     getForestState() {
       const forests = [];
       group.traverse((object) => {
         if (!object.isMesh || !/forest|midground/.test(object.name)) return;
         const material = object.material;
+        const slot = object.name.includes('midground')
+          ? 'a'
+          : (forestMeshes.full.includes(object) ? 'full' : forestMeshes.b.includes(object) ? 'b' : 'a');
         forests.push({
           name: object.name,
+          slot,
           visible: object.visible,
           instances: object.count ?? 1,
+          textureStatus: forestStatus[slot]?.status || 'unknown',
+          textureFallback: Boolean(forestStatus[slot]?.fallback),
           texture: material?.map?.image
             ? {
               complete: material.map.image.complete ?? (material.map.isCanvasTexture ? true : null),
@@ -1258,9 +1319,7 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false } =
           }
         });
       }
-      photoTree.dispose();
-      photoTreeAltA.dispose();
-      photoTreeAltB.dispose();
+      for (const texture of new Set(Object.values(forestTextures))) texture?.dispose?.();
       for (const child of group.children) {
         if (child.isMesh) {
           child.geometry?.dispose();

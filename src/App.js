@@ -86,6 +86,10 @@ export class App {
     this.elapsed = 0;
     this.realElapsed = 0;
     this.fps = 60;
+    this.lastRawDelta = 0;
+    this.lastSimDelta = 0;
+    this.frameCount = 0;
+    this.visibleSince = performance.now();
     this.idleTime = 0;
     this.resizePending = true;
     this.hoverDirty = false;
@@ -149,6 +153,10 @@ export class App {
     }
     this.fallbackMode = true;
     this.bootMode = 'fallback';
+    // Invalidate any in-flight finishBoot / compile chain. A late compile must
+    // never flip a failed page back to ready or create a second renderer loop.
+    this.bootToken = (this.bootToken || 0) + 1;
+    this.ready = false;
     this.stopLoop();
     this.health.record('static-fallback', { error: String(error?.message || error || 'WebGL unavailable') });
     if (error) console.warn('[evergreen]', error);
@@ -156,12 +164,12 @@ export class App {
     this.ui = this.ui || new UI();
     this.ui.setLoading(0.12);
     this.ui.setLoadingDetail('正在准备一张可以打开的圣诞贺卡');
-    this.viewer = new PhotoViewer({
+    this.viewer = this.viewer || new PhotoViewer({
       onPrev: () => this.stepFocus(-1),
       onNext: () => this.stepFocus(1),
       onClose: () => this.closeFocus(),
     });
-    this.letter = new Letter({
+    this.letter = this.letter || new Letter({
       onClose: () => this.closeLetter(),
       onOpen: () => this.chimes?.click(),
     });
@@ -233,6 +241,39 @@ export class App {
       return;
     }
     this.startFallback(error);
+  }
+
+  /**
+   * Last-resort quality hand-off. This is deliberately a visible choice, not a
+   * silent redirect: the user keeps the current scene, music and place until
+   * they accept the lighter gift. A persistent low-FPS device can then use
+   * lite.html without downloading Three.js a second time.
+   */
+  offerLite(reason = '') {
+    if (this.liteOffered) return;
+    this.liteOffered = true;
+    this.health.record('compatibility-suggested', { reason });
+    this.ui?.showCompatibilityPrompt?.(reason, () => this.switchToLite(reason));
+  }
+
+  switchToLite(reason = '') {
+    try {
+      sessionStorage.setItem('evergreen-lite-handoff', JSON.stringify({
+        reason,
+        at: Date.now(),
+        track: this.music?.state?.currentTrack || this.music?.state?.desiredTrack || 'christmas',
+        unlocked: Boolean(this.music?.state?.unlocked),
+        eggOpen: this.egg?.act === 'open' || this.egg?.act === 'revealing',
+        photoIndex: Number.isInteger(this.focusIndex) ? this.focusIndex : -1,
+        photoOpen: Boolean(this.viewer?.open),
+        letterStage: this.letter?.stage || 'closed',
+        letterScroll: this.letter?.el?.paper?.scrollTop || 0,
+        quality: this.quality?.level || 3,
+      }));
+    } catch { /* private mode */ }
+    const target = new URL('./lite.html', window.location.href);
+    target.searchParams.set('from', 'auto');
+    window.location.href = target.href;
   }
 
   async init() {
@@ -337,10 +378,12 @@ export class App {
       forced: this.forcedQuality,
       onLevelChange: (level) => {
         this.post.setQuality(level);
+        this.stage.classList.toggle('is-direct', level >= 3);
         this.applySnowDensity(level);
         this.applyNeedleDensity(level);
         this.resizePending = true;
       },
+      onCompatibility: (reason) => this.offerLite(reason),
     });
     this.mobile = this.quality.mobile;
     this.quality.apply();
@@ -499,6 +542,7 @@ export class App {
       scheme: this.treeScheme,
       density: needleDensity,
       needleCount,
+      needleTiers: this.mobile ? 7 : 10,
       seed: 20261225,
       assets: this.assets,
     });
@@ -542,13 +586,17 @@ export class App {
     this.ground = createGround({ mobile: this.mobile });
     this.scene.add(this.ground.group);
 
-    this.winter = createWinterScene({ sampleHeight: this.ground.sampleHeight });
+    this.winter = createWinterScene({
+      sampleHeight: this.ground.sampleHeight,
+      low: this.initialLevel === 3,
+    });
     this.winter.setViewport(width, height);
     this.scene.add(this.winter.group);
 
     this.environmentV5 = createV5Environment({
       sampleHeight: this.ground.sampleHeight,
       mobile: this.mobile,
+      assets: this.assets,
     });
     this.scene.add(this.environmentV5.group);
 
@@ -586,8 +634,13 @@ export class App {
   applyNeedleDensity(level) {
     if (!this.tree) return;
     if (this.tree.scheme === 'v5') {
-      // 低画质只收最细的枝尖簇和积雪，枝叶体积与灯饰不动。
-      this.tree.setNeedleRatio(level === 3 ? 0.62 : level === 2 ? 0.84 : 1);
+      // The light tier keeps the visible spray count close to V8, but each
+      // spray uses seven tiers instead of ten. This preserves the full crown
+      // while cutting the needle triangle bill by roughly a third.
+      this.tree.setNeedleRatio(
+        level === 3 ? 0.78 : level === 2 ? 0.9 : 1,
+        level === 3 ? 0.62 : level === 2 ? 0.84 : 1,
+      );
       return;
     }
     if (this.tree.scheme === 'v4') {
@@ -755,14 +808,34 @@ export class App {
       if (this.destroyed) return;
       this.rafId = requestAnimationFrame(tick);
       const now = performance.now();
-      const real = Math.min((now - this.lastFrame) / 1000, 0.05);
+      // Two clocks, deliberately:
+      //   rawDelta        = wall-clock interval. FPS / percentiles / quality
+      //                     decisions must see the truth, including a 5 FPS
+      //                     phone. Never clamp this one.
+      //   simulationDelta = clamped interval for stable animation after a
+      //                     background tab, a lock screen or a long shader
+      //                     compile. A 12 s resume must not teleport the scene.
+      const rawDelta = Math.max(0, (now - this.lastFrame) / 1000);
+      const simulationDelta = Math.min(rawDelta, 0.05);
       this.lastFrame = now;
-      this.realElapsed += real;
-      const dt = real * this.timeScale;
-      this.elapsed += dt;
+      this.lastRawDelta = rawDelta;
+      this.lastSimDelta = simulationDelta;
+      this.frameCount += 1;
+      if (rawDelta > 0.5) {
+        this.health.record('long-frame', { ms: Math.round(rawDelta * 1000) });
+      }
+      // A backgrounded tab produces one enormous delta when it resumes. It is
+      // a visibility event, not a rendering-speed sample; the quality monitor
+      // excludes it from its rolling distribution but keeps the event above.
+      const sampled = document.visibilityState === 'visible' && rawDelta < 1.5;
+      if (sampled) {
+        this.realElapsed += rawDelta;
+        this.fps = this.fps * 0.9 + (1 / Math.max(rawDelta, 0.001)) * 0.1;
+      }
+      const dt = simulationDelta * this.timeScale;
+      if (sampled) this.elapsed += dt;
       shared.time.value = this.elapsed;
-      this.fps = this.fps * 0.9 + (1 / Math.max(real, 0.001)) * 0.1;
-      this.renderTick(dt, real);
+      this.renderTick(dt, sampled ? rawDelta : 0);
     };
     this.rafId = requestAnimationFrame(tick);
   }
@@ -788,7 +861,7 @@ export class App {
     this.post.render(real);
     this.captureInfo();
 
-    if (this.ready && this.adaptive && !this.egg.busy && this.timeScale > 0) {
+    if (this.ready && this.adaptive && this.timeScale > 0) {
       this.quality.tick(real);
     }
   }
@@ -1219,25 +1292,60 @@ export class App {
   }
 
   async finishBoot(compilePromise = Promise.resolve(null)) {
+    const token = (this.bootToken || 0) + 1;
+    this.bootToken = token;
+    this.boot.transition('CORE_ASSET_LOADING', '正在展开树冠');
     // 关键路径：核心叶片纹理有结果（成功或回退） -> 首屏 Shader 编译有结果
-    // （完成或超时） -> 主场景至少真正绘制过一帧。照片缩略图不在关键路径里。
+    // （完成、超时或明确失败） -> 主场景至少真正绘制过一帧。照片缩略图不在关键路径里。
     const treeReady = this.tree?.ready || this.tree?.texturePromise || Promise.resolve(true);
-    await this.boot.wait(treeReady, {
+    const treeResult = await this.boot.wait(treeReady, {
       timeout: this.mobile ? 6500 : 6000,
+      fallback: false,
       label: '正在展开树冠',
       weight: 0.34,
     });
-    await this.boot.wait(compilePromise, {
+    const treeWait = this.boot.lastWait;
+    if (token !== this.bootToken) return;
+
+    this.boot.transition('CORE_ASSET_LOADING', '正在唤醒远处森林');
+    const forestResult = await this.boot.wait(this.environmentV5?.forestReady || Promise.resolve(false), {
+      timeout: this.mobile ? 4500 : 3500,
+      fallback: false,
+      label: '正在唤醒远处森林',
+      weight: 0.08,
+    });
+    const forestWait = this.boot.lastWait;
+    if (token !== this.bootToken) return;
+
+    this.boot.transition('SHADER_PREPARING', '正在编译第一束灯光');
+    const compileResult = await this.boot.wait(compilePromise, {
       timeout: this.mobile ? 4200 : 6500,
+      fallback: false,
       label: '正在点亮灯饰',
       weight: 0.22,
     });
-    await this.boot.wait(this.waitForFirstFrame(), {
-      timeout: 3500,
+    const compileWait = this.boot.lastWait;
+    if (token !== this.bootToken) return;
+
+    this.boot.transition('RENDER_VALIDATING', '正在检查树冠与森林');
+    const frameResult = await this.boot.wait(this.waitForFirstFrame(3500), {
+      timeout: 4200,
+      fallback: false,
       label: '正在调整最后一束光',
       weight: 0.12,
     });
+    const frameWait = this.boot.lastWait;
+    if (token !== this.bootToken) return;
 
+    const validation = this.validateBootRender({ treeResult, treeWait, forestResult, forestWait, compileResult, compileWait, frameResult, frameWait });
+    if (!validation.ok) {
+      this.boot.transition('FAILED_RECOVERABLE', validation.reason);
+      this.health.record('boot-validation-failed', validation);
+      await this.startFallback(new Error(`首屏未通过渲染校验: ${validation.reason}`));
+      return;
+    }
+
+    this.boot.transition(validation.degraded ? 'READY_DEGRADED_3D' : 'READY_3D', validation.reason);
     this.boot.finish('圣诞夜准备好了');
     this.ready = true;
     this.ui.finishLoading();
@@ -1265,6 +1373,76 @@ export class App {
       this.cameraRig.radiusGoal = this.cameraRig.baseRadius;
       this.cameraRig.phiGoal = this.cameraRig.basePhi;
     }
+  }
+
+  validateBootRender({ treeResult, treeWait, forestResult, forestWait, compileResult, compileWait, frameResult, frameWait }) {
+    const info = this.lastInfo || {};
+    const gl = this.renderer?.getContext?.();
+    const view = this.renderer?.domElement;
+    const treeMeshes = [];
+    this.tree?.group?.traverse?.((child) => {
+      if (child.isMesh && child.geometry) treeMeshes.push(child);
+    });
+    const treeHasTexture = Boolean(
+      this.tree?.textureState?.a?.ready
+      || this.tree?.textureState?.b?.ready
+      || treeMeshes.some((mesh) => mesh.material?.map?.image),
+    );
+    const forest = this.environmentV5?.getForestState?.() || [];
+    const forestVisible = forest.some((item) => item.visible && item.materialVisible && item.texture);
+    const backdrop = forest.some((item) => /backdrop/.test(item.name) && item.visible && item.texture);
+    const hasFrame = Boolean(frameResult) && (info.drawCalls || 0) > 0 && (info.triangles || 0) > 2000;
+    const contextLost = Boolean(gl?.isContextLost?.() || this.contextLost);
+    const treeVisible = Boolean(this.tree?.group?.visible && treeMeshes.length > 0 && treeMeshes.some((mesh) => mesh.visible));
+    const reasons = [];
+    // A tree texture timeout is recoverable when the local fallback leaf maps
+    // are already on the materials. The old code removed the mask after the
+    // timeout anyway; V9 records it as degraded instead of pretending it was
+    // a successful original-texture load.
+    if ((treeWait?.timedOut || treeWait?.rejected) && !treeHasTexture) reasons.push('树冠纹理超时且没有兜底');
+    if (compileWait?.timedOut && !hasFrame) reasons.push('Shader 编译超时且没有可验证首帧');
+    if (compileWait?.rejected || compileResult === false) {
+      if (!hasFrame) reasons.push('Shader 编译失败且没有可验证首帧');
+    }
+    if (frameWait?.timedOut || !hasFrame) reasons.push('首帧没有可验证的绘制');
+    if (!treeVisible) reasons.push('主树冠对象不可见');
+    if (!treeHasTexture) reasons.push('树冠没有可用纹理');
+    if (contextLost) reasons.push('WebGL 上下文丢失');
+    if (!view || view.width < 2 || view.height < 2) reasons.push('画布尺寸无效');
+
+    // A missing forest is recoverable only when the procedural backdrop is
+    // actually in the scene. `visible=true` alone is never enough.
+    const forestOk = forestVisible || backdrop;
+    if (!forestOk) reasons.push('森林与森林兜底都不可见');
+    const degraded = Boolean(
+      !treeResult
+      || treeWait?.timedOut
+      || forestWait?.timedOut
+      || !forestResult
+      || compileWait?.timedOut
+      || compileResult === false
+      || !forestVisible,
+    );
+    return {
+      ok: reasons.length === 0,
+      degraded,
+      reason: reasons.length ? reasons.join('；') : (degraded ? '主场景已渲染，部分资源使用了兜底' : '主树冠、森林与首帧均已验证'),
+      checks: {
+        treeWait,
+        compileWait,
+        frameWait,
+        hasFrame,
+        drawCalls: info.drawCalls || 0,
+        triangles: info.triangles || 0,
+        treeVisible,
+        treeHasTexture,
+        forestVisible,
+        backdrop,
+        contextLost,
+        canvas: view ? [view.width, view.height] : null,
+        bootHistory: this.boot.history.slice(-8),
+      },
+    };
   }
 
   waitForFirstFrame(timeout = 3500) {
@@ -1298,6 +1476,7 @@ export class App {
    * 每完成一组都会让出一次事件循环，加载文案和进度仍能更新。
    */
   async compileBootShaders() {
+    let compileOk = true;
     if (!this.renderer?.compileAsync) return true;
     // 树冠纹理是异步解码的。如果先编译、后贴图，material.map 从无到有会
     // 改变 shader 的 USE_MAP 变体，第一帧又把整棵树重编一遍——这正是
@@ -1342,6 +1521,7 @@ export class App {
       // “遮罩刚消失”的瞬间。提前上传，每几张贴图让出一帧。
       await this.warmGroupTextures(this.scene, 'core-scene');
     } catch (error) {
+      compileOk = false;
       this.health.record('shader-compile-error', {
         group: 'core-scene',
         error: String(error?.message || error),
@@ -1372,7 +1552,7 @@ export class App {
         }
       });
     }
-    return true;
+    return compileOk;
   }
 
   async warmGroupTextures(object, groupName = '') {
@@ -1475,8 +1655,13 @@ export class App {
       ready: this.ready,
       mode: this.mode,
       act: this.act,
-      camera: this.camera ? this.camera.position.toArray().map((v) => Number(v.toFixed(2))) : null,
+      bootState: this.boot?.state || (this.fallbackMode ? 'READY_LITE' : 'BOOT'),
+      bootHistory: this.boot?.history?.slice(-12) || [],
       fps: Number(this.fps.toFixed(1)),
+      lastRawDelta: Number(this.lastRawDelta.toFixed(4)),
+      lastSimDelta: Number(this.lastSimDelta.toFixed(4)),
+      frameCount: this.frameCount,
+      camera: this.camera ? this.camera.position.toArray().map((v) => Number(v.toFixed(2))) : null,
       drawCalls: info.drawCalls ?? 0,
       triangles: info.triangles ?? 0,
       points: info.points ?? 0,
@@ -1502,12 +1687,20 @@ export class App {
         : null,
       qualityInfo: this.quality?.snapshot?.() ?? null,
       forest: this.environmentV5?.getForestState?.() ?? null,
+      forestStatus: this.environmentV5?.getForestStatus?.() ?? null,
+      compatibility: {
+        offered: Boolean(this.liteOffered),
+        suggested: Boolean(this.quality?.compatSuggested),
+        reason: this.quality?.lastAdvice || '',
+        lowSince: Number(this.quality?.lowSince?.toFixed?.(1) || 0),
+      },
       photos: this.photos?.length ?? 0,
       loaded: this.photoLoaded,
       photoAspects: this.photos?.map((photo) => Number(Number(photo.aspect).toFixed(3))) ?? [],
       visiblePhotos: this.ribbon?.visibleCount ?? 0,
       revealed: this.ribbon?.revealed ?? false,
-      needles: this.tree?.needleCount ?? 0,
+      needles: this.tree?.getInstanceStats?.().needles.visible ?? 0,
+      treeInstances: this.tree?.getInstanceStats?.() ?? null,
       treeScheme: this.tree?.scheme ?? '',
       halo: Boolean(this.haloMode),
       quality: this.quality?.level ?? 0,

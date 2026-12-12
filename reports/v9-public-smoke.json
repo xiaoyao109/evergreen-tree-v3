@@ -1,0 +1,478 @@
+{
+  "generatedAt": "2026-12-12T07:32:45.198Z",
+  "base": "https://xiaoyao109.github.io/evergreen-tree-v6/v9/",
+  "note": "Desktop Chromium with mobile UA and touch emulation; not a physical Honor/WeChat run.",
+  "runs": [
+    {
+      "name": "honor-chrome-ua",
+      "status": 200,
+      "domMs": 9335,
+      "readyMs": 21828,
+      "ready": true,
+      "state": {
+        "bootState": "READY_3D",
+        "errors": [],
+        "drawCalls": 129,
+        "triangles": 358172,
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "measuredFps": 148.5,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 5.8,
+          "frameMsP99": 34.2,
+          "longFrames": 1,
+          "severeFrames": 0,
+          "severeMs": 0,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "移动端轻几何 + 全分辨率画布",
+          "locked": false,
+          "manual": false,
+          "manualLevel": 3
+        },
+        "forest": [
+          {
+            "name": "v8-forest-backdrop-80",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v8-forest-backdrop-59",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-31",
+            "slot": "a",
+            "visible": true,
+            "instances": 24,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-46",
+            "slot": "a",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-47",
+            "slot": "b",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58",
+            "slot": "full",
+            "visible": true,
+            "instances": 100,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58.5",
+            "slot": "a",
+            "visible": true,
+            "instances": 64,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 5,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 4,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          }
+        ],
+        "photos": 12
+      },
+      "resources": [
+        {
+          "name": "main-D3_KRIO1.js",
+          "ms": 903,
+          "transfer": 228773
+        },
+        {
+          "name": "MusicManager-D576Ly1M.js",
+          "ms": 367,
+          "transfer": 10262
+        },
+        {
+          "name": "style-CVnIU3CH.css",
+          "ms": 627,
+          "transfer": 15230
+        },
+        {
+          "name": "loading-poster-mobile.webp",
+          "ms": 828,
+          "transfer": 214960
+        },
+        {
+          "name": "fir-tuft-a-B2KsQus-.png",
+          "ms": 1447,
+          "transfer": 785788
+        },
+        {
+          "name": "fir-tuft-b-DMk9cF_e.png",
+          "ms": 2096,
+          "transfer": 761335
+        },
+        {
+          "name": "fir-full-photo-BhxaaM87.png",
+          "ms": 3168,
+          "transfer": 472057
+        },
+        {
+          "name": "fir-alt-a-8jfooXSf.png",
+          "ms": 3179,
+          "transfer": 517182
+        },
+        {
+          "name": "fir-alt-b-CvEr_s4x.png",
+          "ms": 3729,
+          "transfer": 608659
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "wechat-ua",
+      "status": 200,
+      "domMs": 9265,
+      "readyMs": 16012,
+      "ready": true,
+      "state": {
+        "bootState": "READY_3D",
+        "errors": [],
+        "drawCalls": 129,
+        "triangles": 358172,
+        "quality": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "measuredFps": 173.6,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "frameMsP50": 5.6,
+          "frameMsP95": 6,
+          "frameMsP99": 8.4,
+          "longFrames": 0,
+          "severeFrames": 0,
+          "severeMs": 0,
+          "ignoredResumeSamples": 0,
+          "lowSince": 0,
+          "compatSuggested": false,
+          "compatibilityReason": "",
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "移动端轻几何 + 全分辨率画布",
+          "locked": false,
+          "manual": false,
+          "manualLevel": 3
+        },
+        "forest": [
+          {
+            "name": "v8-forest-backdrop-80",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v8-forest-backdrop-59",
+            "slot": "a",
+            "visible": true,
+            "instances": 1,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-31",
+            "slot": "a",
+            "visible": true,
+            "instances": 24,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-46",
+            "slot": "a",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-47",
+            "slot": "b",
+            "visible": true,
+            "instances": 68,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58",
+            "slot": "full",
+            "visible": true,
+            "instances": 100,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58.5",
+            "slot": "a",
+            "visible": true,
+            "instances": 64,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 5,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "slot": "a",
+            "visible": true,
+            "instances": 4,
+            "textureStatus": "ready",
+            "textureFallback": false,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          }
+        ],
+        "photos": 12
+      },
+      "resources": [
+        {
+          "name": "main-D3_KRIO1.js",
+          "ms": 1010,
+          "transfer": 228773
+        },
+        {
+          "name": "MusicManager-D576Ly1M.js",
+          "ms": 807,
+          "transfer": 10262
+        },
+        {
+          "name": "style-CVnIU3CH.css",
+          "ms": 604,
+          "transfer": 15230
+        },
+        {
+          "name": "loading-poster-mobile.webp",
+          "ms": 2516,
+          "transfer": 214960
+        },
+        {
+          "name": "fir-tuft-a-B2KsQus-.png",
+          "ms": 2432,
+          "transfer": 785788
+        },
+        {
+          "name": "fir-tuft-b-DMk9cF_e.png",
+          "ms": 3990,
+          "transfer": 761335
+        },
+        {
+          "name": "fir-full-photo-BhxaaM87.png",
+          "ms": 4376,
+          "transfer": 472057
+        },
+        {
+          "name": "fir-alt-a-8jfooXSf.png",
+          "ms": 5032,
+          "transfer": 517182
+        },
+        {
+          "name": "fir-alt-b-CvEr_s4x.png",
+          "ms": 5489,
+          "transfer": 608659
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "lite.html",
+      "status": 200,
+      "ms": 9094,
+      "info": {
+        "title": "长夜常青 · 轻量礼物",
+        "liteReady": true,
+        "diag": "EVERGREEN · NOCTURNE\n\n长夜常青\n\n一棵属于你的圣诞树\n\n轻触树顶的星\n\n✦\n点亮树顶的星\nMERRY CHRISTMAS · 2026\n进入完整体验\n诊断\n\nA LETTER FOR YOU\n\n致 亲爱的你\n\n这一封信，想在圣诞夜交给你\n\n✦\nE\n\n轻触火漆 · 拆开这封信\n\n合上信"
+      }
+    },
+    {
+      "name": "diag.html",
+      "status": 200,
+      "ms": 7651,
+      "info": {
+        "title": "长夜常青 V9 · 独立诊断",
+        "liteReady": null,
+        "revealed": null,
+        "diag": "EVERGREEN · NOCTURNE\n\n回到圣诞树\n独立诊断\n\n这个页面不依赖 Three.js 主程序。即使主画面打不开，也可以用它判断是连接、静态资源、JavaScript 还是 WebGL 的问题。\n\n连接与设备\n访问地址\nhttps://xiaoyao109.github.io/evergreen-tree-v6/v9/diag.html\n在线状态\n在线\n浏览器\nEdge\n微信环境\n否"
+      }
+    }
+  ]
+}

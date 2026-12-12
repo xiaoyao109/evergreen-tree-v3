@@ -256,6 +256,24 @@ body.is-booting .foot {
   color: rgba(217, 183, 118, 0.72);
 }
 
+.static-links {
+  margin: 8px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: rgba(244, 232, 212, 0.42);
+}
+
+.static-links a {
+  color: rgba(244, 232, 212, 0.64);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(217, 183, 118, 0.24);
+}
+
+.static-links a:hover,
+.static-links a:focus-visible {
+  color: rgba(255, 242, 211, 0.9);
+}
+
 /* 点星后：金色星尘、树冠呼吸、光带从树顶落下 */
 .fallback.is-card .static-star span {
   animation: static-star-breathe 2.8s ease-in-out infinite;

@@ -13,18 +13,19 @@
     />
     <meta
       name="description"
-      content="长夜常青 V8：一棵被暖金色彩灯真实照亮的圣诞树。点开树顶的星，十二张照片沿金色光流显形，最后留下一封只写给你的信。手机与微信中也能完整阅读。"
+      content="长夜常青 V9：一棵被暖金色彩灯真实照亮的圣诞树。点开树顶的星，十二张照片沿金色光流显形，最后留下一封只写给你的信。手机与微信中也能完整阅读。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="长夜常青 · 属于我们的圣诞夜" />
     <meta property="og:description" content="点开树顶的星，让这个圣诞夜被魔法唤醒。有一封信，想在今夜交给你。" />
-    <meta property="og:image" content="https://xiaoyao109.github.io/evergreen-tree-v6/v8/loading-poster.webp" />
+    <meta property="og:image" content="https://xiaoyao109.github.io/evergreen-tree-v6/v9/loading-poster.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>长夜常青 V8 · Evergreen Nocturne</title>
+    <title>长夜常青 V9 · Evergreen Nocturne</title>
   </head>
   <body class="is-booting">
     <main id="stage" class="stage" aria-label="长夜常青 3D 圣诞树">
       <canvas id="scene" aria-label="可交互的三维圣诞树"></canvas>
+      <div class="direct-vignette" aria-hidden="true"></div>
       <div class="screen-grain" aria-hidden="true"></div>
       <div class="focus-veil" id="focus-veil" aria-hidden="true"></div>
       <div class="focus-warm" aria-hidden="true"></div>
@@ -180,6 +181,8 @@
           <p class="loading-stall">
             如果画面迟迟没有出现，<a href="./">重新打开</a>
             <span>·</span>
+            <a href="./lite.html">打开轻量版</a>
+            <span>·</span>
             <a href="?diag=1">查看诊断</a>
           </p>
         </div>
@@ -207,6 +210,29 @@
         </div>
       </noscript>
     </main>
+    <script>
+      // If the main module itself cannot be downloaded/parsed, the photo
+      // poster and a complete lite gift must still be reachable. This inline
+      // script has no Three.js dependency and is intentionally tiny.
+      window.__EVERGREEN_MAIN_LOADED__ = false;
+      window.setTimeout(function () {
+        if (window.__EVERGREEN_MAIN_LOADED__) return;
+        var fallback = document.getElementById('fallback');
+        var loading = document.getElementById('loading');
+        if (!fallback || fallback.classList.contains('is-card')) return;
+        if (loading) loading.classList.add('is-done');
+        fallback.hidden = false;
+        fallback.classList.add('is-card');
+        fallback.innerHTML = '<div class="fallback-inner">'
+          + '<p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>'
+          + '<h1>长夜常青</h1>'
+          + '<p>主场景暂时没有抵达这台设备。<br>礼物还有一份更轻、同样完整的版本。</p>'
+          + '<p class="fallback-actions"><a class="static-link" href="./lite.html">打开轻量版礼物</a>'
+          + '<a class="static-link" href="./">重新打开</a>'
+          + '<a class="static-link" href="./diag.html">查看诊断</a></p>'
+          + '</div>';
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

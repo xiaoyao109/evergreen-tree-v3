@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04121a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2304121a'/%3E%3Cpath d='M32 7 L38.5 25.5 L57 32 L38.5 38.5 L32 57 L25.5 38.5 L7 32 L25.5 25.5 Z' fill='%23d9b776'/%3E%3C/svg%3E" />
+    <meta name="description" content="长夜常青 · 轻量礼物。点开树顶的星，让十二张照片沿金色光流显形，再打开一封只写给你的信。" />
+    <title>长夜常青 · 轻量礼物</title>
+  </head>
+  <body class="lite-body">
+    <main id="stage" class="stage lite-stage">
+      <div class="lite-scene" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcset="./lite-scene-mobile.webp" />
+          <img src="./lite-scene-wide.webp" alt="" decoding="async" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="lite-warm" aria-hidden="true"></div>
+      <div class="lite-veil" aria-hidden="true"></div>
+      <canvas class="lite-snow" id="lite-snow" aria-hidden="true"></canvas>
+      <canvas class="lite-magic" id="lite-magic" aria-hidden="true"></canvas>
+
+      <header class="lite-masthead" id="lite-masthead">
+        <p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>
+        <h1>长夜常青</h1>
+        <p class="lite-lede">一棵属于你的圣诞树</p>
+      </header>
+
+      <p class="lite-hint" id="lite-hint">轻触树顶的星</p>
+
+      <button class="lite-star" id="lite-star" type="button" aria-label="点亮树顶的星">
+        <span class="lite-star-core" aria-hidden="true">✦</span>
+        <span class="lite-star-label">点亮树顶的星</span>
+      </button>
+
+      <section class="lite-reveal" id="lite-reveal" aria-hidden="true">
+        <p class="lite-reveal-kicker">这些微光，都是与你有关的夜晚</p>
+        <div class="lite-ribbon" id="lite-ribbon" tabindex="0" aria-label="十二张回忆照片"></div>
+        <div class="lite-actions">
+          <button id="lite-letter-open" type="button" hidden>还有一封信</button>
+          <button id="lite-sound" type="button" aria-pressed="false">开启声音</button>
+        </div>
+        <p class="lite-note" id="lite-note"></p>
+      </section>
+
+      <footer class="lite-foot">
+        <span>MERRY CHRISTMAS &middot; 2026</span>
+        <a href="./?quality=high" class="lite-full-link">进入完整体验</a>
+        <a href="./diag.html" class="lite-full-link">诊断</a>
+      </footer>
+
+      <button class="lite-sound-cue" id="lite-sound-cue" type="button" hidden>开启声音，聆听这个圣诞夜</button>
+
+      <section class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="viewer-title">
+        <div class="viewer-backdrop" aria-hidden="true"></div>
+        <div class="viewer-shell">
+          <div class="viewer-topline">
+            <p class="viewer-counter" id="viewer-counter">01 / 12</p>
+            <button class="viewer-close" id="viewer-close" type="button">回到照片丝带</button>
+          </div>
+          <figure class="viewer-figure" id="viewer-figure">
+            <div class="viewer-frame">
+              <img class="viewer-image" id="viewer-image" alt="" />
+            </div>
+          </figure>
+          <div class="viewer-caption" aria-live="polite">
+            <p class="viewer-index" id="viewer-index">01</p>
+            <h2 class="viewer-title" id="viewer-title"></h2>
+            <p class="viewer-meta" id="viewer-meta"></p>
+            <p class="viewer-note" id="viewer-note"></p>
+          </div>
+          <button class="viewer-nav viewer-prev" id="viewer-prev" type="button" aria-label="上一张照片">上一张</button>
+          <button class="viewer-nav viewer-next" id="viewer-next" type="button" aria-label="下一张照片">下一张</button>
+        </div>
+      </section>
+
+      <section class="letter" id="letter" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="letter-title">
+        <div class="letter-backdrop" aria-hidden="true"></div>
+        <div class="letter-stage">
+          <p class="letter-intro" id="letter-intro">有一封信，想在今夜交给你</p>
+          <div class="letter-envelope" id="letter-envelope" role="button" tabindex="0" aria-label="拆开这封信">
+            <div class="env-back" aria-hidden="true"></div>
+            <div class="env-letter-peek" aria-hidden="true"><span></span></div>
+            <div class="env-front">
+              <p class="env-kicker" id="letter-env-kicker">A LETTER FOR YOU</p>
+              <p class="env-to">致 <span id="letter-env-name">亲爱的你</span></p>
+              <p class="env-note" id="letter-env-note">这一封信，想在圣诞夜交给你</p>
+              <span class="env-flourish" aria-hidden="true">✦</span>
+            </div>
+            <div class="env-flap" aria-hidden="true"></div>
+            <button class="env-seal" id="letter-seal" type="button" aria-label="按下火漆印章，打开信封">
+              <span class="seal-ring" aria-hidden="true"></span>
+              <span class="seal-mark" aria-hidden="true">E</span>
+            </button>
+            <p class="env-hint" id="letter-env-hint">轻触火漆 · 拆开这封信</p>
+          </div>
+          <article class="letter-paper" id="letter-paper" tabindex="-1">
+            <div class="letter-paper-texture" aria-hidden="true"></div>
+            <button class="letter-close" id="letter-close" type="button">合上信</button>
+            <div class="letter-paper-inner">
+              <header class="letter-head">
+                <p class="letter-kicker" id="letter-kicker"></p>
+                <h2 class="letter-title" id="letter-title"></h2>
+                <p class="letter-salutation" id="letter-salutation"></p>
+              </header>
+              <div class="letter-body" id="letter-body"></div>
+              <footer class="letter-foot">
+                <p class="letter-closing" id="letter-closing"></p>
+                <p class="letter-signature" id="letter-signature"></p>
+                <p class="letter-date" id="letter-date"></p>
+              </footer>
+            </div>
+            <span class="letter-paper-edge" aria-hidden="true"></span>
+          </article>
+        </div>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="/src/lite/main.js"></script>
+  </body>
+</html>

@@ -254,7 +254,7 @@ function mergeParts(parts) {
   return merged;
 }
 
-function makeBowGeometry(w, d, h, bowScale = 1) {
+function makeBowGeometry(w, d, h, bowScale = 1, low = false) {
   const s = Math.max(0.55, Math.min(1.05, Math.min(w, d) * 0.85 * bowScale));
   const parts = [];
 
@@ -269,11 +269,11 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
     const loop = new THREE.ExtrudeGeometry(shape, {
       depth: 0.036 * s,
       bevelEnabled: true,
-      bevelSegments: 2,
+      bevelSegments: low ? 1 : 2,
       steps: 1,
       bevelSize: 0.011 * s,
       bevelThickness: 0.011 * s,
-      curveSegments: 24,
+      curveSegments: low ? 10 : 24,
     });
     loop.rotateZ(side * 0.44);
     loop.rotateY(side * -0.34);
@@ -289,11 +289,11 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
     const innerLoop = new THREE.ExtrudeGeometry(innerShape, {
       depth: 0.03 * s,
       bevelEnabled: true,
-      bevelSegments: 2,
+      bevelSegments: low ? 1 : 2,
       steps: 1,
       bevelSize: 0.009 * s,
       bevelThickness: 0.009 * s,
-      curveSegments: 20,
+      curveSegments: low ? 8 : 20,
     });
     innerLoop.rotateZ(side * 0.78);
     innerLoop.rotateY(side * 0.14);
@@ -329,7 +329,7 @@ function makeBowGeometry(w, d, h, bowScale = 1) {
     parts.push(tail);
   }
 
-  const knot = new RoundedBoxGeometry(0.13 * s, 0.1 * s, 0.085 * s, 3, 0.028 * s);
+  const knot = new RoundedBoxGeometry(0.13 * s, 0.1 * s, 0.085 * s, low ? 2 : 3, 0.028 * s);
   knot.rotateY(0.2);
   knot.translate(0, h + 0.04 * s, 0.055 * s);
   parts.push(knot);
@@ -349,6 +349,7 @@ function makeGift({
   ribbon,
   bowScale = 1,
   shadowTexture,
+  low = false,
 }) {
   const gift = new THREE.Group();
   gift.position.set(x, baseY, z);
@@ -356,11 +357,11 @@ function makeGift({
 
   // 盒身和盒盖分别建模，再按同一种纸材合并，保留接缝又不增加 draw call。
   const bodyParts = [];
-  const bodyGeo = new RoundedBoxGeometry(w, h, d, 4, Math.min(0.055, h * 0.12));
+  const bodyGeo = new RoundedBoxGeometry(w, h, d, low ? 2 : 4, Math.min(0.055, h * 0.12));
   bodyGeo.translate(0, h * 0.5, 0);
   bodyParts.push(bodyGeo);
   const lidH = Math.max(0.07, h * 0.17);
-  const lidGeo = new RoundedBoxGeometry(w * 1.045, lidH, d * 1.045, 3, Math.min(0.035, lidH * 0.28));
+  const lidGeo = new RoundedBoxGeometry(w * 1.045, lidH, d * 1.045, low ? 2 : 3, Math.min(0.035, lidH * 0.28));
   lidGeo.translate(0, h - lidH * 0.5 + 0.004, 0);
   bodyParts.push(lidGeo);
   const bodyMesh = new THREE.Mesh(mergeParts(bodyParts), paper);
@@ -368,16 +369,16 @@ function makeGift({
 
   // 横向和纵向缎带都是带厚度的软带，而不是贴图线。
   const ribbonParts = [];
-  const bandH = new RoundedBoxGeometry(w * 1.015, h * 0.135, d * 1.015, 2, 0.018);
+  const bandH = new RoundedBoxGeometry(w * 1.015, h * 0.135, d * 1.015, low ? 1 : 2, 0.018);
   bandH.translate(0, h * 0.49, 0);
   ribbonParts.push(bandH);
-  const bandV = new RoundedBoxGeometry(w * 0.14, h * 1.012, d * 1.015, 2, 0.016);
+  const bandV = new RoundedBoxGeometry(w * 0.14, h * 1.012, d * 1.015, low ? 1 : 2, 0.016);
   bandV.translate(0, h * 0.5, 0);
   ribbonParts.push(bandV);
-  const topBand = new RoundedBoxGeometry(w * 1.02, 0.014, d * 0.14, 2, 0.006);
+  const topBand = new RoundedBoxGeometry(w * 1.02, 0.014, d * 0.14, low ? 1 : 2, 0.006);
   topBand.translate(0, h + 0.01, 0);
   ribbonParts.push(topBand);
-  ribbonParts.push(makeBowGeometry(w, d, h, bowScale));
+  ribbonParts.push(makeBowGeometry(w, d, h, bowScale, low));
   const ribbonMesh = new THREE.Mesh(mergeParts(ribbonParts), ribbon);
   gift.add(ribbonMesh);
 
@@ -433,7 +434,7 @@ function makeDriftGeometry(sx, sz, amp) {
   return geo;
 }
 
-export function createWinterScene({ sampleHeight = () => 0 } = {}) {
+export function createWinterScene({ sampleHeight = () => 0, low = false } = {}) {
   const group = new THREE.Group();
   group.name = 'winter-scenery';
   const shadowTexture = makeShadowTexture(256);
@@ -571,6 +572,7 @@ export function createWinterScene({ sampleHeight = () => 0 } = {}) {
       ...spec,
       baseY: sampleHeight(spec.x, spec.z) + (spec.baseY || 0) - 0.012,
       shadowTexture,
+      low,
     }));
   }
   // Boxes, lids and ribbon bands are static. Merge by paper/ribbon material

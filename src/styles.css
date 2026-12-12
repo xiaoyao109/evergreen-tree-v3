@@ -67,6 +67,28 @@ body {
   z-index: 2;
 }
 
+/* The direct mobile path bypasses the fullscreen grade pass, so the quiet
+   photographic vignette is painted once in CSS instead of every frame. */
+.direct-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 42%, rgba(3, 8, 11, 0.24) 74%, rgba(2, 6, 9, 0.6) 100%),
+    linear-gradient(to top, rgba(2, 7, 10, 0.3), transparent 28%);
+}
+
+#stage.is-direct .direct-vignette {
+  opacity: 1;
+}
+
+#stage.is-direct #scene {
+  filter: brightness(1.08) saturate(1.05);
+}
+
 /* A quiet photographic vignette for the single-photo view. It keeps the
    surrounding trees and the other cards from competing with the print, and
    softens the very close foliage without touching the photograph itself. */

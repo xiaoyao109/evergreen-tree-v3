@@ -366,7 +366,7 @@ export function createDecor(treeData, { mobile = false } = {}) {
   }
 
   // 3D 发光球：近景能看出灯泡的实体和暖色灯壳。
-  const bulbGeometry = new THREE.SphereGeometry(1, 8, 6);
+  const bulbGeometry = new THREE.SphereGeometry(1, mobile ? 6 : 8, mobile ? 4 : 6);
   const bulbMaterial = new THREE.MeshStandardMaterial({
     color: '#ffe0ad',
     emissive: '#ffb15c',

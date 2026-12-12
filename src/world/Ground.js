@@ -377,7 +377,7 @@ export function createGround({ mobile = false } = {}) {
   // drifts and the flat tree-base clearing while cutting another ~17k
   // triangles from the light tier. The broad shapes come from vertex height,
   // not from the tessellation density.
-  const segments = mobile ? 120 : 220;
+  const segments = mobile ? 96 : 220;
   const geometry = new THREE.PlaneGeometry(150, 150, segments, segments);
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position;

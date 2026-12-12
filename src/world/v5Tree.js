@@ -160,11 +160,10 @@ function addCluster(target, random, {
  * 几何沿 +Y 从 0 到 1，实例化时按枝条切线拉伸；针叶长短、角度、
  * 朝向都不同，近景不再是整片纹理卡片。
  */
-function makeNeedleSprayGeometry() {
+function makeNeedleSprayGeometry(tiers = 10) {
   const positions = [];
   const colors = [];
   const indices = [];
-  const tiers = 10;
   let vertex = 0;
   for (let tier = 0; tier < tiers; tier += 1) {
     const v = (tier + 0.5) / tiers;
@@ -629,7 +628,8 @@ export function buildV5Tree(options = {}) {
     const j = random.int(0, i);
     [needleSprays[i], needleSprays[j]] = [needleSprays[j], needleSprays[i]];
   }
-  const needleGeometry = makeNeedleSprayGeometry();
+  const needleTiers = clamp(Math.round(options.needleTiers ?? 10), 6, 10);
+  const needleGeometry = makeNeedleSprayGeometry(needleTiers);
   const needleMaterial = new THREE.MeshStandardMaterial({
     color: '#ffffff',
     vertexColors: true,
@@ -790,9 +790,24 @@ export function buildV5Tree(options = {}) {
     branchCount: branchSegments.length,
     cardCount: cards.length + fineCards.length,
     sprayCount: needleSprays.length,
+    getInstanceStats() {
+      return {
+        foliageCards: { visible: foliageA.count + foliageB.count, total: cardsA.length + cardsB.length },
+        fineCards: { visible: fineFoliageA.count + fineFoliageB.count, total: fineA.length + fineB.length },
+        skirtCards: { visible: skirtFoliageA.count + skirtFoliageB.count, total: skirtA.length + skirtB.length },
+        needles: { visible: needleMesh.count, total: needleSprays.length },
+        branches: { visible: branches.count, total: branchSegments.length },
+      };
+    },
     scheme: 'v5',
     ready,
     texturePromise: Promise.all([promiseA, promiseB]),
+    get textureState() {
+      return {
+        a: { ready: textureA !== fallbackA, fallback: textureA === fallbackA, width: textureA?.image?.width || 0 },
+        b: { ready: textureB !== fallbackB, fallback: textureB === fallbackB, width: textureB?.image?.width || 0 },
+      };
+    },
     getTextureSnapshot() {
       return [
         { name: 'fir-tuft-a', map: materialA.map, fallback: textureA === fallbackA },
@@ -805,25 +820,27 @@ export function buildV5Tree(options = {}) {
         complete: item.map?.image?.complete ?? null,
       }));
     },
-    setNeedleRatio(ratio) {
+    setNeedleRatio(ratio, bodyOverride = null) {
       const r = clamp(ratio, 0.55, 1);
       // The two large foliage meshes hold tens of thousands of tiny cards.
       // On the light tier, trimming them is far cheaper than blurring the
       // canvas: the outer silhouette stays because cards are distributed
       // evenly over the whole crown, not only at the tips.
-      const bodyRatio = r < 0.95 ? r : 1;
+      const bodyRatio = bodyOverride == null ? (r < 0.95 ? r : 1) : clamp(bodyOverride, 0.45, 1);
       foliageA.count = Math.max(4000, Math.floor(cardsA.length * bodyRatio));
       foliageB.count = Math.max(4000, Math.floor(cardsB.length * bodyRatio));
       // Needle sprays are a detail layer on top of the large foliage cards,
-      // not the silhouette itself. Keeping 62% of them on the light tier
-      // removes ~50k triangles without making the crown sparse; the cards,
-      // fine foliage and base skirts stay dense.
-      needleMesh.count = Math.max(200, Math.floor(needleSprays.length * Math.max(0.84, r * 0.96)));
+      // not the silhouette itself. On the light tier V8 only removed 16%,
+      // which left ~147k triangles of tiny needles on a 390px phone. The
+      // cards keep the silhouette; the spray layer can genuinely follow the
+      // requested ratio without making the crown thin.
+      needleMesh.count = Math.max(200, Math.floor(needleSprays.length * r));
       // Bare branch cylinders are almost completely covered by foliage at
       // normal viewing distance. Trim the least visible subset on light tier.
-      branches.count = Math.max(1200, Math.floor(branchSegments.length * Math.max(0.84, r)));
-      fineFoliageA.count = fineA.length;
-      fineFoliageB.count = fineB.length;
+      branches.count = Math.max(1200, Math.floor(branchSegments.length * (0.62 + 0.38 * r)));
+      const fineRatio = 0.6 + 0.4 * r;
+      fineFoliageA.count = Math.max(1800, Math.floor(fineA.length * fineRatio));
+      fineFoliageB.count = Math.max(1800, Math.floor(fineB.length * fineRatio));
       // The base is never trimmed below 92%: it is the layer that hides bare
       // branch ends, and costs only ~1k triangles.
       skirtFoliageA.count = Math.max(10, Math.floor(skirtA.length * Math.max(0.92, r)));

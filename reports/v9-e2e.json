@@ -1,0 +1,442 @@
+{
+  "generatedAt": "2026-12-12T07:02:06.407Z",
+  "note": "Playwright headless. Not a real-phone result.",
+  "checks": [
+    {
+      "name": "main: boot state is a verified 3D state",
+      "pass": true,
+      "detail": "READY_3D"
+    },
+    {
+      "name": "main: no page errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "appErrors": []
+      }
+    },
+    {
+      "name": "main: loading layer removed only after validation",
+      "pass": true,
+      "detail": {
+        "progress": 1,
+        "detail": "圣诞夜准备好了",
+        "visible": false
+      }
+    },
+    {
+      "name": "main: forest texture state is complete or explicit fallback",
+      "pass": true,
+      "detail": [
+        [
+          "v8-forest-backdrop-80",
+          "ready"
+        ],
+        [
+          "v8-forest-backdrop-59",
+          "ready"
+        ],
+        [
+          "v5-photo-forest-31",
+          "ready"
+        ],
+        [
+          "v5-photo-forest-46",
+          "ready"
+        ],
+        [
+          "v5-photo-forest-47",
+          "ready"
+        ],
+        [
+          "v5-photo-forest-58",
+          "ready"
+        ],
+        [
+          "v5-photo-forest-58.5",
+          "ready"
+        ],
+        [
+          "v5-photo-midground",
+          "ready"
+        ],
+        [
+          "v5-photo-midground",
+          "ready"
+        ]
+      ]
+    },
+    {
+      "name": "main: real frame metrics available",
+      "pass": true,
+      "detail": {
+        "level": 3,
+        "levelName": "light",
+        "dpr": 2,
+        "maxDpr": 2,
+        "minDpr": 1.5,
+        "css": {
+          "width": 390,
+          "height": 844
+        },
+        "buffer": {
+          "width": 780,
+          "height": 1688
+        },
+        "avgFps": 60,
+        "measuredFps": 60,
+        "fpsP50": 60,
+        "fpsP10": 60,
+        "frameMsP50": 5.5,
+        "frameMsP95": 6,
+        "frameMsP99": 17.8,
+        "longFrames": 1,
+        "severeFrames": 0,
+        "severeMs": 0,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "手动选择 low",
+        "locked": false,
+        "manual": true,
+        "manualLevel": 3
+      }
+    },
+    {
+      "name": "main: actual touch on the star opens the egg",
+      "pass": true,
+      "detail": {
+        "starPoint": {
+          "x": 221.5192154025643,
+          "y": 236.8405583011725
+        },
+        "act": "open"
+      }
+    },
+    {
+      "name": "main: a photo is visibly clickable after the magic",
+      "pass": true,
+      "detail": {
+        "x": 83.12447691312585,
+        "y": 484.8132853103343,
+        "visible": true,
+        "reveal": 0.9999999999687452,
+        "opacity": 0.9211862101043982,
+        "width": 0.74,
+        "height": 0.9249999999999999,
+        "index": 3
+      }
+    },
+    {
+      "name": "main: actual photo tap opens the real viewer",
+      "pass": true,
+      "detail": {
+        "focus": 3,
+        "open": true,
+        "title": "旧唱片",
+        "counter": "04 / 12"
+      }
+    },
+    {
+      "name": "main: all twelve unique photos can be browsed",
+      "pass": true,
+      "detail": {
+        "allTwelve": {
+          "photos": 12,
+          "loaded": 12,
+          "seen": 2
+        },
+        "seen": [
+          {
+            "index": 4,
+            "counter": "05 / 12",
+            "title": "雪夜电车"
+          },
+          {
+            "index": 5,
+            "counter": "06 / 12",
+            "title": "晚归的路"
+          },
+          {
+            "index": 6,
+            "counter": "07 / 12",
+            "title": "树下的礼物"
+          },
+          {
+            "index": 7,
+            "counter": "08 / 12",
+            "title": "炉边猫"
+          },
+          {
+            "index": 8,
+            "counter": "09 / 12",
+            "title": "厨房里的光"
+          },
+          {
+            "index": 9,
+            "counter": "10 / 12",
+            "title": "平安夜"
+          },
+          {
+            "index": 10,
+            "counter": "11 / 12",
+            "title": "平安夜桌"
+          },
+          {
+            "index": 11,
+            "counter": "12 / 12",
+            "title": "雪停之后"
+          },
+          {
+            "index": 0,
+            "counter": "01 / 12",
+            "title": "十二月的窗"
+          },
+          {
+            "index": 1,
+            "counter": "02 / 12",
+            "title": "第一场雪"
+          },
+          {
+            "index": 2,
+            "counter": "03 / 12",
+            "title": "热可可"
+          }
+        ]
+      }
+    },
+    {
+      "name": "main: letter entrance exists after reveal",
+      "pass": true
+    },
+    {
+      "name": "main: real click opens and reads the letter",
+      "pass": true,
+      "detail": {
+        "stage": "reading",
+        "title": "写在这个圣诞夜",
+        "paragraphs": 3,
+        "paper": {
+          "client": 826,
+          "scroll": 826
+        }
+      }
+    },
+    {
+      "name": "main: adaptive quality has actual measured FPS, not clamped estimates",
+      "pass": true,
+      "detail": {
+        "level": 3,
+        "levelName": "light",
+        "dpr": 2,
+        "maxDpr": 2,
+        "minDpr": 1.5,
+        "css": {
+          "width": 390,
+          "height": 844
+        },
+        "buffer": {
+          "width": 780,
+          "height": 1688
+        },
+        "avgFps": 78.6,
+        "measuredFps": 179.2,
+        "fpsP50": 125.7,
+        "fpsP10": 109.2,
+        "frameMsP50": 5.6,
+        "frameMsP95": 6.2,
+        "frameMsP99": 25.6,
+        "longFrames": 14,
+        "severeFrames": 8,
+        "severeMs": 4560,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "手动选择 low",
+        "locked": false,
+        "manual": true,
+        "manualLevel": 3
+      }
+    },
+    {
+      "name": "lite: page is independent and keeps the surprise",
+      "pass": true,
+      "detail": {
+        "photos": 12,
+        "revealed": false,
+        "letterHidden": true,
+        "scripts": [
+          "http://127.0.0.1:4173/assets/lite-R4uhmvPg.js"
+        ],
+        "mainLoaded": false
+      }
+    },
+    {
+      "name": "lite: no Three.js / main bundle request",
+      "pass": true,
+      "detail": [
+        "http://127.0.0.1:4173/assets/lite-R4uhmvPg.js"
+      ]
+    },
+    {
+      "name": "lite: star reveals twelve photos and the letter",
+      "pass": true,
+      "detail": {
+        "revealed": true,
+        "cards": 12,
+        "letterHidden": false,
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": true,
+          "loading": false,
+          "blocked": false,
+          "hidden": false,
+          "scene": "open",
+          "desiredTrack": "memory",
+          "currentTrack": "memory",
+          "volume": 1,
+          "error": null,
+          "contextState": "running",
+          "tracks": {
+            "christmas": {
+              "title": "长夜常青 · 圣诞夜",
+              "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
+              "volume": 0.62,
+              "loop": true,
+              "duration": 53
+            },
+            "memory": {
+              "title": "长夜常青 · 给你的回忆",
+              "src": "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+              "volume": 0.56,
+              "loop": true,
+              "duration": 52
+            }
+          },
+          "active": [
+            "memory"
+          ],
+          "currentTime": 2.2213333333333334
+        }
+      }
+    },
+    {
+      "name": "lite: memory BGM really starts",
+      "pass": true,
+      "detail": {
+        "enabled": true,
+        "unlocked": true,
+        "playing": true,
+        "loading": false,
+        "blocked": false,
+        "hidden": false,
+        "scene": "open",
+        "desiredTrack": "memory",
+        "currentTrack": "memory",
+        "volume": 1,
+        "error": null,
+        "contextState": "running",
+        "tracks": {
+          "christmas": {
+            "title": "长夜常青 · 圣诞夜",
+            "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
+            "volume": 0.62,
+            "loop": true,
+            "duration": 53
+          },
+          "memory": {
+            "title": "长夜常青 · 给你的回忆",
+            "src": "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+            "volume": 0.56,
+            "loop": true,
+            "duration": 52
+          }
+        },
+        "active": [
+          "memory"
+        ],
+        "currentTime": 2.2213333333333334
+      }
+    },
+    {
+      "name": "lite: photo viewer works",
+      "pass": true,
+      "detail": {
+        "open": true,
+        "title": "十二月的窗",
+        "counter": "01 / 12"
+      }
+    },
+    {
+      "name": "lite: letter reads end to end",
+      "pass": true,
+      "detail": {
+        "stage": "reading",
+        "paragraphs": 3,
+        "title": "写在这个圣诞夜"
+      }
+    },
+    {
+      "name": "lite: no runtime errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "fault: main JS 404 leaves a usable poster and lite link",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "hasLite": true,
+        "loadingDone": true
+      }
+    },
+    {
+      "name": "fault: lite is reachable after main JS failure",
+      "pass": true
+    },
+    {
+      "name": "fault: shader failure ends in a visible scene or explicit fallback",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "bootState": "READY_DEGRADED_3D",
+        "fallback": false,
+        "loading": false
+      }
+    },
+    {
+      "name": "desktop: high-quality scene is ready",
+      "pass": true,
+      "detail": {
+        "drawCalls": 144,
+        "triangles": 858999
+      }
+    }
+  ],
+  "shots": [
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/main-mobile-sealed.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/main-mobile-open.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/main-mobile-photo.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/main-mobile-letter-envelope.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/main-mobile-letter-reading.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/lite-mobile-sealed.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/lite-mobile-open.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/lite-mobile-photo.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/lite-mobile-letter.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/fault-main-js-404.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/fault-shader.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v9/e2e/desktop-high-sealed.png"
+  ],
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  }
+}

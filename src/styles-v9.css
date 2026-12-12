@@ -1,0 +1,125 @@
+/* V9: runtime honesty + hand-off UI. Kept in a small separate sheet so the
+   V8 visual system stays intact and the lite bundle does not inherit it. */
+.fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.static-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(217, 183, 118, 0.42);
+  border-radius: 999px;
+  color: rgba(244, 232, 212, 0.88);
+  background: rgba(4, 18, 26, 0.62);
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.static-link:first-child {
+  border-color: rgba(231, 194, 125, 0.7);
+  color: #fff1d8;
+}
+
+.compat-prompt {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: max(24px, 5vh);
+  width: min(430px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  padding: 18px 20px 16px;
+  border: 1px solid rgba(217, 183, 118, 0.32);
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(9, 29, 34, 0.96), rgba(4, 16, 22, 0.97));
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.compat-kicker {
+  margin: 0 0 7px;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.compat-copy {
+  margin: 0;
+  color: rgba(244, 232, 212, 0.78);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.compat-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.compat-actions button {
+  flex: 1;
+  min-height: 40px;
+  border: 1px solid rgba(217, 183, 118, 0.3);
+  border-radius: 999px;
+  color: rgba(244, 232, 212, 0.82);
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.compat-actions button[data-compat-accept] {
+  border-color: rgba(231, 194, 125, 0.62);
+  color: #f9e8c5;
+  background: rgba(35, 75, 68, 0.46);
+}
+
+@media (max-width: 560px) {
+  .compat-prompt {
+    bottom: max(72px, 9vh);
+    padding: 15px 16px 13px;
+  }
+  .compat-copy {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+/* 展开态只保留两件事：看照片、拆信。页脚与拖动提示退场，避免在
+   360px 宽度上压住“还有一封信”和“回到树下”。 */
+body[data-act="open"] .hint,
+body[data-act="revealing"] .hint,
+body[data-act="open"] .foot,
+body[data-act="revealing"] .foot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-act="open"] .egg-actions {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+body[data-act="open"] .egg-actions .letter-open {
+  flex: 0 0 auto;
+  max-width: none;
+  white-space: nowrap;
+  text-align: left;
+}
+
+body[data-act="open"] .egg-actions .egg-close {
+  flex: 0 0 auto;
+}

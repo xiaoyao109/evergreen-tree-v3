@@ -132,6 +132,8 @@ export class PostFX {
 
     this.focus = 0;
     this.focusTarget = 0;
+    this.direct = false;
+    this.baseExposure = renderer.toneMappingExposure;
     this.composer.setSize(size.x, size.y);
     this.time = 0;
   }
@@ -163,9 +165,16 @@ export class PostFX {
   }
 
   setQuality(level) {
-    // 低画质不再保留一条完整的 Bloom 后期链：Bloom 的多次降采样和模糊
-    // 在低端移动 GPU 上比树冠本身更贵。低画质仍有灯点、加法光晕和调色，
-    // 只是把成本最高的全屏泛光关掉。
+    // V9: the light tier gets a genuinely direct render path. V8 merely
+    // disabled Bloom but still paid for RenderPass, a full-screen grade pass,
+    // the OutputPass and two composer targets every frame. The direct path
+    // keeps the art direction through emissive bulbs, additive halos and the
+    // CSS vignette/grain already present in the DOM.
+    this.direct = level >= 3;
+    // The composer's OutputPass applies tone mapping after the scene target;
+    // a direct render tone-maps once. Lift exposure slightly so the low tier
+    // keeps the same readable snow and warm window light as the composed path.
+    this.renderer.toneMappingExposure = this.direct ? this.baseExposure * 1.42 : this.baseExposure;
     this.bloomPass.enabled = level < 3;
     if (level <= 1) {
       this.bloomPass.strength = this.mobile ? 0.5 : 0.58;
@@ -187,6 +196,11 @@ export class PostFX {
 
   render(dt) {
     this.time += dt;
+    if (this.direct) {
+      this.renderer.setRenderTarget(null);
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
     this.gradePass.uniforms.uTime.value = this.time;
     this.composer.render(dt);
   }

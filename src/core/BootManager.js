@@ -12,6 +12,18 @@ export class BootManager {
     this.marks = marks;
     this.progress = 0;
     this.detail = '';
+    this.state = 'BOOT';
+    this.history = [];
+    this.lastWait = null;
+  }
+
+  transition(state, detail = '') {
+    this.state = state;
+    const event = { state, detail, at: Math.round(performance.now()) };
+    this.history.push(event);
+    if (this.history.length > 40) this.history.shift();
+    this.health?.record('boot-state', event);
+    return state;
   }
 
   mark(key) {
@@ -31,19 +43,30 @@ export class BootManager {
     const start = this.progress;
     this.set(start, label);
     let timer = 0;
+    let timedOut = false;
+    let rejected = false;
     const result = await Promise.race([
       Promise.resolve(promise).catch((error) => {
+        rejected = true;
         this.health?.record('boot-wait-error', { label, error: String(error?.message || error) });
         return fallback;
       }),
       new Promise((resolve) => {
         timer = setTimeout(() => {
+          timedOut = true;
           this.health?.record('boot-wait-timeout', { label, timeout });
           resolve(fallback);
         }, timeout);
       }),
     ]);
     clearTimeout(timer);
+    this.lastWait = {
+      label,
+      timedOut,
+      rejected,
+      value: result,
+      ok: result !== fallback || (fallback !== null && result === fallback),
+    };
     this.set(this.progress + weight, label);
     return result;
   }
