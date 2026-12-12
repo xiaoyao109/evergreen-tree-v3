@@ -44,6 +44,8 @@ const FRAG_PARS = /* glsl */ `
   uniform float uWarm;
   uniform float uWaveY;
   uniform float uWaveStrength;
+  uniform float uBulbWarm;
+  uniform float uTime;
   varying vec3 vTreePos;
 `;
 
@@ -52,7 +54,28 @@ const FRAG_GLOW = /* glsl */ `
     float warmHeight = smoothstep( 0.4, 3.0, vTreePos.y );
     float waveBand = exp( -pow( ( vTreePos.y - uWaveY ) / 0.52, 2.0 ) ) * uWaveStrength;
     totalEmissiveRadiance += diffuseColor.rgb * uWarm * 0.055 * warmHeight;
-    totalEmissiveRadiance += vec3( 1.0, 0.58, 0.22 ) * waveBand * 0.11;
+    // A small standing warmth keeps the green readable at night. It is tinted
+    // by the needle texture, not a flat yellow wash, and is deliberately
+    // weaker than the local bulb pools below.
+    totalEmissiveRadiance += diffuseColor.rgb * warmHeight * 0.024;
+    totalEmissiveRadiance += vec3( 1.0, 0.58, 0.22 ) * waveBand * 0.12;
+
+    // Local bulb influence. The tree is a cone; bulbs sit on its outer envelope.
+    // A narrow radial falloff plus a slow diagonal band keeps the warmth in
+    // patches around the strings instead of washing the whole crown yellow.
+    float h = clamp( vTreePos.y, 0.0, 7.4 );
+    float radial = length( vTreePos.xz );
+    float t = clamp( ( h - 0.12 ) / 8.85, 0.0, 1.0 );
+    float surfaceR = 0.08 + ( 3.22 - 0.08 ) * ( 1.0 - pow( t, 1.18 ) );
+    float edge = 1.0 - smoothstep( 0.35, 1.65, abs( radial - surfaceR ) );
+    float angle = atan( vTreePos.z, vTreePos.x );
+    float band = 0.5 + 0.5 * sin( angle * 4.0 + h * 4.6 + 1.7 );
+    band = pow( band, 3.2 );
+    float heightFade = smoothstep( 0.25, 1.15, h ) * ( 1.0 - smoothstep( 6.5, 7.35, h ) );
+    float breathe = 0.9 + 0.1 * sin( uTime * 0.62 + h * 1.9 );
+    float localWarm = edge * band * heightFade * breathe * uBulbWarm;
+    totalEmissiveRadiance += vec3( 1.0, 0.62, 0.3 ) * localWarm * 0.07;
+    totalEmissiveRadiance += diffuseColor.rgb * localWarm * 0.036;
   }
 `;
 
@@ -88,11 +111,15 @@ function addCard(list, {
 function colorFor(t, random, inner = false) {
   const color = new THREE.Color();
   if (inner) {
-    color.setHSL(0.335 + random.range(-0.014, 0.016), 0.22, random.range(0.22, 0.38));
+    color.setHSL(0.335 + random.range(-0.014, 0.016), 0.3, random.range(0.16, 0.3));
   } else {
-    color.setHSL(0.335 + random.range(-0.02, 0.02), 0.2, random.range(0.62, 0.92));
-    if (t < 0.12) color.offsetHSL(0, 0, -0.06);
-    if (t > 0.72) color.offsetHSL(0, 0, (t - 0.72) * 0.13);
+    // Deep fir green, not pale sage. V7's very light tint turned cream under
+    // the warm bulbs, so the lower branches read as straw. A darker, slightly
+    // more saturated base keeps the tree green; the bulbs now paint gold only
+    // on the needle edges they actually reach.
+    color.setHSL(0.335 + random.range(-0.02, 0.02), 0.34, random.range(0.46, 0.76));
+    if (t < 0.12) color.offsetHSL(0, 0.02, -0.05);
+    if (t > 0.72) color.offsetHSL(0, 0, (t - 0.72) * 0.1);
   }
   return color;
 }
@@ -354,6 +381,59 @@ export function buildV5Tree(options = {}) {
     }
   }
 
+  // Mid-crown fill: the large whorl cards describe the silhouette, but after
+  // the phone tier trims needles the gaps between whorls read as a thin tree.
+  // These small tufts sit just inside the outer envelope, so they close the
+  // holes without widening the silhouette or adding another draw call.
+  const fillRandom = makeRandom(31415926);
+  for (let i = 0; i < 1800; i += 1) {
+    const t = fillRandom.range(0.06, 0.66);
+    const r = profileRadius(t);
+    const angle = fillRandom.range(0, TAU);
+    const radial = new THREE.Vector3(Math.sin(angle), 0, Math.cos(angle));
+    const tangent = radial.clone();
+    tangent.y = fillRandom.range(-0.28, -0.06);
+    tangent.normalize();
+    addCluster(fineCards, fillRandom, {
+      position: new THREE.Vector3(
+        radial.x * r * fillRandom.range(0.7, 0.98),
+        yAt(t) + fillRandom.range(-0.2, 0.16),
+        radial.z * r * fillRandom.range(0.7, 0.98),
+      ),
+      tangent,
+      scale: fillRandom.range(0.17, 0.28),
+      tint: colorFor(t, fillRandom, false).multiplyScalar(fillRandom.range(0.82, 0.98)),
+      seed: fillRandom.next(),
+    });
+  }
+
+  // Bottom skirt: the lowest whorls are the first place where a reduced
+  // instance count becomes visible as bare black branch tips. Keep a small,
+  // always-full layer of downward tufts here so the light tier still has a
+  // lush base instead of a row of spikes over the snow.
+  const skirtCards = [];
+  const skirtRandom = makeRandom(8675309);
+  for (let i = 0; i < 1200; i += 1) {
+    const t = skirtRandom.range(0.025, 0.24);
+    const r = profileRadius(t);
+    const angle = skirtRandom.range(0, TAU);
+    const radial = new THREE.Vector3(Math.sin(angle), 0, Math.cos(angle));
+    const tangent = radial.clone();
+    tangent.y = skirtRandom.range(-0.34, -0.08);
+    tangent.normalize();
+    addCluster(skirtCards, skirtRandom, {
+      position: new THREE.Vector3(
+        radial.x * r * skirtRandom.range(0.82, 1.06),
+        yAt(t) + skirtRandom.range(-0.18, 0.14),
+        radial.z * r * skirtRandom.range(0.82, 1.06),
+      ),
+      tangent,
+      scale: skirtRandom.range(0.25, 0.4),
+      tint: colorFor(t, skirtRandom, false).multiplyScalar(skirtRandom.range(0.86, 1.04)),
+      seed: skirtRandom.next(),
+    });
+  }
+
   // 内部体积：暗色小叶簇填实缝隙，外部轮廓交给三维针叶小枝。
   for (let i = 0; i < Math.round(900 * density); i += 1) {
     const t = random.range(0.02, 0.94);
@@ -477,6 +557,7 @@ export function buildV5Tree(options = {}) {
     uWarm: { value: 0 },
     uWaveY: { value: -20 },
     uWaveStrength: { value: 0 },
+    uBulbWarm: { value: 1 },
   };
 
   function makeMaterial(map, key) {
@@ -596,16 +677,28 @@ export function buildV5Tree(options = {}) {
     return mesh;
   }
 
+  // 低画质会截断实例数量。先把卡片打散，截断后才是整棵树均匀变稀，
+  // 而不是从下往上成片消失，导致树冠内部露出黑色树芯。
+  for (const list of [cards, fineCards]) {
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = random.int(0, i);
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+  }
   const cardsA = cards.filter((_, i) => i % 2 === 0);
   const cardsB = cards.filter((_, i) => i % 2 === 1);
   const fineA = fineCards.filter((_, i) => i % 2 === 0);
   const fineB = fineCards.filter((_, i) => i % 2 === 1);
+  const skirtA = skirtCards.filter((_, i) => i % 2 === 0);
+  const skirtB = skirtCards.filter((_, i) => i % 2 === 1);
 
   const foliageA = makeInstanced(cardsA, 'v5-foliage-a', materialA);
   const foliageB = makeInstanced(cardsB, 'v5-foliage-b', materialB);
   const fineFoliageA = makeInstanced(fineA, 'v5-fine-a', materialA);
   const fineFoliageB = makeInstanced(fineB, 'v5-fine-b', materialB);
-  group.add(foliageA, foliageB, fineFoliageA, fineFoliageB);
+  const skirtFoliageA = makeInstanced(skirtA, 'v5-skirt-a', materialA);
+  const skirtFoliageB = makeInstanced(skirtB, 'v5-skirt-b', materialB);
+  group.add(foliageA, foliageB, fineFoliageA, fineFoliageB, skirtFoliageA, skirtFoliageB);
 
   // 枝条：实例化圆柱，保证侧面和近景能看到真实木质分叉。
   const branchGeometry = new THREE.CylinderGeometry(1, 1, 1, 5, 1, true);
@@ -633,12 +726,12 @@ export function buildV5Tree(options = {}) {
   }
   const coreGeometry = new THREE.LatheGeometry(profile, 18);
   const coreMaterial = new THREE.MeshStandardMaterial({
-    color: '#10261a',
-    roughness: 0.98,
+    color: '#1d3824',
+    roughness: 0.96,
     metalness: 0,
     side: THREE.DoubleSide,
-    emissive: '#06160d',
-    emissiveIntensity: 0.36,
+    emissive: '#102b1a',
+    emissiveIntensity: 0.55,
   });
   const core = new THREE.Mesh(coreGeometry, coreMaterial);
   core.name = 'v5-core';
@@ -714,9 +807,27 @@ export function buildV5Tree(options = {}) {
     },
     setNeedleRatio(ratio) {
       const r = clamp(ratio, 0.55, 1);
-      needleMesh.count = Math.max(200, Math.floor(needleSprays.length * r));
-      fineFoliageA.count = Math.max(10, Math.floor(fineA.length * r));
-      fineFoliageB.count = Math.max(10, Math.floor(fineB.length * r));
+      // The two large foliage meshes hold tens of thousands of tiny cards.
+      // On the light tier, trimming them is far cheaper than blurring the
+      // canvas: the outer silhouette stays because cards are distributed
+      // evenly over the whole crown, not only at the tips.
+      const bodyRatio = r < 0.95 ? r : 1;
+      foliageA.count = Math.max(4000, Math.floor(cardsA.length * bodyRatio));
+      foliageB.count = Math.max(4000, Math.floor(cardsB.length * bodyRatio));
+      // Needle sprays are a detail layer on top of the large foliage cards,
+      // not the silhouette itself. Keeping 62% of them on the light tier
+      // removes ~50k triangles without making the crown sparse; the cards,
+      // fine foliage and base skirts stay dense.
+      needleMesh.count = Math.max(200, Math.floor(needleSprays.length * Math.max(0.84, r * 0.96)));
+      // Bare branch cylinders are almost completely covered by foliage at
+      // normal viewing distance. Trim the least visible subset on light tier.
+      branches.count = Math.max(1200, Math.floor(branchSegments.length * Math.max(0.84, r)));
+      fineFoliageA.count = fineA.length;
+      fineFoliageB.count = fineB.length;
+      // The base is never trimmed below 92%: it is the layer that hides bare
+      // branch ends, and costs only ~1k triangles.
+      skirtFoliageA.count = Math.max(10, Math.floor(skirtA.length * Math.max(0.92, r)));
+      skirtFoliageB.count = Math.max(10, Math.floor(skirtB.length * Math.max(0.92, r)));
       snowCaps.count = Math.min(snowCount, Math.max(12, Math.floor(snowCount * (0.55 + 0.45 * r))));
     },
     setWave(y = -20, strength = 0) {
@@ -726,11 +837,14 @@ export function buildV5Tree(options = {}) {
     setWarm(value) {
       uniforms.uWarm.value = clamp(value, 0, 1);
     },
+    setBulbWarm(value) {
+      uniforms.uBulbWarm.value = clamp(Number(value) || 0, 0, 1.6);
+    },
     update(time) {
       uniforms.uTime.value = time;
     },
     dispose() {
-      [foliageA, foliageB, fineFoliageA, fineFoliageB, branches, snowCaps].forEach((mesh) => mesh.geometry.dispose());
+      [foliageA, foliageB, fineFoliageA, fineFoliageB, skirtFoliageA, skirtFoliageB, branches, snowCaps].forEach((mesh) => mesh.geometry.dispose());
       needleGeometry.dispose();
       needleMaterial.dispose();
       materialA.dispose();
@@ -746,3 +860,5 @@ export function buildV5Tree(options = {}) {
     },
   };
 }
+
+

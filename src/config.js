@@ -1,5 +1,5 @@
 /**
- * 长夜常青 · V7 个性化配置
+ * 长夜常青 · V8 个性化配置
  * ------------------------------------------------------------
  * 换照片：把合照放进 src/assets/photos/，推荐用 tools/import-photos.mjs
  *         批量压缩、生成缩略图并去除 EXIF/GPS。
@@ -44,14 +44,18 @@ export const config = {
   // 隐藏的私人信件。enabled 改为 false 即可完全关闭入口。
   letter: {
     enabled: true,
-    hint: '还有一封信',
+    hint: '还有一封信，想交给你',
+    theme: 'ivory', // ivory | midnight | memoir
     kicker: 'A LETTER FOR YOU',
     title: '写在这个圣诞夜',
+    recipientName: '亲爱的你',
+    envelopeNote: '这一封信，想在圣诞夜交给你',
+    envelopeHint: '轻触火漆 · 拆开这封信',
     salutation: '给亲爱的你：',
     paragraphs: [
-      '谢谢你愿意和我一起，把普通的日子过成值得记住的夜晚。',
       '这一年里，我们一起看过雪，也一起等过灯亮。很多瞬间很小，小到当时没有拍照，却在后来反复想起。',
       '如果这棵树能替我说一句话，我想说的是：愿以后每一个冬天，我们都能这样坐在一起，慢慢看完一整个夜晚。',
+      '谢谢你愿意和我一起，把普通的日子过成值得记住的夜晚。',
     ],
     closing: '圣诞快乐。',
     signature: '一直站在你身边的人',
@@ -85,7 +89,8 @@ export const config = {
 
   performance: {
     maxPixelRatioDesktop: 1.75,
-    maxPixelRatioMobile: 1.5,
+    maxPixelRatioMobile: 2.0,
+    minPixelRatioMobile: 1.5,
     bloomScaleDesktop: 0.5,
     bloomScaleMobile: 0.34,
     targetFps: 55,

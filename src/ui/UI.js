@@ -110,6 +110,7 @@ export class UI {
     this.el.fallback.classList.add('is-card');
     this.el.fallback.innerHTML = `
       <img class="static-scene" src="${staticSrc}" alt="雪夜里的常青圣诞树" />
+      <div class="static-snow" aria-hidden="true"></div>
       <div class="static-veil" aria-hidden="true"></div>
       <div class="static-content">
         <p class="eyebrow">${config.eyebrow || 'EVERGREEN · NOCTURNE'}</p>

@@ -13,9 +13,14 @@
     />
     <meta
       name="description"
-      content="长夜常青 V7：一棵可以点亮的三维圣诞树。点击树顶的五角星，金色魔法沿树冠流淌，灯饰依次亮起，照片沿着酒红丝带逐张显形。移动端也有完整的树冠与温柔降级。"
+      content="长夜常青 V8：一棵被暖金色彩灯真实照亮的圣诞树。点开树顶的星，十二张照片沿金色光流显形，最后留下一封只写给你的信。手机与微信中也能完整阅读。"
     />
-    <title>长夜常青 · Evergreen Nocturne</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="长夜常青 · 属于我们的圣诞夜" />
+    <meta property="og:description" content="点开树顶的星，让这个圣诞夜被魔法唤醒。有一封信，想在今夜交给你。" />
+    <meta property="og:image" content="https://xiaoyao109.github.io/evergreen-tree-v6/v8/loading-poster.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>长夜常青 V8 · Evergreen Nocturne</title>
   </head>
   <body class="is-booting">
     <main id="stage" class="stage" aria-label="长夜常青 3D 圣诞树">
@@ -45,8 +50,10 @@
         <p class="egg-line" data-line="0"></p>
         <p class="egg-line" data-line="1"></p>
         <p class="egg-sign" data-line="2"></p>
-        <button class="letter-open" id="letter-open" type="button" hidden>还有一封信</button>
-        <button class="egg-close" id="egg-close" type="button">回到树下</button>
+        <div class="egg-actions">
+          <button class="letter-open" id="letter-open" type="button" hidden>还有一封信</button>
+          <button class="egg-close" id="egg-close" type="button">回到树下</button>
+        </div>
       </section>
 
       <div class="sound-cluster">
@@ -58,6 +65,19 @@
           <span class="sr-only">音乐音量</span>
           <input class="volume" id="volume" type="range" min="0" max="1" step="0.01" value="1" />
         </label>
+      </div>
+
+      <div class="settings">
+        <button class="settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-menu">
+          画质
+        </button>
+        <div class="settings-menu" id="settings-menu" hidden>
+          <p class="settings-title">观看模式</p>
+          <button type="button" data-quality="high"><b>高清</b><span>电影级光影与完整魔法</span></button>
+          <button type="button" data-quality="low"><b>流畅</b><span>保留树冠、森林与全部照片</span></button>
+          <button type="button" data-compat="1"><b>兼容贺卡</b><span>无法运行 3D 时的完整礼物</span></button>
+          <p class="settings-note">会记住你的选择。兼容贺卡会重新载入页面。</p>
+        </div>
       </div>
 
       <button class="sound-cue" id="sound-cue" type="button" hidden>
@@ -96,28 +116,72 @@
 
       <section class="letter" id="letter" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="letter-title">
         <div class="letter-backdrop" aria-hidden="true"></div>
-        <article class="letter-card">
-          <button class="letter-close" id="letter-close" type="button">合上信</button>
-          <p class="letter-kicker" id="letter-kicker"></p>
-          <h2 class="letter-title" id="letter-title"></h2>
-          <p class="letter-salutation" id="letter-salutation"></p>
-          <div class="letter-body" id="letter-body"></div>
-          <p class="letter-closing" id="letter-closing"></p>
-          <p class="letter-signature" id="letter-signature"></p>
-          <p class="letter-date" id="letter-date"></p>
-        </article>
+        <div class="letter-stage">
+          <p class="letter-intro" id="letter-intro">有一封信，想在今夜交给你</p>
+          <div class="letter-envelope" id="letter-envelope" role="button" tabindex="0" aria-label="拆开这封信">
+            <div class="env-back" aria-hidden="true"></div>
+            <div class="env-letter-peek" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="env-front">
+              <p class="env-kicker" id="letter-env-kicker">A LETTER FOR YOU</p>
+              <p class="env-to">致 <span id="letter-env-name">亲爱的你</span></p>
+              <p class="env-note" id="letter-env-note">这一封信，想在圣诞夜交给你</p>
+              <span class="env-flourish" aria-hidden="true">✦</span>
+            </div>
+            <div class="env-flap" aria-hidden="true"></div>
+            <button class="env-seal" id="letter-seal" type="button" aria-label="按下火漆印章，打开信封">
+              <span class="seal-ring" aria-hidden="true"></span>
+              <span class="seal-mark" aria-hidden="true">E</span>
+            </button>
+            <p class="env-hint" id="letter-env-hint">轻触火漆 · 拆开这封信</p>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" tabindex="-1">
+            <div class="letter-paper-texture" aria-hidden="true"></div>
+            <button class="letter-close" id="letter-close" type="button">合上信</button>
+            <div class="letter-paper-inner">
+              <header class="letter-head">
+                <p class="letter-kicker" id="letter-kicker"></p>
+                <h2 class="letter-title" id="letter-title"></h2>
+                <p class="letter-salutation" id="letter-salutation"></p>
+              </header>
+              <div class="letter-body" id="letter-body"></div>
+              <footer class="letter-foot">
+                <p class="letter-closing" id="letter-closing"></p>
+                <p class="letter-signature" id="letter-signature"></p>
+                <p class="letter-date" id="letter-date"></p>
+              </footer>
+            </div>
+            <span class="letter-paper-edge" aria-hidden="true"></span>
+          </article>
+        </div>
       </section>
 
       <div class="loading" id="loading" role="status" aria-live="polite">
         <div class="loading-scene" aria-hidden="true">
-          <img src="./loading-poster.webp" alt="" decoding="async" fetchpriority="high" />
+          <picture>
+            <source media="(max-height: 560px) and (orientation: landscape)" srcset="./loading-poster-landscape.webp" />
+            <source media="(max-width: 760px)" srcset="./loading-poster-mobile.webp" />
+            <img src="./loading-poster.webp" alt="" decoding="async" fetchpriority="high" />
+          </picture>
           <i class="loading-scene-veil"></i>
+        </div>
+        <div class="loading-brand">
+          <p class="loading-eyebrow">EVERGREEN &middot; NOCTURNE</p>
+          <h1>长夜常青</h1>
+          <p class="loading-sub">一棵属于你的圣诞树</p>
         </div>
         <div class="loading-content">
           <span class="loading-mark" aria-hidden="true">✦</span>
           <p class="loading-text">正在点亮圣诞树</p>
           <div class="loading-track" aria-hidden="true"><i id="loading-bar"></i></div>
           <p class="loading-detail" id="loading-detail">正在准备第一束灯光</p>
+          <p class="loading-stall">
+            如果画面迟迟没有出现，<a href="./">重新打开</a>
+            <span>·</span>
+            <a href="?diag=1">查看诊断</a>
+          </p>
         </div>
       </div>
 

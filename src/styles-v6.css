@@ -143,14 +143,31 @@
   position: fixed;
   inset: 0;
   z-index: 14;
-  opacity: 0;
+  visibility: hidden;
+  opacity: 1;
   pointer-events: none;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Never transition the dialog root itself. Some Android WebViews and
+     Chromium builds leave an opacity transition on an element that was
+     `inert` at 0 forever, producing an invisible photo layer. The fade lives
+     on the backdrop and shell instead. */
+  /* Close immediately. The old 0.55s visibility delay kept a photo floating
+     over the letter if the user tapped “还有一封信” right after closing. */
+  transition: visibility 0s;
 }
 
 .photo-viewer.is-open {
-  opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: visibility 0s;
+}
+
+.viewer-backdrop,
+.viewer-shell {
+  /* These layers stay fully opaque; opening/closing is handled by the root's
+     visibility. Do not reintroduce an opacity transition here: Chromium
+     WebViews can leave a transition applied to a previously inert subtree
+     stuck at its start value, which made the entire photo viewer invisible. */
+  opacity: 1;
 }
 
 .viewer-backdrop {
@@ -163,9 +180,9 @@
     radial-gradient(circle at 79% 24%, rgba(255, 200, 128, 0.24) 0 6px, transparent 13px),
     radial-gradient(circle at 88% 36%, rgba(255, 168, 88, 0.19) 0 4px, transparent 9px),
     radial-gradient(circle at 73% 82%, rgba(255, 208, 142, 0.18) 0 7px, transparent 14px),
-    radial-gradient(ellipse at 10% 70%, rgba(124, 72, 34, 0.38), transparent 42%),
-    radial-gradient(ellipse at 84% 28%, rgba(55, 82, 72, 0.24), transparent 42%),
-    rgba(2, 8, 11, 0.64);
+    radial-gradient(ellipse at 10% 70%, rgba(124, 72, 34, 0.22), transparent 42%),
+    radial-gradient(ellipse at 84% 28%, rgba(55, 82, 72, 0.18), transparent 42%),
+    rgba(2, 8, 11, 0.84);
   backdrop-filter: blur(9px) saturate(112%);
 }
 

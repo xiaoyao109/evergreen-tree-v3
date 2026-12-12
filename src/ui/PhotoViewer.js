@@ -85,6 +85,10 @@ export class PhotoViewer {
     if (firstOpen) {
       this.lastFocus = document.activeElement;
       this.el.root.inert = false;
+      // Force one style flush after removing inert. Without it, some
+      // Chromium/WebView builds keep the opacity transition pending at 0
+      // forever (a blank modal even though the DOM says it is open).
+      void this.el.root.offsetWidth;
       this.el.root.classList.add('is-open');
       this.el.root.setAttribute('aria-hidden', 'false');
       document.body.classList.add('is-viewing-photo');

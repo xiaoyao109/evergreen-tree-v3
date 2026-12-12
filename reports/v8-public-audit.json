@@ -1,0 +1,881 @@
+{
+  "url": "https://xiaoyao109.github.io/evergreen-tree-v6/v8/?quality=low&adaptive=0",
+  "generatedAt": "2026-12-12T04:14:41.755Z",
+  "note": "Headless Chromium against the public GitHub Pages URL; not a real Honor phone test.",
+  "results": [
+    {
+      "profile": "honor-chrome",
+      "elapsed": 12313,
+      "ready": true,
+      "errors": [],
+      "failed": [],
+      "title": "长夜常青 · Evergreen Nocturne",
+      "stats": {
+        "ready": true,
+        "mode": "idle",
+        "act": "sealed",
+        "camera": [
+          5.04,
+          10.65,
+          23.17
+        ],
+        "fps": 183.5,
+        "drawCalls": 131,
+        "triangles": 473964,
+        "points": 1856,
+        "lines": 128,
+        "geometries": 115,
+        "textures": 38,
+        "programs": 39,
+        "lights": {
+          "total": 13,
+          "point": 9
+        },
+        "dpr": 2,
+        "size": [
+          780,
+          1688
+        ],
+        "canvasCss": [
+          390,
+          844
+        ],
+        "qualityInfo": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false
+        },
+        "forest": [
+          {
+            "name": "v8-forest-backdrop-80",
+            "visible": true,
+            "instances": 1,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v8-forest-backdrop-59",
+            "visible": true,
+            "instances": 1,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-31",
+            "visible": true,
+            "instances": 24,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-46",
+            "visible": true,
+            "instances": 68,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-47",
+            "visible": true,
+            "instances": 68,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58",
+            "visible": true,
+            "instances": 100,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58.5",
+            "visible": true,
+            "instances": 64,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "visible": true,
+            "instances": 5,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "visible": true,
+            "instances": 4,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          }
+        ],
+        "photos": 12,
+        "loaded": 12,
+        "photoAspects": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1.5,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1
+        ],
+        "visiblePhotos": 0,
+        "revealed": false,
+        "needles": 0,
+        "treeScheme": "v5",
+        "halo": false,
+        "quality": 3,
+        "software": false,
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": false,
+          "loading": true,
+          "blocked": false,
+          "hidden": false,
+          "scene": "sealed",
+          "desiredTrack": "christmas",
+          "currentTrack": null,
+          "volume": 1,
+          "error": null
+        },
+        "musicContext": "running",
+        "bootPhases": {
+          "start": 6672,
+          "renderer": 6711,
+          "preWorld": 6711,
+          "world": 8894,
+          "quality": 8895,
+          "finishBoot": 8898,
+          "loop": 11791
+        },
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 3453,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 3467,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 5656,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "texture-ready",
+              "at": 3853,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 3453
+            },
+            {
+              "type": "texture-ready",
+              "at": 3867,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 3467
+            },
+            {
+              "type": "shader-compiled",
+              "at": 5278,
+              "group": "core-scene",
+              "ms": 1410,
+              "programs": 36
+            },
+            {
+              "type": "textures-warmed",
+              "at": 5347,
+              "group": "core-scene",
+              "count": 35,
+              "ms": 68
+            },
+            {
+              "type": "first-frame",
+              "at": 5656,
+              "drawCalls": 88,
+              "triangles": 471676,
+              "textures": 38,
+              "programs": 39
+            }
+          ]
+        },
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "loading": {
+          "progress": 1,
+          "detail": "圣诞夜准备好了",
+          "visible": false
+        },
+        "errors": [],
+        "heapMB": 71
+      },
+      "resources": [
+        {
+          "name": "assets/index-C2EwzWRu.js",
+          "duration": 720,
+          "transferSize": 234661,
+          "encodedBodySize": 234361
+        },
+        {
+          "name": "assets/style-B0P2i0ZC.css",
+          "duration": 398,
+          "transferSize": 12962,
+          "encodedBodySize": 12662
+        },
+        {
+          "name": "v8/loading-poster-mobile.webp",
+          "duration": 548,
+          "transferSize": 214960,
+          "encodedBodySize": 214660
+        },
+        {
+          "name": "assets/fir-tuft-a-B2KsQus-.png",
+          "duration": 849,
+          "transferSize": 785788,
+          "encodedBodySize": 785488
+        },
+        {
+          "name": "assets/fir-tuft-b-DMk9cF_e.png",
+          "duration": 1210,
+          "transferSize": 761335,
+          "encodedBodySize": 761035
+        },
+        {
+          "name": "assets/01-winter-window-BuR7MbZj.jpg",
+          "duration": 453,
+          "transferSize": 14175,
+          "encodedBodySize": 13875
+        },
+        {
+          "name": "assets/02-first-snow-DZR5CxIh.jpg",
+          "duration": 709,
+          "transferSize": 14993,
+          "encodedBodySize": 14693
+        },
+        {
+          "name": "assets/04-old-record-CdYxG9wa.jpg",
+          "duration": 429,
+          "transferSize": 12914,
+          "encodedBodySize": 12614
+        },
+        {
+          "name": "assets/03-hot-cocoa-vCfH6lcx.jpg",
+          "duration": 848,
+          "transferSize": 13931,
+          "encodedBodySize": 13631
+        },
+        {
+          "name": "assets/05-walk-home-B3pIzmMH.jpg",
+          "duration": 427,
+          "transferSize": 16793,
+          "encodedBodySize": 16493
+        },
+        {
+          "name": "assets/10-snow-tram-BYcXUNUI.jpg",
+          "duration": 428,
+          "transferSize": 19214,
+          "encodedBodySize": 18914
+        },
+        {
+          "name": "assets/06-gifts-X5CPjLYu.jpg",
+          "duration": 1208,
+          "transferSize": 16244,
+          "encodedBodySize": 15944
+        },
+        {
+          "name": "assets/11-fire-cat-ay1LgtHf.jpg",
+          "duration": 1209,
+          "transferSize": 20232,
+          "encodedBodySize": 19932
+        },
+        {
+          "name": "assets/07-kitchen-light-C0TBgYhK.jpg",
+          "duration": 1207,
+          "transferSize": 16306,
+          "encodedBodySize": 16006
+        },
+        {
+          "name": "assets/08-christmas-eve-Bgud-_VJ.jpg",
+          "duration": 1208,
+          "transferSize": 16408,
+          "encodedBodySize": 16108
+        },
+        {
+          "name": "assets/09-eve-table-DtuMs32w.jpg",
+          "duration": 1211,
+          "transferSize": 22899,
+          "encodedBodySize": 22599
+        },
+        {
+          "name": "assets/12-park-bench-Ct1CmRjt.jpg",
+          "duration": 1250,
+          "transferSize": 30489,
+          "encodedBodySize": 30189
+        },
+        {
+          "name": "assets/fir-full-photo-BhxaaM87.png",
+          "duration": 1492,
+          "transferSize": 472057,
+          "encodedBodySize": 471757
+        },
+        {
+          "name": "assets/fir-alt-a-8jfooXSf.png",
+          "duration": 2611,
+          "transferSize": 517182,
+          "encodedBodySize": 516882
+        },
+        {
+          "name": "assets/fir-alt-b-CvEr_s4x.png",
+          "duration": 2620,
+          "transferSize": 608659,
+          "encodedBodySize": 608359
+        },
+        {
+          "name": "assets/christmas-nocturne-D8H-c14g.m4a",
+          "duration": 1130,
+          "transferSize": 1283619,
+          "encodedBodySize": 1283319
+        }
+      ],
+      "canvas": {
+        "css": [
+          390,
+          844
+        ],
+        "buffer": [
+          780,
+          1688
+        ]
+      }
+    },
+    {
+      "profile": "honor-wechat",
+      "elapsed": 9790,
+      "ready": true,
+      "errors": [],
+      "failed": [],
+      "title": "长夜常青 · Evergreen Nocturne",
+      "stats": {
+        "ready": true,
+        "mode": "idle",
+        "act": "sealed",
+        "camera": [
+          5.06,
+          10.65,
+          23.15
+        ],
+        "fps": 181.3,
+        "drawCalls": 131,
+        "triangles": 473964,
+        "points": 1856,
+        "lines": 128,
+        "geometries": 115,
+        "textures": 38,
+        "programs": 39,
+        "lights": {
+          "total": 13,
+          "point": 9
+        },
+        "dpr": 2,
+        "size": [
+          780,
+          1688
+        ],
+        "canvasCss": [
+          390,
+          844
+        ],
+        "qualityInfo": {
+          "level": 3,
+          "levelName": "light",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 low",
+          "locked": false
+        },
+        "forest": [
+          {
+            "name": "v8-forest-backdrop-80",
+            "visible": true,
+            "instances": 1,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v8-forest-backdrop-59",
+            "visible": true,
+            "instances": 1,
+            "texture": {
+              "complete": true,
+              "width": 2048,
+              "height": 512
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-31",
+            "visible": true,
+            "instances": 24,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-46",
+            "visible": true,
+            "instances": 68,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-47",
+            "visible": true,
+            "instances": 68,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58",
+            "visible": true,
+            "instances": 100,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-forest-58.5",
+            "visible": true,
+            "instances": 64,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "visible": true,
+            "instances": 5,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          },
+          {
+            "name": "v5-photo-midground",
+            "visible": true,
+            "instances": 4,
+            "texture": {
+              "complete": true,
+              "width": 512,
+              "height": 768
+            },
+            "materialVisible": true
+          }
+        ],
+        "photos": 12,
+        "loaded": 12,
+        "photoAspects": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1.5,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1
+        ],
+        "visiblePhotos": 0,
+        "revealed": false,
+        "needles": 0,
+        "treeScheme": "v5",
+        "halo": false,
+        "quality": 3,
+        "software": false,
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": false,
+          "loading": true,
+          "blocked": false,
+          "hidden": false,
+          "scene": "sealed",
+          "desiredTrack": "christmas",
+          "currentTrack": null,
+          "volume": 1,
+          "error": null
+        },
+        "musicContext": "running",
+        "bootPhases": {
+          "start": 6075,
+          "renderer": 6108,
+          "preWorld": 6108,
+          "world": 7972,
+          "quality": 7973,
+          "finishBoot": 7975,
+          "loop": 9524
+        },
+        "assets": {
+          "progress": 1,
+          "records": [
+            {
+              "name": "fir-tuft-a",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 2788,
+              "fallbackUsed": false
+            },
+            {
+              "name": "fir-tuft-b",
+              "status": "ready",
+              "attempts": 1,
+              "error": null,
+              "width": 720,
+              "height": 720,
+              "ms": 3109,
+              "fallbackUsed": false
+            }
+          ]
+        },
+        "health": {
+          "firstFrameAt": 3674,
+          "contextLostCount": 0,
+          "contextRestoredCount": 0,
+          "textureFallbacks": 0,
+          "shaderErrors": 0,
+          "photoErrors": 0,
+          "events": [
+            {
+              "type": "texture-ready",
+              "at": 2953,
+              "name": "fir-tuft-a",
+              "attempt": 1,
+              "ms": 2788
+            },
+            {
+              "type": "texture-ready",
+              "at": 3275,
+              "name": "fir-tuft-b",
+              "attempt": 1,
+              "ms": 3109
+            },
+            {
+              "type": "shader-compiled",
+              "at": 3415,
+              "group": "core-scene",
+              "ms": 139,
+              "programs": 36
+            },
+            {
+              "type": "textures-warmed",
+              "at": 3458,
+              "group": "core-scene",
+              "count": 32,
+              "ms": 42
+            },
+            {
+              "type": "first-frame",
+              "at": 3674,
+              "drawCalls": 87,
+              "triangles": 471676,
+              "textures": 35,
+              "programs": 39
+            }
+          ]
+        },
+        "treeTextures": [
+          {
+            "name": "fir-tuft-a",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          },
+          {
+            "name": "fir-tuft-b",
+            "fallback": false,
+            "width": 720,
+            "height": 720,
+            "complete": true
+          }
+        ],
+        "loading": {
+          "progress": 1,
+          "detail": "圣诞夜准备好了",
+          "visible": false
+        },
+        "errors": [],
+        "heapMB": 71
+      },
+      "resources": [
+        {
+          "name": "assets/index-C2EwzWRu.js",
+          "duration": 642,
+          "transferSize": 234661,
+          "encodedBodySize": 234361
+        },
+        {
+          "name": "assets/style-B0P2i0ZC.css",
+          "duration": 111,
+          "transferSize": 12962,
+          "encodedBodySize": 12662
+        },
+        {
+          "name": "v8/loading-poster-mobile.webp",
+          "duration": 891,
+          "transferSize": 214960,
+          "encodedBodySize": 214660
+        },
+        {
+          "name": "assets/fir-tuft-a-B2KsQus-.png",
+          "duration": 1025,
+          "transferSize": 785788,
+          "encodedBodySize": 785488
+        },
+        {
+          "name": "assets/fir-tuft-b-DMk9cF_e.png",
+          "duration": 1347,
+          "transferSize": 761335,
+          "encodedBodySize": 761035
+        },
+        {
+          "name": "assets/01-winter-window-BuR7MbZj.jpg",
+          "duration": 279,
+          "transferSize": 14175,
+          "encodedBodySize": 13875
+        },
+        {
+          "name": "assets/02-first-snow-DZR5CxIh.jpg",
+          "duration": 279,
+          "transferSize": 14993,
+          "encodedBodySize": 14693
+        },
+        {
+          "name": "assets/03-hot-cocoa-vCfH6lcx.jpg",
+          "duration": 694,
+          "transferSize": 13931,
+          "encodedBodySize": 13631
+        },
+        {
+          "name": "assets/04-old-record-CdYxG9wa.jpg",
+          "duration": 694,
+          "transferSize": 12914,
+          "encodedBodySize": 12614
+        },
+        {
+          "name": "assets/10-snow-tram-BYcXUNUI.jpg",
+          "duration": 695,
+          "transferSize": 19214,
+          "encodedBodySize": 18914
+        },
+        {
+          "name": "assets/05-walk-home-B3pIzmMH.jpg",
+          "duration": 695,
+          "transferSize": 16793,
+          "encodedBodySize": 16493
+        },
+        {
+          "name": "assets/06-gifts-X5CPjLYu.jpg",
+          "duration": 1349,
+          "transferSize": 16244,
+          "encodedBodySize": 15944
+        },
+        {
+          "name": "assets/11-fire-cat-ay1LgtHf.jpg",
+          "duration": 1347,
+          "transferSize": 20232,
+          "encodedBodySize": 19932
+        },
+        {
+          "name": "assets/07-kitchen-light-C0TBgYhK.jpg",
+          "duration": 1417,
+          "transferSize": 16306,
+          "encodedBodySize": 16006
+        },
+        {
+          "name": "assets/09-eve-table-DtuMs32w.jpg",
+          "duration": 1416,
+          "transferSize": 22899,
+          "encodedBodySize": 22599
+        },
+        {
+          "name": "assets/08-christmas-eve-Bgud-_VJ.jpg",
+          "duration": 1417,
+          "transferSize": 16408,
+          "encodedBodySize": 16108
+        },
+        {
+          "name": "assets/12-park-bench-Ct1CmRjt.jpg",
+          "duration": 1417,
+          "transferSize": 30489,
+          "encodedBodySize": 30189
+        },
+        {
+          "name": "assets/fir-full-photo-BhxaaM87.png",
+          "duration": 1638,
+          "transferSize": 472057,
+          "encodedBodySize": 471757
+        },
+        {
+          "name": "assets/fir-alt-a-8jfooXSf.png",
+          "duration": 2193,
+          "transferSize": 517182,
+          "encodedBodySize": 516882
+        },
+        {
+          "name": "assets/fir-alt-b-CvEr_s4x.png",
+          "duration": 2363,
+          "transferSize": 608659,
+          "encodedBodySize": 608359
+        }
+      ],
+      "canvas": {
+        "css": [
+          390,
+          844
+        ],
+        "buffer": [
+          780,
+          1688
+        ]
+      }
+    }
+  ]
+}

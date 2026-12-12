@@ -2,8 +2,13 @@ node_modules/
 dist/
 delivery/
 *.log
+reports/*.log
+*.zip
 .DS_Store
 shots/
+tmp/
+docs/design-references/
+tools/_tmp-*.mjs
 tools/__pycache__/
 
 /standalone-v7.html

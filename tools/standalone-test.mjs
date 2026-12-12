@@ -95,11 +95,11 @@ try {
   };
 
   assert(report.file.title === '长夜常青 · Evergreen Nocturne', 'standalone runs from file://');
-  assert(report.file.photos === 8, 'standalone embeds all 8 photos');
-  assert(report.file.loaded === 8, 'standalone loads all photo textures');
+  assert(report.file.photos === 12, 'standalone embeds all 12 photos');
+  assert(report.file.loaded === 12, 'standalone loads all photo textures');
   assert(report.file.externalCss === 0 && report.file.externalScripts === 0, 'standalone has no external CSS or script tags');
   assert(report.file.errorText.length === 0 && report.file.errors.length === 0, 'standalone file:// has no runtime errors');
-  assert(report.http.title === report.file.title && report.http.loaded === 8, 'standalone also runs over HTTP');
+  assert(report.http.title === report.file.title && report.http.loaded === 12, 'standalone also runs over HTTP');
   assert(report.http.externalCss === 0 && report.http.externalScripts === 0, 'HTTP standalone is self-contained');
   assert(report.http.errors.length === 0, 'HTTP standalone has no runtime errors');
 

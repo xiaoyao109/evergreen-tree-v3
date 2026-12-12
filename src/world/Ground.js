@@ -357,8 +357,9 @@ function terrainHeight(x, z) {
     const d2 = ((x - dx) * (x - dx) + (z - dz) * (z - dz)) / (dr * dr);
     h += amp * Math.exp(-d2);
   }
-  // 树根周围保留一个柔和的雪台，别让树干悬空。
-  h += Math.exp(-Math.pow(r / 2.6, 2.0)) * 0.035;
+  // 树根周围只保留极浅的落脚面。过高、过于完美的圆丘会在灯下形成
+  // 一块像舞台光斑的亮盘，破坏雪地的自然起伏。
+  h += Math.exp(-Math.pow(r / 2.6, 2.0)) * 0.008;
   // 从树向木屋方向踩出一条很浅的雪径，视觉上引导到暖光。
   const pathX = -9.5 + Math.sin(z * 0.07) * 1.2;
   const path = Math.exp(-Math.pow((x - pathX) / 2.8, 2.0))
@@ -368,11 +369,16 @@ function terrainHeight(x, z) {
   return h;
 }
 
-export function createGround() {
+export function createGround({ mobile = false } = {}) {
   const group = new THREE.Group();
   group.name = 'ground-v5';
 
-  const geometry = new THREE.PlaneGeometry(150, 150, 220, 220);
+  // A phone does not need 220 x 220 terrain quads. 120 keeps the visible
+  // drifts and the flat tree-base clearing while cutting another ~17k
+  // triangles from the light tier. The broad shapes come from vertex height,
+  // not from the tessellation density.
+  const segments = mobile ? 120 : 220;
+  const geometry = new THREE.PlaneGeometry(150, 150, segments, segments);
   geometry.rotateX(-Math.PI / 2);
   const positions = geometry.attributes.position;
   const colors = new Float32Array(positions.count * 3);
@@ -385,11 +391,12 @@ export function createGround() {
     const z = positions.getZ(i);
     const y = terrainHeight(x, z);
     positions.setY(i, y);
-    const r = Math.hypot(x, z);
-    const light = 0.55 + Math.exp(-r / 18) * 0.3 + (fbm(x * 0.3, z * 0.3) - 0.5) * 0.16;
-    const warm = Math.exp(-r / 9) * 0.16;
+    // 树周围不能出现“舞台光斑”。V7 用径向增亮把树脚照亮，在暖色后期下
+    // 变成一块边界明显的亮盘；V8 改为几乎均匀的雪色，只保留很低频的
+    // 风向明暗差，真正落在雪上的暖光交给树灯和木屋窗光。
+    const light = 0.585 + (fbm(x * 0.3, z * 0.3) - 0.5) * 0.09;
     const color = snowCool.clone().lerp(snowBase, THREE.MathUtils.clamp(light, 0, 1));
-    color.lerp(snowWarm, Math.max(0, warm));
+    color.lerp(snowWarm, 0.018);
     // 低洼处的冷蓝阴影，让雪面有厚度。
     if (y < -0.02) color.lerp(snowCool, Math.min(0.24, Math.abs(y) * 0.7));
     colors[i * 3] = color.r;
@@ -430,7 +437,7 @@ export function createGround() {
   const shadowMaterial = new THREE.MeshBasicMaterial({
     map: shadowTexture,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.18,
     depthWrite: false,
   });
   const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(10.8, 10.8), shadowMaterial);

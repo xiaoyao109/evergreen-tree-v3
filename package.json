@@ -1,15 +1,15 @@
 {
   "name": "evergreen-nocturne",
   "private": true,
-  "version": "7.0.0",
+  "version": "8.0.0",
   "type": "module",
-  "description": "Evergreen Nocturne V7 - mobile-safe canopy, staged loading, cinematic five-act star magic, two-scene music and photo memories.",
+  "description": "Evergreen Nocturne V8 - real-phone resilience, warm bulb lighting, refined cabin and a private Christmas letter.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",
-    "build:standalone": "node tools/build-inline.mjs",
+    "build:standalone": "node tools/build-standalone-v8.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "single": "npm run build:standalone && node tools/build-standalone.mjs",
+    "single": "npm run build && npm run build:standalone",
     "test": "node --test tests/unit/*.test.js",
     "e2e:v6": "node tools/v6-audit.mjs",
     "build:24": "node tools/build-24.mjs",
@@ -30,3 +30,4 @@
     "vite": "^7.0.0"
   }
 }
+

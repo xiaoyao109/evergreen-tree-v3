@@ -3,6 +3,12 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { shared } from '../core/shared.js';
 import { makeRandom, clamp } from '../utils/math.js';
 
+function expBand(band, waveY, treeHeight = 8.85) {
+  const y = 0.12 + treeHeight * band;
+  const d = (y - waveY) / 0.7;
+  return Math.exp(-d * d);
+}
+
 /**
  * V5 装饰层
  * ---------------------------------------------------------------------------
@@ -163,8 +169,10 @@ function makePineconeGeometry() {
   return merged;
 }
 
-function makeBowGeometry() {
+function makeBowGeometry({ low = false } = {}) {
   const parts = [];
+  const curveSegments = low ? 7 : 24;
+  const bevelSegments = low ? 1 : 2;
   // 每一侧两片有宽度的缎带环：不是细圆环，而是带孔椭圆挤出片，
   // 正反面都有可见宽度，近景才会像真正的布艺蝴蝶结。
   for (const side of [-1, 1]) {
@@ -172,16 +180,18 @@ function makeBowGeometry() {
       const scale = i === 0 ? 1 : 0.82;
       const shape = new THREE.Shape();
       shape.absellipse(0, 0, 0.19 * scale, 0.115 * scale, 0, Math.PI * 2, false, 0);
-      const hole = new THREE.Path();
-      hole.absellipse(0, 0, 0.125 * scale, 0.06 * scale, 0, Math.PI * 2, true, 0);
-      shape.holes.push(hole);
+      if (!low) {
+        const hole = new THREE.Path();
+        hole.absellipse(0, 0, 0.125 * scale, 0.06 * scale, 0, Math.PI * 2, true, 0);
+        shape.holes.push(hole);
+      }
       const geo = new THREE.ExtrudeGeometry(shape, {
         depth: 0.024,
-        bevelEnabled: true,
+        bevelEnabled: !low,
         bevelSize: 0.006,
         bevelThickness: 0.005,
-        bevelSegments: 2,
-        curveSegments: 24,
+        bevelSegments,
+        curveSegments,
         steps: 1,
       });
       geo.translate(0, 0, -0.012);
@@ -193,7 +203,7 @@ function makeBowGeometry() {
     }
   }
   // 中央结：略带圆角的布结，体积明显大于缎带厚度。
-  const knot = new THREE.SphereGeometry(1, 18, 12);
+  const knot = new THREE.SphereGeometry(1, low ? 10 : 18, low ? 7 : 12);
   knot.scale(0.082, 0.058, 0.055);
   knot.translate(0, 0.045, 0.02);
   parts.push(knot);
@@ -234,7 +244,24 @@ function makeBowGeometry() {
   return merged;
 }
 
-export function createDecor(treeData) {
+function makeWarmPoolTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createRadialGradient(128, 128, 8, 128, 128, 124);
+  gradient.addColorStop(0, 'rgba(255,196,128,0.62)');
+  gradient.addColorStop(0.3, 'rgba(255,168,92,0.3)');
+  gradient.addColorStop(0.62, 'rgba(255,142,70,0.08)');
+  gradient.addColorStop(1, 'rgba(255,142,70,0)');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+export function createDecor(treeData, { mobile = false } = {}) {
   const group = new THREE.Group();
   group.name = 'decor-v5';
   const random = makeRandom(2301);
@@ -296,8 +323,8 @@ export function createDecor(treeData) {
       blending: THREE.AdditiveBlending,
     });
 
-  const haloMaterial = makeHaloMaterial(0.95, 0.1);
-  const coreMaterial = makeHaloMaterial(0.38, 0.48);
+  const haloMaterial = makeHaloMaterial(1.35, 0.13);
+  const coreMaterial = makeHaloMaterial(0.46, 0.55);
   const haloPoints = new THREE.Points(lightGeometry, haloMaterial);
   haloPoints.name = 'v5-lights-halo';
   haloPoints.frustumCulled = false;
@@ -364,7 +391,81 @@ export function createDecor(treeData) {
   const waveLight = new THREE.PointLight('#ffbd72', 0, 5.2, 2);
   waveLight.name = 'v5-wave-light';
   waveLight.position.set(0, 5.5, 5.8);
-  group.add(waveLight);
+  // 手机上光波改由 v5Tree 的 Shader 和灯泡呼吸完成。强度为 0 的灯也会占用
+  // 标准材质的灯光槽并参与逐像素循环，所以不把它挂进移动端场景。
+  if (!mobile) group.add(waveLight);
+
+  // V8: the bulbs must actually light the needles, not just glow in front of
+  // them. Lights are sampled from the existing bulb strings at different
+  // heights. They are real PointLights (so foliage, baubles and nearby snow
+  // receive the same warm falloff), but only a few, not 372.
+  // The lights sit slightly outside the foliage envelope so the nearest
+  // branch cards catch a warm rim instead of being uniformly tinted.
+  const bulbLights = [];
+  const lightBands = mobile ? [0.18, 0.5, 0.84] : [0.14, 0.3, 0.47, 0.64, 0.81, 0.93];
+  lightBands.forEach((band, bandIndex) => {
+    const strand = bandIndex % 4;
+    const targetY = 0.12 + 8.85 * band;
+    const targetAngle = bandIndex * 2.3999632 + 0.35;
+    let best = null;
+    let bestScore = Infinity;
+    for (const light of lights) {
+      if (light.strand !== undefined && light.strand !== strand) continue;
+      const angle = Math.atan2(light.position.z, light.position.x);
+      const angleDelta = Math.abs(Math.atan2(Math.sin(angle - targetAngle), Math.cos(angle - targetAngle)));
+      const score = Math.abs(light.position.y - targetY) + angleDelta * 1.35;
+      if (score < bestScore) {
+        bestScore = score;
+        best = light;
+      }
+    }
+    if (!best) return;
+    const point = new THREE.PointLight('#ffc178', 0, 5.2, 1.8);
+    point.name = `v8-bulb-light-${bandIndex}`;
+    point.position.copy(best.position);
+    point.position.multiplyScalar(1.035);
+    point.userData.baseIntensity = 3.3 + band * 1.3;
+    point.userData.phase = band * 5.1;
+    point.userData.band = band;
+    group.add(point);
+    bulbLights.push(point);
+  });
+
+  // A very soft inner ember stops the middle of the crown from reading as a
+  // black hole. It is deliberately weak; the local lights do the modelling.
+  const innerEmber = new THREE.PointLight('#ff9d54', 2.1, 5.4, 1.75);
+  innerEmber.name = 'v8-inner-ember';
+  innerEmber.position.set(0.1, 4.35, 0.2);
+  // 树芯的暖感在手机上由针叶 Shader 的局部暖光和自发光核心完成；再放一盏
+  // 真实点光只会让每个像素多算一次全树衰减，收益远小于成本。
+  if (!mobile) group.add(innerEmber);
+
+  // A shallow pool of warmth at the foot of the tree. It is the only local
+  // light that reaches the snow and the nearest gift boxes.
+  const groundWarm = new THREE.PointLight('#ffb066', 0.78, 7.2, 2.0);
+  groundWarm.name = 'v8-ground-warm';
+  groundWarm.position.set(0.3, 1.78, 2.82);
+  group.add(groundWarm);
+
+  const warmPoolTexture = makeWarmPoolTexture();
+  const warmPool = new THREE.Mesh(
+    new THREE.PlaneGeometry(9.6, 9.6),
+    new THREE.MeshBasicMaterial({
+      map: warmPoolTexture,
+      color: '#ffb36e',
+      transparent: true,
+      opacity: 0.3,
+      depthWrite: false,
+      fog: false,
+      blending: THREE.AdditiveBlending,
+    }),
+  );
+  warmPool.name = 'v8-warm-pool';
+  warmPool.rotation.x = -Math.PI / 2;
+  warmPool.position.set(0, 0.16, 0.4);
+  warmPool.renderOrder = 2;
+  group.add(warmPool);
+  let bulbLightingEnabled = true;
 
   // ---- 装饰球 -----------------------------------------------------------
   const candidates = [...(treeData.tips ?? [])]
@@ -398,7 +499,7 @@ export function createDecor(treeData) {
     });
   }
 
-  const sphereGeometry = new THREE.SphereGeometry(1, 20, 14);
+  const sphereGeometry = new THREE.SphereGeometry(1, mobile ? 12 : 20, mobile ? 8 : 14);
   const capGeometry = new THREE.CylinderGeometry(0.2, 0.26, 0.2, 8);
   const capMaterial = new THREE.MeshPhysicalMaterial({
     color: '#c9a45c',
@@ -576,7 +677,7 @@ export function createDecor(treeData) {
   group.add(littleStars);
 
   // ---- 酒红丝绒蝴蝶结 ---------------------------------------------------
-  const bowGeometry = makeBowGeometry();
+  const bowGeometry = makeBowGeometry({ low: mobile });
   const bowMaterial = new THREE.MeshPhysicalMaterial({
     color: '#6e1f2f',
     roughness: 0.52,
@@ -635,16 +736,49 @@ export function createDecor(treeData) {
       waveLight.position.y = waveY;
       waveLight.intensity = waveStrength * 0.16;
     },
+    setBulbLighting(enabled) {
+      bulbLightingEnabled = Boolean(enabled);
+      for (const light of bulbLights) light.visible = bulbLightingEnabled;
+      innerEmber.visible = bulbLightingEnabled;
+      groundWarm.visible = bulbLightingEnabled;
+      warmPool.visible = bulbLightingEnabled;
+      bulbMaterial.emissiveIntensity = bulbLightingEnabled ? 1.3 : 0.18;
+      haloMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.11 : 0;
+      coreMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.55 : 0;
+      treeData.setBulbWarm?.(bulbLightingEnabled ? 1 : 0);
+    },
     update(camera, heightPx, eggStrength = 0) {
       const fov = THREE.MathUtils.degToRad(camera.fov);
       const viewScale = heightPx / (2 * Math.tan(fov / 2));
       haloMaterial.uniforms.uViewScale.value = viewScale;
       coreMaterial.uniforms.uViewScale.value = viewScale;
-      haloMaterial.uniforms.uOpacity.value = 0.07 + eggStrength * 0.035 + waveStrength * 0.012;
-      coreMaterial.uniforms.uOpacity.value = 0.46 + eggStrength * 0.12 + waveStrength * 0.09;
-      bulbMaterial.emissiveIntensity = 1.15 + Math.sin(shared.time.value * 1.8) * 0.08 + waveStrength * 0.22;
+      haloMaterial.uniforms.uOpacity.value = bulbLightingEnabled
+        ? 0.11 + eggStrength * 0.035 + waveStrength * 0.012
+        : 0;
+      coreMaterial.uniforms.uOpacity.value = bulbLightingEnabled
+        ? 0.55 + eggStrength * 0.12 + waveStrength * 0.09
+        : 0;
+      bulbMaterial.emissiveIntensity = bulbLightingEnabled
+        ? 1.15 + Math.sin(shared.time.value * 1.8) * 0.08 + waveStrength * 0.22
+        : 0.16;
       // 波纹所在高度前后摆动一点，避免灯串只像整体调亮。
       waveLight.position.z = 5.8 + Math.sin(shared.time.value * 2.2) * 0.2;
+
+      if (bulbLightingEnabled) {
+        // A quiet asynchronous breath. Different phases per height make the
+        // crown read as many small bulbs, not one yellow spotlight.
+        for (let i = 0; i < bulbLights.length; i += 1) {
+          const light = bulbLights[i];
+          const breath = 0.92 + Math.sin(shared.time.value * 0.62 + light.userData.phase) * 0.07;
+          const waveBoost = expBand(light.userData.band, waveY, 8.85) * waveStrength;
+          light.intensity = light.userData.baseIntensity * breath * (1 + waveBoost * 0.55) + waveBoost * 1.8;
+        }
+        innerEmber.intensity = 1.75 + Math.sin(shared.time.value * 0.43) * 0.12 + eggStrength * 0.35;
+        // The snow and gift boxes should acknowledge the magic too, but only
+        // as a low, broad warmth rather than a second spotlight.
+        groundWarm.intensity = 0.78 + eggStrength * 0.32;
+        groundWarm.position.z = 2.82 + Math.sin(shared.time.value * 0.8) * 0.08;
+      }
     },
     dispose() {
       lightGeometry.dispose();
@@ -673,3 +807,4 @@ export function createDecor(treeData) {
     },
   };
 }
+

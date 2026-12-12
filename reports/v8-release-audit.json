@@ -1,0 +1,260 @@
+{
+  "generatedAt": "2026-12-12T04:00:13.033Z",
+  "note": "Playwright Chromium headless + ANGLE D3D11. Not a real-phone or WeChat measurement.",
+  "checks": [
+    {
+      "name": "mobile: app boots without page errors",
+      "pass": true,
+      "detail": {
+        "pageErrors": [],
+        "errors": [],
+        "readyMs": 9291
+      }
+    },
+    {
+      "name": "mobile: forest objects all visible",
+      "pass": true,
+      "detail": [
+        {
+          "name": "v8-forest-backdrop-80",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v8-forest-backdrop-59",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-31",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-46",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-47",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58.5",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "visible": true,
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "visible": true,
+          "materialVisible": true
+        }
+      ]
+    },
+    {
+      "name": "mobile: canvas covers viewport at DPR 2",
+      "pass": true,
+      "detail": {
+        "css": [
+          390,
+          844
+        ],
+        "buffer": [
+          780,
+          1688
+        ],
+        "dpr": 2
+      }
+    },
+    {
+      "name": "mobile: point-light budget <= 9",
+      "pass": true,
+      "detail": {
+        "total": 13,
+        "point": 9
+      }
+    },
+    {
+      "name": "mobile: title and hint are present",
+      "pass": true,
+      "detail": {
+        "titleOpacity": "1",
+        "hint": "轻触树顶的星"
+      }
+    },
+    {
+      "name": "mobile: user can switch to high quality without errors",
+      "pass": true,
+      "detail": {
+        "dpr": 2,
+        "size": [
+          780,
+          1688
+        ],
+        "quality": {
+          "level": 1,
+          "levelName": "cinema",
+          "dpr": 2,
+          "maxDpr": 2,
+          "minDpr": 1.5,
+          "css": {
+            "width": 390,
+            "height": 844
+          },
+          "buffer": {
+            "width": 780,
+            "height": 1688
+          },
+          "avgFps": 60,
+          "fpsP50": 60,
+          "fpsP10": 60,
+          "degraded": 0,
+          "recovered": 0,
+          "reason": "手动选择 高清",
+          "locked": false
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "mobile: star magic opens and reveals the photo ribbon",
+      "pass": true,
+      "detail": {
+        "act": "open",
+        "photos": 5,
+        "revealed": true,
+        "music": "memory",
+        "errors": []
+      }
+    },
+    {
+      "name": "mobile: all twelve memories are registered",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "name": "mobile: music switched to memory track",
+      "pass": true,
+      "detail": "memory"
+    },
+    {
+      "name": "mobile: photo focus view is visible and labelled",
+      "pass": true,
+      "detail": {
+        "hidden": "false",
+        "title": "十二月的窗",
+        "counter": "01 / 12",
+        "visible": "visible"
+      }
+    },
+    {
+      "name": "mobile: next photo works",
+      "pass": true,
+      "detail": {
+        "before": "十二月的窗",
+        "after": "第一场雪",
+        "counter": "02 / 12"
+      }
+    },
+    {
+      "name": "mobile: letter envelope appears",
+      "pass": true,
+      "detail": {
+        "hidden": "false",
+        "stage": "envelope",
+        "theme": "ivory",
+        "title": "写在这个圣诞夜"
+      }
+    },
+    {
+      "name": "mobile: letter opens into readable paper",
+      "pass": true,
+      "detail": {
+        "stage": "reading",
+        "title": "写在这个圣诞夜",
+        "scrollHeight": 826,
+        "clientHeight": 826,
+        "music": "memory",
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "mobile: memory music continues while reading",
+      "pass": true,
+      "detail": "memory"
+    },
+    {
+      "name": "fallback: static card renders with all four entries",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "buttons": [
+          "✦\n          点亮树顶的星",
+          "打开回忆相册",
+          "还有一封信",
+          "开启声音"
+        ],
+        "snow": true
+      }
+    },
+    {
+      "name": "fallback: letter opens",
+      "pass": true,
+      "detail": "false"
+    },
+    {
+      "name": "diagnostics: standalone diag.html returns 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "diagnostics: independent page has webgl and copy actions",
+      "pass": true,
+      "detail": {
+        "title": "长夜常青 V8 · 独立诊断",
+        "text": "EVERGREEN · NOCTURNE\n\n回到圣诞树\n独立诊断\n\n这个页面不依赖 Three.js 主程序。即使主画面打不开，也可以用它判断是连接、静态资源、JavaScript 还是 WebGL 的问题。\n\n连接与设备\n访问地址\nhttp://127.0.0.1:4173/diag.html\n在线状态\n在线\n浏览器\n微信内置浏览器\n微信环境\n是\n屏幕 DPR\n2\n视口\n390 × 844\n屏幕\n390 × 844\n网络\n3g / 1.3 Mbps / RTT 300ms\nHTML 加载\n0ms（DOM 0ms）\nUser Agent\nMozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 MicroMessenger/8.0.47\n静态资源\nindex.html\n200 · text/html;charset=utf-8 · 18ms\nloading-poster-mobile.webp\n200 · im",
+        "buttons": [
+          "一键复制报告",
+          "下载 JSON",
+          "重新检测"
+        ]
+      }
+    },
+    {
+      "name": "desktop: high-quality scene boots without errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "sceneErrors": [],
+        "readyMs": 8304
+      }
+    },
+    {
+      "name": "desktop: title remains visible over forest",
+      "pass": true,
+      "detail": "1"
+    }
+  ],
+  "shots": [
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-boot.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-open.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-photo.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-letter-envelope.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-letter-reading.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-fallback.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-fallback-letter.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/mobile-diag-standalone.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3/shots/v8/release/desktop-boot.png"
+  ]
+}

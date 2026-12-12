@@ -2,6 +2,9 @@ import './styles.css';
 import './styles-v6.css';
 import './styles-v7.css';
 import { App } from './App.js';
+import { installDiagnostics } from './ui/Diagnostics.js';
+
+installDiagnostics();
 
 function boot() {
   try {

@@ -49,11 +49,12 @@ export class CameraRig {
     this.isLandscape = aspect > 2.0;
     if (this.isMobile) {
       this.basePhi = 1.32;
-      // 竖屏必须给树下礼物和页脚留出真实空间；V4 早期直接沿用桌面距离，
-      // 树冠铺满屏幕、礼物被裁掉，属于真实体验缺陷。
-      this.baseRadius = 20.6;
+      // 竖屏必须给树冠、树下礼物和页脚留出真实空间；V4 早期直接沿用桌面距离，
+      // 树冠铺满屏幕、礼物被裁掉，属于真实体验缺陷。V8 真机截图中树仍然横向
+      // 出画，因此按竖屏水平视场重新计算距离，而不是继续用桌面距离加一点。
+      this.baseRadius = 24.6;
       this.fovGoal = 50;
-      this.target.set(0, 4.2, 0);
+      this.target.set(-0.7, 4.55, 0);
     } else if (aspect < 1.25) {
       this.basePhi = 1.32;
       this.baseRadius = 17.1;
@@ -84,7 +85,11 @@ export class CameraRig {
 
   zoomBy(delta) {
     this.userActive = 1;
-    this.radiusGoal = clamp(this.radiusGoal * (1 + delta * 0.0012), 9.4, 19.5);
+    this.radiusGoal = clamp(
+      this.radiusGoal * (1 + delta * 0.0012),
+      9.4,
+      Math.max(19.5, this.baseRadius + 2.5),
+    );
   }
 
   setPointer(x, y) {
@@ -166,3 +171,4 @@ export class CameraRig {
     }
   }
 }
+

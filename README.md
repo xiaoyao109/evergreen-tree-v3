@@ -1,33 +1,67 @@
-# 长夜常青 · Evergreen Nocturne V6
+# 长夜常青 · Evergreen Nocturne V8
 
-一份私人的圣诞礼物：一棵可以走近、点亮、并沿着三维丝带阅读两个人回忆的圣诞树。V6 保留 V5 已经认可的冬夜森林、木屋、雪地、礼物、灯饰和交互架构，把重点放在双场景音乐、双人合照适配、连续照片浏览、隐藏信件和最终交付品质。
+一份可以发给特定对象的私人数字圣诞礼物。V8 以 V7 为基线，优先修真实手机访问、微信内卡顿和模糊、移动端森林消失、首屏白屏风险，再升级树冠彩灯照明、私人信笺、木屋与环境质感。
 
-- V6 公开预览：https://xiaoyao109.github.io/evergreen-tree-v6/
-- V6 源码：https://github.com/xiaoyao109/evergreen-tree-v6 （`main`）
-- V5 基线：`3e682ba`，标签 `v5-preview`
-- V5 预览：https://xiaoyao109.github.io/evergreen-tree-v5/
-- V6 本地分支：`v6`；交付标签：`v6-preview`
-- 开发环境：Node.js 20+，现代 Chrome / Edge / Safari，支持 WebGL2 与 Web Audio
+## 当前版本
 
-## V6 做了什么
+- 当前开发分支：`v8`
+- 开发基线：`v7-preview` / `1acef18`
+- V7 线上预览：https://xiaoyao109.github.io/evergreen-tree-v6/v7/
+- V8 公开预览：https://xiaoyao109.github.io/evergreen-tree-v6/v8/
+- V8 独立诊断页：https://xiaoyao109.github.io/evergreen-tree-v6/v8/diag.html
+- 源码仓库：https://github.com/xiaoyao109/evergreen-tree-v6
+- 本地项目目录：`C:\Users\Lenovo\Doubao\chats\2026-12-08\new-chat\evergreen-tree-v3`
+- 开发环境：Node.js 20+，Chrome / Edge / Safari，支持 WebGL2 与 Web Audio
 
-- 新增 `src/audio/MusicManager.js` 和 `src/config/audio.js`：两首 BGM 的无缝循环、独立音量、2.4 秒等功率交叉淡化、自动播放失败恢复、后台压低、静音后按当前场景恢复。
-- 圣诞场景播放八音盒、钢琴、轻雪橇铃和弦乐；点击树顶星星后切到温暖钢琴与轻弦乐的回忆曲。点击星星、触屏和无障碍入口共用同一套状态逻辑。
-- 照片从“文件名排序 + 数组下标匹配文案”改为 `file / id` 映射；照片为空时至少 12 张占位；启动时读取真实宽高比，不拉伸。
-- 焦点照片从三维卡片改为“三维背景 + DOM 高清照片层”：轻薄金色相框、`object-fit: contain`、横竖方形自适应、不裁人物头部；支持上一张、下一张、方向键、移动端横向滑动、序号和返回丝带。
-- 新增隐藏信件层，入口低调，正文、称呼、日期和落款全部集中在 `src/config.js`，可以一键关闭。
-- 对灯线垂度、灯点异步闪烁、森林疏密、木屋接触阴影与炊烟、星星边缘高光、礼物蝴蝶结做了局部精修。树冠轮廓保持 V5；曾尝试的叶簇 UV 旋转因收窄树冠已回退，没有删除 V5 成熟元素。
-- 新增照片批量导入脚本，默认去除 EXIF/GPS，生成长边 1800px 主图和 480px 缩略图。
-- 增加真实 GPU 冒烟、全流程审计、24 张照片压力测试、真实声音录屏、V5/V6 同机位对比和独立静态部署。
+V8 使用独立 `/v8/` 子路径部署，不覆盖 V7 的 `/v7/`，也不覆盖仓库根目录。V7 与更早版本仍可回滚。
 
-## 快速开始
+## 先看这里
+
+这不是“功能更多”的一版，而是“真正能在手机上打开并看完”的一版。当前已完成桌面真实浏览器和移动视口仿真下的构建、运行、视觉与回归验证；真实手机和微信内置浏览器仍需用户用 V8 预览链接复测。
+
+没有取得真实手机证据前，不能宣称“系统浏览器无法访问”和“微信卡顿”已经在真机上解决。项目里已经准备好独立诊断页和 `?diag=1` 面板，用来把真机问题定位到连接、静态资源、JavaScript 或 WebGL 层级。
+
+## V8 的关键改动
+
+### P0：访问、首屏和移动端可靠性
+
+- 加载页与 Three.js 主程序解耦：HTML 和关键 CSS 先展示独立品牌、海报、进度和失败提示；主程序失败时仍保留可读的静态入口。
+- 新增三张干净场景海报：桌面横版、手机竖版、手机横版。海报来自当前 V8 场景，不是旧版模糊截图。
+- 新增两层程序化森林景片。即使实例森林的纹理或材质在微信里异常，背景仍保留可见的积雪冷杉，不再直接露出空旷雪地。
+- 移动端不再原样继承桌面约 20 盏点光：默认只保留 9 盏点光，标准材质不再为无关灯光逐像素循环。
+- 启动 Shader 编译改为整场核心场景一次编译：先等树冠纹理就绪，再在正确的线性 RenderTarget 下编译，最后预热纹理。移动端 headless 首帧从约 11 秒降到约 2 到 6 秒，实际数值随缓存与机器变化。
+- 合并木屋和礼物中不动的静态网格：移动端 Draw Calls 从约 207 降到 131，桌面从约 210 降到 144；同时保留树冠、森林、木屋、礼物和全部照片。
+- 移动端树冠恢复密度，不再通过删针叶或缩短树裙换性能：补充中冠小叶簇，针叶保留比例回到 84%，树枝保留 84%，移动端三角形约 45 万到 47 万，仍低于 V7 的约 62 万。
+- 移动端默认 DPR 2.0，渲染缓冲与 CSS 尺寸一一对应，不再把低分辨率 Canvas 放大；只有持续低帧率才谨慎降 DPR，最低 1.5。
+- 新增 `?diag=1` 应用内诊断面板和完全不依赖 Three.js 的 `/v8/diag.html`，可一键复制或下载脱敏报告。
+
+### P1：灯光、信笺、木屋和魔法
+
+- 树冠新增真实局部点光、Shader 暖光、树芯回光和地面暖光池；`?bulblights=0` 可以关闭全部局部灯，用于同机位对照。
+- 树灯颜色从高饱和橙色调整为更柔和的香槟金，降低“整棵树泛黄”和树底像干草的问题。
+- 私人信笺重做为三阶段体验：收到信封、拆开火漆、阅读信纸。支持 `ivory`、`midnight`、`memoir` 三套主题，手机端不横向滚动，回忆 BGM 连续播放。
+- 木屋保留原木墙、山墙、屋顶厚雪、冰凌、暖窗、门廊、雪径、花环和炊烟，并把静态构件合并为更少 draw call。
+- 魔法动画保留 V7 五幕叙事，光流、灯泡、树冠暖光、装饰球和雪地响应联动；兼容贺卡保留独立的轻量魔法和完整照片、音乐、信件。
+
+## 四种体验模式
+
+| 模式 | 入口 | 适用场景 | 保留内容 |
+| --- | --- | --- | --- |
+| 电影级完整版 | `?quality=high` | 桌面、高性能手机 | 高精度树冠、完整森林、木屋、飘雪、五幕魔法、照片丝带、双 BGM、信件 |
+| 移动端优化 3D | 默认或 `?quality=low` | 大多数普通手机 | 完整树冠、森林、木屋、灯饰、雪地、12 张照片、魔法、音乐、信件 |
+| 高品质兼容贺卡 | 设置中的“兼容贺卡”或 `?fallback=1` | 无法稳定运行 3D 的浏览器 | 高质量场景海报、轻雪、星星入口、双 BGM、12 张照片、完整信件 |
+| 基础兜底 | WebGL 不可用或主程序失败 | 极低性能或异常环境 | 可读贺卡、静态入口、照片与信件入口（以实际可用能力为准） |
+
+模式选择会尽量保留当前音乐、照片位置和已解锁状态。兼容贺卡不是“浏览器不支持”的告示牌，仍然可以完成点星、看照片、听音乐和拆信。
+
+## 本地运行
 
 ```bash
 npm install
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5173/`。如果浏览器阻止有声自动播放，右下角会出现“开启声音，聆听这个圣诞夜”，点击一次即可；不开启声音也不影响星星和照片。
+打开 `http://127.0.0.1:5173/`。
 
 生产构建：
 
@@ -35,7 +69,7 @@ npm run dev
 npm run build
 ```
 
-产物在 `dist/`。`base` 为 `./`，可以部署在域名根目录或任意子路径。
+构建产物在 `dist/`。`base` 为 `./`，可部署在域名根目录或任意子路径。
 
 离线单文件：
 
@@ -43,115 +77,103 @@ npm run build
 npm run single
 ```
 
-生成 `dist/standalone.html`，照片、缩略图和两首 BGM 全部内联，可直接双击用浏览器打开。最终交付副本保存在 `delivery/standalone.html`。
+生成 `dist/standalone.html`，照片、缩略图、海报、两首 BGM 和信件样式全部内联。单文件不依赖网络，适合直接发给对方离线打开，但文件较大。
 
-当前最终构建：
+## 质量入口
 
-- JS：`index-8qSr2ylU.js`，800.54 kB，gzip 214.20 kB
-- CSS：`style-TOiobV5u.css`，24.41 kB，gzip 6.03 kB
-- 离线单文件：12,128,061 字节
-- 公开预览：GitHub Pages HTTP 200，已在真实 Chrome 中走通点星、照片和信件
-
-## 个性化配置
-
-所有用户可改的文字和开关集中在 `src/config.js`：
-
-- 网站标题、眉题、副标题、收件人称呼、祝福、页脚、纪念日期。
-- 照片数组：`file`、`id`、`order`、`aspect`、`title`、`date`、`place`、`note`。
-- 星星提示、彩蛋文案。
-- 信件开关、入口文字、称呼、正文段落、落款和日期。
-- 主题色、雪量、画质上限。
-- 声音默认开关与音量。
-
-音乐路径、曲名、作者、许可、音量、淡入淡出和场景映射集中在 `src/config/audio.js`。
-
-照片文案使用 `file` 匹配，不再依赖数组下标。即使照片文件顺序改变，文案也不会错位。
-
-## 替换照片
-
-推荐使用批量导入脚本：
-
-```bash
-node tools/import-photos.mjs "C:\path\to\our-photos" --out src/assets/photos --clean
-```
-
-脚本会：
-
-- 按文件名自然排序；
-- 读取真实宽高比，按长边 1800px 输出 WebP；
-- 生成 480px 缩略图；
-- 默认去除 EXIF、GPS 和相机元数据；
-- 输出 `photos.manifest.json` 与 `photos.config.example.js`，方便粘贴到 `src/config.js`。
-
-详细步骤、构图建议、隐私边界和常见错误见 `docs/V6-照片替换教程.md`。
-
-## 音乐
-
-两首 BGM 都是 SeedMusic 生成的原创纯音乐，处理成 52–53 秒无缝循环，随静态构建一起部署，不依赖第三方在线播放接口。
-
-- 圣诞场景：`src/assets/audio/christmas-nocturne.m4a`
-- 回忆场景：`src/assets/audio/memory-nocturne.m4a`
-- 原始生成文件：`docs/audio-source/`
-- 来源、许可、循环处理和替换方法见 `docs/V6-音乐来源与许可.md`
-
-## 测试
-
-```bash
-npm test
-npm run build
-npm run e2e:v6
-```
-
-`npm test` 覆盖照片映射、排序、真实宽高比、空照片占位和 12/24 张丝带布局。
-
-先运行 `npm run dev`，另开一个终端运行 `npm run e2e:v6`。审计脚本会连接 `http://127.0.0.1:5173/`，跑桌面、移动端、自动播放受限、音频加载失败、信件、连续浏览和退出彩蛋流程；报告写入 `reports/v6-audit.json`。
-
-24 张照片压力测试入口：
-
-```bash
-npm run build:24
-npm run preview:24
-```
-
-然后打开 `http://127.0.0.1:4174/`；测试夹具在 `tests/fixtures/photos24/`。
-
-真实录屏：
-
-```bash
-node tools/record-v6-demo.mjs
-```
-
-输出 `shots/demo/v6-egg-real-demo.mp4`。脚本录制真实 Chrome 页面，并从 `MusicManager` 的 WebAudio 总线取实际声音，不是静态截图拼接。
-
-## 隐私边界
-
-公开 GitHub Pages 不提供照片访问权限保护。星星彩蛋、信件入口和 `noindex` 只降低被发现和收录的概率，不是密码、不是登录、不是加密。
-
-如果这棵树要放到公开互联网上，请只使用你愿意被陌生人看到的照片；如果需要真正的私密访问，应改用带服务端鉴权的托管方案。详细说明见 `docs/V6-照片替换教程.md`。
+- `?quality=high`：电影级完整版
+- `?quality=low`：移动端优化 3D
+- `?quality=medium`：中间档
+- `?quality=compat`：映射到轻量 3D 档
+- `?adaptive=0`：关闭自动画质切换，便于复测
+- `?fallback=1`：静态兼容贺卡
+- `?diag=1`：应用内诊断面板
+- `/diag.html`：独立诊断页，不依赖 Three.js
+- `?bulblights=0`：关闭树冠局部灯，用于开灯前后对照
+- `?letter=ivory|midnight|memoir`：切换信笺主题
 
 ## 目录
 
-- `src/audio/`：Chimes 音效与 MusicManager
-- `src/config/`：音乐配置
-- `src/content/`：照片模型与异步照片清单
-- `src/ui/`：UI、照片焦点层、信件层
-- `src/world/`：三维场景、树、灯饰、星星、彩蛋状态机
-- `src/assets/photos/`：正式照片与缩略图
-- `src/assets/audio/`：正式 BGM
-- `docs/`：交付文档、来源说明、对比图、音频原始文件
-- `tools/`：构建、导入、审计、录屏、对比图脚本
-- `tests/`：单元测试与 24 张压力测试夹具
+```text
+src/
+  App.js                 场景启动、灯光预算、编译、魔法、照片与信件入口
+  config.js              标题、照片、信件、音乐和功能开关
+  core/                  相机、画质、资源、启动、后期、渲染健康
+  world/                 树、森林、木屋、雪地、礼物、装饰、星星、丝带
+  effects/               魔法光流与彩蛋状态机
+  audio/                 双场景 BGM 与音效
+  ui/                    照片层、信笺、诊断、静态贺卡
+public/
+  loading-poster*.webp   三套干净首屏海报
+  fallback-scene.webp    兼容贺卡场景图
+  diag.html              独立诊断页
+tools/                   海报、单文件、性能、发布审计和截图脚本
+reports/                 性能、发布审计、网络与验收报告
+docs/                    参考分析、替换教程、复测指南、回滚与许可记录
+```
+
+## 个性化
+
+所有用户可改的文字和开关集中在 `src/config.js`：
+
+- 网站标题、眉题、副标题、收件人称呼、祝福、页脚、纪念日期
+- 照片数组：`file`、`id`、`order`、`aspect`、`title`、`date`、`place`、`note`
+- 信件：称呼、标题、英文题签、正文、署名、日期、主题、是否启用
+- 音乐：开关、音量、曲目
+- 功能：照片、信件、星星彩蛋、诊断入口
+
+替换步骤见：
+
+- `docs/tutorials/照片和音乐替换教程.md`
+- `docs/tutorials/私人信件编辑教程.md`
+
+## 测试与报告
+
+```bash
+npm test
+node tools/v8-release-audit.mjs
+node tools/v8-perf-audit.mjs
+```
+
+- `npm test`：单元测试
+- `reports/v8-performance.json`：桌面与移动视口的 headless 性能基线
+- `reports/v8-release-audit.json`：发布回归结果与截图路径
+- `reports/v8-network-audit.md`：域名、DNS、TLS、GitHub Pages 与备用镜像实测
+- `reports/v8-mobile-compat.md`：移动端与微信兼容整改记录
+- `reports/v8-acceptance.md`：验收结论、证据与未验证项
+- `docs/tutorials/手机复测指南.md`：用户用手机复测的完整步骤
+
+headless 数值只用于回归比较，不是真实手机或微信性能。真实设备证据必须由用户手机上的诊断报告补齐。
+
+## 部署
+
+V8 的部署目标是 GitHub Pages 仓库 `evergreen-tree-v6` 的 `gh-pages` 分支下的独立 `v8/` 子路径。
+
+```bash
+npm run build
+# 将 dist/ 内容复制到 gh-pages worktree 的 v8/
+# 提交并推送 gh-pages 分支
+```
+
+部署后检查：
+
+```text
+https://xiaoyao109.github.io/evergreen-tree-v6/v8/
+https://xiaoyao109.github.io/evergreen-tree-v6/v8/diag.html
+https://xiaoyao109.github.io/evergreen-tree-v6/v8/assets/index-*.js
+```
+
+不要覆盖 `v7/` 或根目录。正式分享入口与备用入口的评估见 `reports/v8-network-audit.md`。
 
 ## 已知限制
 
-- 当前 12 张照片仍是 V5 的 AI 场景占位图，不是用户真实双人合照；正式交付前必须替换。
-- 当前音乐是 AI 原创纯音乐，适合私人礼物；若用于公开商业分发，请先按 SeedMusic 平台条款确认授权范围。
-- 焦点层对竖版照片的显示面积受手机屏幕宽度限制；在不裁头的前提下，无法让 4:5 竖图占满 19.5:9 手机全屏。
-- 真实设备测试覆盖本机 RTX 5060 Laptop 和 Chrome；未覆盖所有手机型号。
-- 浏览器自动播放策略因浏览器、系统、省电模式和用户设置而异；代码会显示声音入口，但不保证首次进入一定能自动出声。
-
-完整限制和回滚方案见 `docs/V6-已知限制与回滚.md`。
+- 已确认目标手机为 Honor Magic6 Pro、微信为最新版；系统浏览器具体版本、运营商和 Wi-Fi/移动网络仍需在真机上记录。
+- 没有第三方托管账号或授权，Cloudflare Pages、Vercel、Netlify 和国内对象存储/CDN 尚未部署；GitHub Pages 是当前唯一公开入口。
+- 静态兼容贺卡目前是“场景海报 + 轻雪 + CSS 魔法”，不是严格意义上的多层 2.5D 独立森林和木屋层。
+- 项目中的照片是占位图，信件是占位文案；真实双人合照和最终信件需要用户自行替换。
+- 公开静态网站没有真正的访问权限保护。正式上传私人照片和信件前，请确认公开访问风险。
 
 ## 许可
 
-Three.js 为 MIT。照片和树体枝叶纹理为 AI 生成占位素材。两首 BGM 为 SeedMusic 生成的原创纯音乐。第三方依赖和素材说明见 `public/THIRD-PARTY.txt` 与 `docs/V6-音乐来源与许可.md`。
+第三方素材、字体、音乐和设计参考的许可记录见 `docs/第三方素材与音乐许可记录.md`。未确认许可的参考图只用于设计分析，不进入公开构建。
+

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeGlowTexture, makeShadowTexture } from '../utils/textures.js';
+import { mergeStaticByMaterial } from './mergeStatic.js';
 import { makeRandom } from '../utils/math.js';
 
 /**
@@ -32,7 +33,10 @@ function createPhotoForest({ sampleHeight, texture, radius, count, minHeight, ma
     transparent: false,
     side: THREE.DoubleSide,
     depthWrite: true,
-    fog: false,
+    // 让 31/46/58 米的三层树环真正被夜雾分开。V7 为了让“森林不消失”
+    // 把雾关掉，结果所有树都同样清晰，像一堵贴纸墙；雾打开后近、中、远
+    // 才有连续的明度差，同时树林本身仍然完整可见。
+    fog: true,
     color: '#ffffff',
   }), count);
   mesh.name = `v5-photo-forest-${radius}`;
@@ -69,7 +73,7 @@ function createMidgroundTrees({ sampleHeight, texture, specs }) {
     transparent: false,
     side: THREE.DoubleSide,
     depthWrite: true,
-    fog: false,
+    fog: true,
     color: '#748b93',
   }), specs.length);
   mesh.name = 'v5-photo-midground';
@@ -97,6 +101,7 @@ function makeForestTexture({
   treeCount = 90,
   seed = 1,
   color = '#1b383b',
+  snow = '#9fb6b8',
   minHeight = 0.32,
   maxHeight = 0.8,
   blur = 1.1,
@@ -126,6 +131,16 @@ function makeForestTexture({
         ctx.lineTo(x, y + h * 0.002);
         ctx.closePath();
         ctx.fill();
+        // A restrained blue-white edge is what makes a photo forest read at
+        // 50 m in a night scene. Without it the tree line becomes a flat band.
+        ctx.strokeStyle = snow;
+        ctx.globalAlpha = 0.09 + 0.1 * Math.pow(1 - u, 1.4);
+        ctx.lineWidth = Math.max(0.7, h * 0.0018);
+        ctx.beginPath();
+        ctx.moveTo(x + side * half * 0.34, y + droop * 0.5);
+        ctx.lineTo(x + side * half * 0.94, y + droop * 1.15);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
       }
     }
     ctx.globalAlpha *= 0.75;
@@ -141,7 +156,12 @@ function makeForestTexture({
   for (let i = 0; i < treeCount; i += 1) {
     const x = 20 + i * spacing + random.range(-spacing * 0.45, spacing * 0.45);
     const h = height * random.range(minHeight, maxHeight);
-    drawPine(x, height * random.range(0.95, 1.02), h, h * random.range(0.1, 0.17));
+    const base = height * random.range(0.95, 1.02);
+    const w = h * random.range(0.1, 0.17);
+    // Draw wrapped copies so the cylinder has no hard vertical seam.
+    drawPine(x, base, h, w);
+    if (x < width * 0.14) drawPine(x + width, base, h, w);
+    if (x > width * 0.86) drawPine(x - width, base, h, w);
   }
   let output = canvas;
   if (blur > 0) {
@@ -314,28 +334,62 @@ function box(w, h, d, material, x, y, z, rx = 0, ry = 0, rz = 0) {
 }
 
 function createRoofSnow(side, material) {
-  const geometry = new THREE.PlaneGeometry(7.2, 3.35, 26, 12);
-  const position = geometry.attributes.position;
+  // A single displaced plane reads as a cloth thrown over the roof. Give the
+  // snow a real slab thickness, then break the eave and ridge with soft lumps
+  // so the silhouette stays organic at close range.
+  const slab = new THREE.BoxGeometry(7.2, 0.28, 3.38, 26, 1, 12);
+  const position = slab.attributes.position;
   for (let i = 0; i < position.count; i += 1) {
-    let x = position.getX(i);
-    let y = position.getY(i);
-    // 雪面不是一块平板：大尺度雪包 + 细碎风纹，边缘再轻微起伏。
-    const lift = 0.04
-      + Math.sin(x * 1.7 + y * 2.3) * 0.035
-      + Math.sin(x * 4.6 - y * 3.1 + 1.7) * 0.022
-      + Math.sin(y * 9.4 + x * 0.7) * 0.014;
-    position.setZ(i, lift);
-    if (Math.abs(x) > 3.45) x += Math.sign(x) * Math.sin(y * 3.1) * 0.035;
-    if (Math.abs(y) > 1.55) y += Math.sign(y) * Math.sin(x * 2.6) * 0.045;
-    position.setXY(i, x, y);
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    if (y > 0) {
+      const lift = 0.015
+        + Math.sin(x * 1.7 + z * 2.3) * 0.035
+        + Math.sin(x * 4.6 - z * 3.1 + 1.7) * 0.022
+        + Math.sin(z * 9.4 + x * 0.7) * 0.012;
+      position.setY(i, 0.14 + lift);
+    }
+    if (Math.abs(x) > 3.55) {
+      position.setX(i, x + Math.sign(x) * Math.sin(z * 3.1) * 0.025);
+    }
   }
-  geometry.rotateX(-Math.PI / 2);
-  geometry.rotateX(side * 0.61);
-  geometry.translate(0, 4.35, side * 1.25);
-  geometry.computeVertexNormals();
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = `v5-roof-snow-${side}`;
-  return mesh;
+  slab.computeVertexNormals();
+  slab.rotateX(side * 0.61);
+  slab.translate(0, 4.3, side * 1.25);
+
+  const snowMesh = new THREE.Mesh(slab, material);
+  snowMesh.name = `v5-roof-snow-${side}`;
+
+  const group = new THREE.Group();
+  group.name = `v5-roof-snow-group-${side}`;
+  group.add(snowMesh);
+
+  // Soft snow lumps: eave lip, ridge cap, and a few wind drifts on the slope.
+  const lumps = [];
+  for (let i = 0; i < 15; i += 1) {
+    const t = i / 14;
+    const x = -3.35 + t * 6.7 + ((i * 17) % 5 - 2) * 0.035;
+    const r = 0.32 + ((i * 13) % 7) * 0.03;
+    const eave = new THREE.SphereGeometry(1, 7, 5);
+    eave.scale(r * 1.55, 0.085 + (i % 3) * 0.01, 0.21 + (i % 4) * 0.016);
+    eave.translate(x, 3.42 + (i % 3) * 0.008, side * 2.9);
+    lumps.push(eave);
+  }
+  for (let i = 0; i < 11; i += 1) {
+    const x = -3.2 + (i / 10) * 6.4;
+    const ridge = new THREE.SphereGeometry(1, 7, 5);
+    const r = 0.28 + ((i * 7) % 5) * 0.025;
+    ridge.scale(r * 1.35, 0.11, 0.24);
+    ridge.translate(x, 4.8 + (i % 2) * 0.008, (i % 3 - 1) * 0.045);
+    lumps.push(ridge);
+  }
+  const lumpGeo = mergeGeometries(lumps, false);
+  lumps.forEach((geo) => geo.dispose());
+  const lumpMesh = new THREE.Mesh(lumpGeo, material);
+  lumpMesh.name = `v5-roof-snow-lumps-${side}`;
+  group.add(lumpMesh);
+  return group;
 }
 
 function makeSmokeTexture(size = 128) {
@@ -361,7 +415,176 @@ function makeSmokeTexture(size = 128) {
   return texture;
 }
 
-function createCabin({ x, z, sampleHeight }) {
+function makeWoodTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const random = makeRandom(811);
+  const grad = ctx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0, '#8a6245');
+  grad.addColorStop(0.42, '#6b4a34');
+  grad.addColorStop(1, '#4b3225');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+  // Long grain, not random noise. A log wall reads as wood because the lines
+  // run continuously along the log and gather into occasional knots.
+  for (let i = 0; i < 90; i += 1) {
+    const y = random.range(0, size);
+    const amp = random.range(1, 5);
+    const alpha = random.range(0.02, 0.12);
+    ctx.strokeStyle = random.next() > 0.5 ? `rgba(18,9,6,${alpha})` : `rgba(190,140,96,${alpha * 0.55})`;
+    ctx.lineWidth = random.range(0.5, 2.2);
+    ctx.beginPath();
+    for (let x = -20; x <= size + 20; x += 14) {
+      const yy = y + Math.sin(x * 0.022 + i) * amp + Math.sin(x * 0.071 + i * 2.7) * amp * 0.35;
+      if (x < 0) ctx.moveTo(x, yy);
+      else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+  for (let i = 0; i < 7; i += 1) {
+    const x = random.range(40, size - 40);
+    const y = random.range(40, size - 40);
+    const r = random.range(4, 11);
+    ctx.strokeStyle = 'rgba(16,8,5,0.28)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * 0.48, random.range(-0.3, 0.3), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(16,8,5,0.16)';
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 1.7, r * 0.8, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(3, 1);
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function makeSnowGrainTexture(size = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#8b8b8b';
+  ctx.fillRect(0, 0, size, size);
+  const random = makeRandom(4921);
+  for (let i = 0; i < 2600; i += 1) {
+    const x = random.range(0, size);
+    const y = random.range(0, size);
+    const r = random.range(0.4, 2.2);
+    const light = random.range(0.3, 1);
+    ctx.fillStyle = `rgba(255,255,255,${0.08 + light * 0.18})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.07)';
+    ctx.beginPath();
+    ctx.arc(x + r * 0.8, y + r * 0.6, r * 0.65, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(5, 3);
+  return texture;
+}
+
+function makeWindowTexture(size = 256) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Deep amber glass, brighter near the table lamp rather than evenly lit.
+  const grad = ctx.createLinearGradient(0, 0, 0, size);
+  grad.addColorStop(0, '#8b4a24');
+  grad.addColorStop(0.28, '#d98a42');
+  grad.addColorStop(0.62, '#ffd18a');
+  grad.addColorStop(0.84, '#ffb466');
+  grad.addColorStop(1, '#7d3a22');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  const lamp = ctx.createRadialGradient(size * 0.62, size * 0.61, 2, size * 0.62, size * 0.61, size * 0.36);
+  lamp.addColorStop(0, 'rgba(255,252,226,0.98)');
+  lamp.addColorStop(0.18, 'rgba(255,230,168,0.7)');
+  lamp.addColorStop(0.55, 'rgba(255,180,94,0.18)');
+  lamp.addColorStop(1, 'rgba(255,150,70,0)');
+  ctx.fillStyle = lamp;
+  ctx.fillRect(0, 0, size, size);
+
+  // Heavy curtains gathered at both edges: irregular folds read as fabric,
+  // and the dark edges stop the pane from looking like an orange sticker.
+  for (const side of [0, 1]) {
+    const x0 = side === 0 ? 0 : size;
+    const dir = side === 0 ? 1 : -1;
+    const curtain = ctx.createLinearGradient(x0, 0, x0 + dir * size * 0.3, 0);
+    curtain.addColorStop(0, 'rgba(55,20,22,0.94)');
+    curtain.addColorStop(0.55, 'rgba(91,33,31,0.82)');
+    curtain.addColorStop(0.82, 'rgba(126,53,40,0.55)');
+    curtain.addColorStop(1, 'rgba(126,53,40,0)');
+    ctx.fillStyle = curtain;
+    ctx.beginPath();
+    ctx.moveTo(x0, 0);
+    ctx.lineTo(x0 + dir * size * (0.22 + Math.sin(2.7) * 0.015), 0);
+    for (let y = 0; y <= size; y += 16) {
+      const wave = Math.sin(y * 0.06 + side * 1.4) * size * 0.012;
+      ctx.lineTo(x0 + dir * (size * 0.2 + wave), y);
+    }
+    ctx.lineTo(x0, size);
+    ctx.closePath();
+    ctx.fill();
+    for (let i = 0; i < 4; i += 1) {
+      ctx.strokeStyle = `rgba(28,10,11,${0.16 + i * 0.03})`;
+      ctx.lineWidth = size * 0.012;
+      ctx.beginPath();
+      const bx = x0 + dir * size * (0.035 + i * 0.045);
+      ctx.moveTo(bx, 0);
+      for (let y = 0; y <= size; y += 18) {
+        ctx.lineTo(bx + Math.sin(y * 0.05 + i) * size * 0.008, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // Table lamp silhouette and a low shelf: two quiet signs of a room beyond.
+  ctx.fillStyle = 'rgba(68,29,18,0.55)';
+  ctx.fillRect(size * 0.32, size * 0.74, size * 0.34, size * 0.035);
+  ctx.fillStyle = 'rgba(64,27,18,0.72)';
+  ctx.beginPath();
+  ctx.moveTo(size * 0.58, size * 0.52);
+  ctx.lineTo(size * 0.7, size * 0.52);
+  ctx.lineTo(size * 0.74, size * 0.7);
+  ctx.lineTo(size * 0.54, size * 0.7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillRect(size * 0.63, size * 0.7, size * 0.025, size * 0.06);
+
+  // Bottom sill shadow and a faint top reflection.
+  const bottom = ctx.createLinearGradient(0, size * 0.8, 0, size);
+  bottom.addColorStop(0, 'rgba(38,14,10,0)');
+  bottom.addColorStop(1, 'rgba(38,14,10,0.7)');
+  ctx.fillStyle = bottom;
+  ctx.fillRect(0, size * 0.8, size, size * 0.2);
+  const top = ctx.createLinearGradient(0, 0, 0, size * 0.2);
+  top.addColorStop(0, 'rgba(255,245,208,0.5)');
+  top.addColorStop(1, 'rgba(255,245,208,0)');
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, size, size * 0.2);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}
+
+function createCabin({ x, z, sampleHeight, mobile = false }) {
   const group = new THREE.Group();
   group.name = 'v5-cabin';
   const y = sampleHeight(x, z) - 0.01;
@@ -384,16 +607,43 @@ function createCabin({ x, z, sampleHeight }) {
   contact.scale.set(4.7, 3.5, 1);
   group.add(contact);
 
-  const wood = new THREE.MeshStandardMaterial({ color: '#4a2e22', roughness: 0.88, metalness: 0 });
-  const woodDark = new THREE.MeshStandardMaterial({ color: '#2f1d18', roughness: 0.9 });
-  const stone = new THREE.MeshStandardMaterial({ color: '#5d5b55', roughness: 0.96 });
+  const woodTexture = makeWoodTexture();
+  const wood = new THREE.MeshStandardMaterial({
+    color: '#bd906c',
+    map: woodTexture,
+    bumpMap: woodTexture,
+    bumpScale: 0.018,
+    roughness: 0.8,
+    metalness: 0,
+    emissive: '#1d1109',
+    emissiveIntensity: 0.26,
+    envMapIntensity: 0.22,
+  });
+  const woodDark = new THREE.MeshStandardMaterial({
+    color: '#6d4e3a',
+    map: woodTexture,
+    bumpMap: woodTexture,
+    bumpScale: 0.016,
+    roughness: 0.86,
+  });
+  const stone = new THREE.MeshStandardMaterial({ color: '#6d6962', roughness: 0.94 });
   const snowMat = makeSnowMaterial();
-  const roofMat = new THREE.MeshStandardMaterial({ color: '#2b2421', roughness: 0.84, metalness: 0.05 });
+  const roofSnowMat = makeSnowMaterial();
+  roofSnowMat.color.set('#c8dada');
+  roofSnowMat.roughness = 0.74;
+  roofSnowMat.envMapIntensity = 0.3;
+  roofSnowMat.bumpMap = makeSnowGrainTexture();
+  roofSnowMat.bumpScale = 0.035;
+  const roofMat = new THREE.MeshStandardMaterial({ color: '#3c312c', roughness: 0.86, metalness: 0.04 });
+  const windowTexture = makeWindowTexture();
   const warmMat = new THREE.MeshStandardMaterial({
-    color: '#ffc98d',
-    emissive: '#ff8a38',
+    color: '#d9b08a',
+    map: windowTexture,
+    emissive: '#ffb15e',
+    emissiveMap: windowTexture,
     emissiveIntensity: 0.62,
-    roughness: 0.42,
+    roughness: 0.3,
+    metalness: 0.02,
     toneMapped: true,
   });
 
@@ -402,16 +652,16 @@ function createCabin({ x, z, sampleHeight }) {
 
   // 原木墙：每根水平圆木都有端头和阴影，不是一整块木纹贴图。
   const logs = [];
-  for (let i = 0; i < 10; i += 1) {
-    const ly = 0.46 + i * 0.245;
+  for (let i = 0; i < 14; i += 1) {
+    const ly = 0.43 + i * 0.202;
     for (const side of [-1, 1]) {
-      const geo = new THREE.CylinderGeometry(0.14, 0.14, 6.0, 7, 1);
+      const geo = new THREE.CylinderGeometry(0.155, 0.155, 6.0, 9, 1);
       geo.rotateZ(Math.PI / 2);
       geo.translate(0, ly, side * 2.58);
       logs.push(geo);
     }
     for (const side of [-1, 1]) {
-      const geo = new THREE.CylinderGeometry(0.14, 0.14, 5.1, 7, 1);
+      const geo = new THREE.CylinderGeometry(0.155, 0.155, 5.1, 9, 1);
       geo.rotateX(Math.PI / 2);
       geo.translate(side * 2.98, ly, 0);
       logs.push(geo);
@@ -421,33 +671,67 @@ function createCabin({ x, z, sampleHeight }) {
   logs.forEach((g) => g.dispose());
   group.add(new THREE.Mesh(logGeo, wood));
 
-  // 山墙
-  const gableShape = new THREE.Shape();
-  gableShape.moveTo(-2.98, 0);
-  gableShape.lineTo(0, 2.15);
-  gableShape.lineTo(2.98, 0);
-  gableShape.closePath();
-  const gableGeo = new THREE.ShapeGeometry(gableShape);
+  // 转角原木端头与压条：把四角从“两个盒子相交”变成真实木屋构造。
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1]) {
+      group.add(box(0.22, 3.12, 0.22, woodDark, sx * 3.0, 1.92, sz * 2.6));
+    }
+  }
+  for (const sx of [-1, 1]) {
+    group.add(box(0.16, 3.06, 0.18, woodDark, sx * 3.04, 1.9, 2.63));
+    group.add(box(0.18, 3.06, 0.16, woodDark, sx * 3.04, 1.9, -2.63));
+  }
+
+  // 山墙：用一层层缩短的圆木堆出三角形。方盒会在斜边上形成明显的台阶，
+  // 圆柱端头才有真实原木被锯断后的圆弧轮廓。
   for (const side of [-1, 1]) {
-    const gable = new THREE.Mesh(gableGeo, woodDark);
-    gable.position.set(0, 2.9, side * 2.56);
-    if (side < 0) gable.rotation.y = Math.PI;
+    const gableLogs = [];
+    for (let i = 0; i < 13; i += 1) {
+      const y = 2.92 + i * 0.165;
+      const width = 5.92 * (1 - i / 14.2);
+      const geo = new THREE.CylinderGeometry(0.086, 0.086, width, 8, 1);
+      geo.rotateZ(Math.PI / 2);
+      geo.translate(0, y, side * 2.55);
+      gableLogs.push(geo);
+    }
+    const merged = mergeGeometries(gableLogs, false);
+    gableLogs.forEach((geo) => geo.dispose());
+    const gable = new THREE.Mesh(merged, wood);
+    gable.name = `v8-gable-logs-${side}`;
     group.add(gable);
+  }
+
+  // 山墙小窗：只在近景出现，却让木屋从“模型”变成有人住的房子。
+  for (const side of [-1, 1]) {
+    const wx = side * 1.0;
+    const wy = 3.96;
+    group.add(box(0.44, 0.36, 0.1, woodDark, wx, wy, side * 2.72));
+    const pane = box(0.32, 0.26, 0.06, warmMat, wx, wy, side * 2.78);
+    group.add(pane);
+    group.add(box(0.04, 0.26, 0.08, woodDark, wx, wy, side * 2.81));
+    group.add(box(0.32, 0.04, 0.08, woodDark, wx, wy, side * 2.81));
+    group.add(box(0.38, 0.04, 0.07, woodDark, wx, wy + 0.2, side * 2.82));
+    group.add(box(0.38, 0.04, 0.07, woodDark, wx, wy - 0.2, side * 2.82));
+    group.add(box(0.04, 0.4, 0.07, woodDark, wx - 0.19, wy, side * 2.82));
+    group.add(box(0.04, 0.4, 0.07, woodDark, wx + 0.19, wy, side * 2.82));
   }
 
   // 屋顶和厚积雪：屋檐明显外挑，雪层有厚度。
   for (const side of [-1, 1]) {
     const roof = box(7.1, 0.22, 3.4, roofMat, 0, 4.12, side * 1.24, side * 0.61, 0, 0);
     group.add(roof);
-    group.add(createRoofSnow(side, snowMat));
+    group.add(createRoofSnow(side, roofSnowMat));
   }
-  group.add(box(7.5, 0.2, 0.24, snowMat, 0, 4.74, 0));
+  const ridgeSnow = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.19, 7.55, 9), roofSnowMat);
+  ridgeSnow.rotation.z = Math.PI / 2;
+  ridgeSnow.position.set(0, 4.8, 0);
+  group.add(ridgeSnow);
 
   // 屋檐的雪舌与冰凌：白色盒子只能算雪层，真正让它有厚度的是下垂的雪沿。
   for (const side of [-1, 1]) {
-    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 7.15, 7), snowMat);
+    const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.19, 7.15, 8), roofSnowMat);
     roll.rotation.z = Math.PI / 2;
-    roll.position.set(0, 3.3, side * 2.86);
+    roll.position.set(0, 3.38, side * 2.87);
     group.add(roll);
   }
   const icicles = [];
@@ -473,12 +757,53 @@ function createCabin({ x, z, sampleHeight }) {
   })));
 
   // 门
-  const doorMat = new THREE.MeshStandardMaterial({ color: '#3d271c', roughness: 0.9 });
+  const doorMat = new THREE.MeshStandardMaterial({
+    color: '#7d5338',
+    map: woodTexture,
+    bumpMap: woodTexture,
+    bumpScale: 0.02,
+    roughness: 0.84,
+  });
   group.add(box(1.02, 1.9, 0.16, doorMat, 0, 1.4, 2.7));
   group.add(box(0.07, 2.02, 0.2, woodDark, -0.56, 1.4, 2.72));
   group.add(box(0.07, 2.02, 0.2, woodDark, 0.56, 1.4, 2.72));
   group.add(box(1.22, 0.09, 0.2, woodDark, 0, 2.43, 2.72));
   group.add(box(0.1, 0.1, 0.1, new THREE.MeshStandardMaterial({ color: '#c9a45c', metalness: 1, roughness: 0.3 }), 0.38, 1.35, 2.8));
+  // 门板压条：把平板门拆成几块真实木板。
+  for (const dx of [-0.31, 0, 0.31]) {
+    group.add(box(0.018, 1.72, 0.035, woodDark, dx, 1.4, 2.79));
+  }
+
+  // 门廊：出挑小屋顶、两根立柱、两级台阶，给木屋一个真实入口尺度。
+  group.add(box(2.0, 0.14, 1.25, roofMat, 0, 2.86, 3.15, 0.08, 0, 0));
+  group.add(box(2.12, 0.11, 1.35, snowMat, 0, 2.96, 3.16, 0.08, 0, 0));
+  // 门廊雪檐：一条圆润的下垂雪沿，避免小屋顶像一块白色直板。
+  const porchSnow = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 2.14, 9), snowMat);
+  porchSnow.rotation.z = Math.PI / 2;
+  porchSnow.position.set(0, 2.93, 3.79);
+  group.add(porchSnow);
+  for (const px of [-0.82, 0.82]) {
+    group.add(box(0.11, 1.45, 0.11, woodDark, px, 2.18, 3.58));
+    group.add(box(0.2, 0.12, 0.2, stone, px, 1.47, 3.58));
+  }
+  group.add(box(1.5, 0.12, 0.65, woodDark, 0, 0.48, 3.05));
+  group.add(box(1.75, 0.12, 0.72, snowMat, 0, 0.56, 3.12));
+  // 门前被踩出来的浅雪径，打破“木屋直接插在雪板上”的接触关系。
+  const path = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.6, 7.2, 12, 24),
+    new THREE.MeshStandardMaterial({
+      color: '#c9d7d8',
+      roughness: 0.92,
+      metalness: 0,
+      transparent: true,
+      opacity: 0.48,
+      depthWrite: false,
+    }),
+  );
+  path.rotation.x = -Math.PI / 2;
+  path.position.set(0.4, 0.035, 5.4);
+  path.name = 'v8-cabin-snow-path';
+  group.add(path);
 
   // 门上的小松枝花环，给木屋一个可读的圣诞入口。
   const wreathMat = new THREE.MeshStandardMaterial({ color: '#1f4a2f', roughness: 0.86, metalness: 0 });
@@ -494,6 +819,21 @@ function createCabin({ x, z, sampleHeight }) {
   }
   group.add(box(0.16, 0.05, 0.05, berryMat, 0, 2.05, 2.87, 0, 0, 0.35));
 
+  // 窗光外溢。真正让木屋温暖的，是玻璃外那一小圈空气和被照亮的窗台雪。
+  for (const wx of [-1.75, 1.75]) {
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: makeGlowTexture(128),
+      color: '#ffad61',
+      transparent: true,
+      opacity: 0.24,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }));
+    glow.position.set(wx, 1.76, 2.9);
+    glow.scale.set(2.1, 1.5, 1);
+    group.add(glow);
+  }
+
   // 两扇暖窗，带窗框、十字棂和窗台雪。
   for (const wx of [-1.75, 1.75]) {
     group.add(box(1.15, 1.05, 0.12, woodDark, wx, 1.75, 2.68));
@@ -502,6 +842,11 @@ function createCabin({ x, z, sampleHeight }) {
     group.add(box(0.06, 0.82, 0.08, woodDark, wx, 1.75, 2.79));
     group.add(box(0.92, 0.06, 0.08, woodDark, wx, 1.75, 2.79));
     group.add(box(1.3, 0.13, 0.3, snowMat, wx, 1.19, 2.76));
+    // 窗框外沿的窄木条，避免窗洞像贴上去的橙色贴纸。
+    group.add(box(1.06, 0.06, 0.18, woodDark, wx, 2.29, 2.78));
+    group.add(box(1.06, 0.05, 0.16, woodDark, wx, 1.25, 2.78));
+    group.add(box(0.09, 0.92, 0.18, woodDark, wx - 0.49, 1.75, 2.78));
+    group.add(box(0.09, 0.92, 0.18, woodDark, wx + 0.49, 1.75, 2.78));
   }
 
   // 烟囱与烟
@@ -535,18 +880,35 @@ function createCabin({ x, z, sampleHeight }) {
       map: makeGlowTexture(128),
       color: '#ff9c4c',
       transparent: true,
-      opacity: 0.36,
+      opacity: 0.06,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }),
   );
   glow.position.set(0, 2.0, 3.15);
-  glow.scale.set(3.4, 2.6, 1);
+  glow.scale.set(1.7, 1.4, 1);
   group.add(glow);
 
   group.userData.glow = glow;
   group.userData.warmMat = warmMat;
   group.userData.smoke = smoke;
+
+  // A low, close fill keeps the log joints readable at normal viewing
+  // distance. It is deliberately weaker than the window light so the cabin
+  // still reads as a dark silhouette against the snow.
+  // 移动端木屋在画面里只占很小一块，窗光自发光和门口暖色溢光已经足够；
+  // 额外一盏 12 米半径的点光会让所有标准材质永久多算一次衰减。
+  if (!mobile) {
+    const facadeFill = new THREE.PointLight('#ffd0a2', 3.4, 11, 1.95);
+    facadeFill.name = 'v8-cabin-fill';
+    facadeFill.position.set(1.2, 3.25, 6.1);
+    group.add(facadeFill);
+  }
+
+  // The cabin is built from dozens of small boxes so its carpentry reads at
+  // close range. None of them moves; bake them into one mesh per material so
+  // a phone does not pay 40 draw calls for a house that occupies 100 px.
+  mergeStaticByMaterial(group, { name: 'v8-cabin-merged' });
 
   return {
     group,
@@ -571,7 +933,7 @@ function createLantern({ x, z, scale = 1, sampleHeight }) {
   const glass = new THREE.MeshStandardMaterial({
     color: '#ffd09a',
     emissive: '#ff9c45',
-    emissiveIntensity: 0.65,
+    emissiveIntensity: 0.34,
     roughness: 0.34,
     metalness: 0,
     toneMapped: true,
@@ -599,21 +961,105 @@ function createLantern({ x, z, scale = 1, sampleHeight }) {
       map: makeGlowTexture(128),
       color: '#ffb768',
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.08,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }),
   );
   glow.position.y = 2.58 * scale;
-  glow.scale.set(1.9 * scale, 1.9 * scale, 1);
+  glow.scale.set(1.55 * scale, 1.55 * scale, 1);
   group.add(glow);
   group.userData.glow = glow;
   return group;
 }
 
-export function createV5Environment({ sampleHeight = () => 0 } = {}) {
+function createForestBackdrop({ mobile = false } = {}) {
+  const group = new THREE.Group();
+  group.name = 'v8-forest-backdrop';
+
+  // The instanced photo forest is the main forest, but it depends on three
+  // PNGs and on a working instanced path. A tablet or an in-app browser can
+  // lose that layer for reasons unrelated to the rest of the scene. These two
+  // enormous, cheap cylinders guarantee a readable tree line in every mode.
+  // They are deliberately behind the real forest; they are a safety net, not
+  // a replacement for the 360° instanced trees.
+  const layers = [
+    {
+      radius: 80,
+      height: 31,
+      y: 4.2,
+      repeat: 3,
+      color: '#263943',
+      opacity: 0.95,
+      seed: 101,
+      blur: 1.6,
+      trees: 120,
+    },
+    {
+      radius: 59,
+      height: 24,
+      y: 0.6,
+      repeat: 5,
+      color: '#314750',
+      opacity: 0.9,
+      seed: 211,
+      blur: 1.1,
+      trees: 150,
+    },
+  ];
+  const materials = [];
+  const geometries = [];
+  for (const layer of layers) {
+    const texture = makeForestTexture({
+      width: mobile ? 2048 : 4096,
+      height: mobile ? 512 : 1024,
+      treeCount: mobile ? Math.round(layer.trees * 0.62) : layer.trees,
+      seed: layer.seed,
+      color: layer.color,
+      snow: '#9fb7b8',
+      minHeight: 0.55,
+      maxHeight: 0.9,
+      blur: mobile ? Math.max(0.7, layer.blur - 0.4) : layer.blur,
+    });
+    texture.repeat.set(layer.repeat, 1);
+    const geometry = new THREE.CylinderGeometry(layer.radius, layer.radius, layer.height, 96, 1, true);
+    const material = new THREE.MeshBasicMaterial({
+      map: texture,
+      color: '#ffffff',
+      alphaTest: 0.16,
+      transparent: false,
+      side: THREE.BackSide,
+      depthWrite: true,
+      fog: true,
+      toneMapped: true,
+    });
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.y = layer.y;
+    mesh.rotation.y = layer.seed * 0.1;
+    mesh.name = `v8-forest-backdrop-${layer.radius}`;
+    mesh.frustumCulled = false;
+    group.add(mesh);
+    materials.push(material);
+    geometries.push(geometry);
+  }
+  return {
+    group,
+    dispose() {
+      for (const material of materials) {
+        material.map?.dispose();
+        material.dispose();
+      }
+      for (const geometry of geometries) geometry.dispose();
+    },
+  };
+}
+
+export function createV5Environment({ sampleHeight = () => 0, mobile = false } = {}) {
   const group = new THREE.Group();
   group.name = 'v5-environment';
+
+  const backdrop = createForestBackdrop({ mobile });
+  group.add(backdrop.group);
 
   // ---- 远景与中景：真实冷杉照片剪影 -------------------------------------
   // 程序化锥体在夜里会露出整齐的齿状边缘，改成带透明通道的完整冷杉照片。
@@ -710,8 +1156,8 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
   }));
 
   // ---- 木屋 -------------------------------------------------------------
-  const cabin = createCabin({ x: -13.0, z: -19.0, sampleHeight });
-  cabin.group.scale.setScalar(0.88);
+  const cabin = createCabin({ x: -12.4, z: -18.2, sampleHeight, mobile });
+  cabin.group.scale.setScalar(0.94);
   group.add(cabin.group);
 
   // ---- 灯笼 -------------------------------------------------------------
@@ -723,12 +1169,14 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
   for (const lantern of lanterns) group.add(lantern);
 
   // ---- 木屋暖光 ---------------------------------------------------------
-  const cabinLight = new THREE.PointLight('#ffae67', 9, 18, 1.7);
-  cabinLight.position.set(-12.2, 2.1, -15.8);
+  const cabinLight = new THREE.PointLight('#ffae67', 12, 18, 1.8);
+  cabinLight.position.set(-10.9, 3.1, -13.9);
   group.add(cabinLight);
-  const pathLight = new THREE.PointLight('#ffc07b', 6, 10, 1.8);
-  pathLight.position.set(-8.2, 1.8, -9.0);
-  group.add(pathLight);
+  if (!mobile) {
+    const pathLight = new THREE.PointLight('#ffc07b', 6, 10, 1.8);
+    pathLight.position.set(-8.2, 1.8, -9.0);
+    group.add(pathLight);
+  }
 
   // 门口雪地被暖光照亮的一块柔光，补足点光源在地面上的衰减。
   const spill = new THREE.Mesh(
@@ -751,9 +1199,30 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
   return {
     group,
     cabin,
+    getForestState() {
+      const forests = [];
+      group.traverse((object) => {
+        if (!object.isMesh || !/forest|midground/.test(object.name)) return;
+        const material = object.material;
+        forests.push({
+          name: object.name,
+          visible: object.visible,
+          instances: object.count ?? 1,
+          texture: material?.map?.image
+            ? {
+              complete: material.map.image.complete ?? (material.map.isCanvasTexture ? true : null),
+              width: material.map.image.width || 0,
+              height: material.map.image.height || 0,
+            }
+            : null,
+          materialVisible: material?.visible !== false,
+        });
+      });
+      return forests;
+    },
     update(time, camera) {
       const cabinGlow = cabin.group.userData.glow;
-      if (cabinGlow) cabinGlow.material.opacity = 0.31 + Math.sin(time * 1.3) * 0.018;
+      if (cabinGlow) cabinGlow.material.opacity = 0.06 + Math.sin(time * 1.3) * 0.006;
       const smoke = cabin.group.userData.smoke || [];
       for (let i = 0; i < smoke.length; i += 1) {
         const sprite = smoke[i];
@@ -769,9 +1238,9 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
       }
       for (let i = 0; i < lanterns.length; i += 1) {
         const glow = lanterns[i].userData.glow;
-        if (glow) glow.material.opacity = 0.24 + Math.sin(time * (0.8 + i * 0.15) + i * 2.1) * 0.035;
+        if (glow) glow.material.opacity = 0.14 + Math.sin(time * (0.8 + i * 0.15) + i * 2.1) * 0.02;
       }
-      cabinLight.intensity = 8.2 + Math.sin(time * 0.7) * 0.35;
+      cabinLight.intensity = 11.2 + Math.sin(time * 0.7) * 0.35;
       // 让木屋暖窗在照片展开时仍然可见，但不和丝带抢亮度。
       if (camera) {
         spill.material.opacity = 0.13 + Math.sin(time * 0.5) * 0.01;
@@ -779,6 +1248,7 @@ export function createV5Environment({ sampleHeight = () => 0 } = {}) {
     },
     dispose() {
       cabin.dispose();
+      backdrop.dispose();
       for (const lantern of lanterns) {
         lantern.traverse((o) => {
           if (o.geometry) o.geometry.dispose();

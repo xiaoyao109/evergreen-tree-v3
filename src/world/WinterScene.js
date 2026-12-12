@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { makeGlowTexture, makeShadowTexture } from '../utils/textures.js';
+import { mergeStaticByMaterial } from './mergeStatic.js';
 import { makeRandom } from '../utils/math.js';
 
 /**
@@ -572,6 +573,9 @@ export function createWinterScene({ sampleHeight = () => 0 } = {}) {
       shadowTexture,
     }));
   }
+  // Boxes, lids and ribbon bands are static. Merge by paper/ribbon material
+  // before the gift group is scaled for portrait, preserving that transform.
+  mergeStaticByMaterial(gifts, { name: 'v8-gift-merged' });
   group.add(gifts);
 
   // ---- 地面接触阴影 -----------------------------------------------------
