@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:55:32.026Z",
+  "generatedAt": "2026-12-12T16:53:37.614Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -87,9 +87,9 @@
         "measuredFps": 60,
         "fpsP50": 60,
         "fpsP10": 60,
-        "frameMsP50": 5.6,
+        "frameMsP50": 5.5,
         "frameMsP95": 6.1,
-        "frameMsP99": 25.3,
+        "frameMsP99": 23.2,
         "longFrames": 1,
         "severeFrames": 0,
         "severeMs": 0,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 221.51830160123885,
-          "y": 236.8458327641424
+          "x": 221.5136875304197,
+          "y": 236.86787293535122
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 83.10438217207619,
-        "y": 484.81621876432393,
+        "x": 83.09826515984578,
+        "y": 484.80622637915275,
         "visible": true,
-        "reveal": 0.9999999999728024,
-        "opacity": 0.9209529070913866,
+        "reveal": 0.9999999999691374,
+        "opacity": 0.9205907424406338,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -220,8 +220,8 @@
         "title": "写在这个圣诞夜",
         "paragraphs": 3,
         "paper": {
-          "client": 826,
-          "scroll": 826
+          "client": 810,
+          "scroll": 849
         }
       }
     },
@@ -242,16 +242,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 111.2,
+        "avgFps": 123.4,
         "measuredFps": 180,
-        "fpsP50": 117.2,
-        "fpsP10": 109.8,
+        "fpsP50": 126.5,
+        "fpsP10": 111.2,
         "frameMsP50": 5.6,
         "frameMsP95": 6.3,
-        "frameMsP99": 28.1,
-        "longFrames": 14,
+        "frameMsP99": 31.2,
+        "longFrames": 21,
         "severeFrames": 8,
-        "severeMs": 4746,
+        "severeMs": 3683,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -272,7 +272,7 @@
         "revealed": false,
         "letterHidden": true,
         "scripts": [
-          "http://127.0.0.1:4173/assets/lite-DRUTd9En.js"
+          "http://127.0.0.1:4173/assets/lite-BX2LRPou.js"
         ],
         "mainLoaded": false
       }
@@ -281,7 +281,7 @@
       "name": "lite: no Three.js / main bundle request",
       "pass": true,
       "detail": [
-        "http://127.0.0.1:4173/assets/lite-DRUTd9En.js"
+        "http://127.0.0.1:4173/assets/lite-BX2LRPou.js"
       ]
     },
     {
@@ -323,7 +323,7 @@
           "active": [
             "memory"
           ],
-          "currentTime": 2.2213333333333334
+          "currentTime": 2.24
         }
       }
     },
@@ -362,7 +362,7 @@
         "active": [
           "memory"
         ],
-        "currentTime": 2.2213333333333334
+        "currentTime": 2.24
       }
     },
     {

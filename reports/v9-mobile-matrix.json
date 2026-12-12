@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:56:56.576Z",
+  "generatedAt": "2026-12-12T16:56:57.609Z",
   "note": "Chromium mobile emulation, not a real Honor/WeChat device.",
   "devices": [
     {
@@ -103,11 +103,11 @@
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 5.9,
-          "frameMsP99": 24.4,
+          "frameMsP95": 6.1,
+          "frameMsP99": 24.2,
           "longFrames": 1,
-          "severeFrames": 1,
-          "severeMs": 203,
+          "severeFrames": 0,
+          "severeMs": 0,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -139,8 +139,8 @@
         },
         "overflow": 0,
         "star": {
-          "x": 205.179259000921,
-          "y": 224.09232070260998
+          "x": 205.180426759603,
+          "y": 224.07307457896525
         },
         "starButton": {
           "x": 125,
@@ -150,7 +150,7 @@
         },
         "titleBox": {
           "y": 22,
-          "h": 70.546875
+          "h": 124.546875
         }
       },
       "opened": {
@@ -258,15 +258,15 @@
             "height": 1688
           },
           "avgFps": 60,
-          "measuredFps": 106.8,
+          "measuredFps": 108.2,
           "fpsP50": 60,
           "fpsP10": 60,
-          "frameMsP50": 5.6,
-          "frameMsP95": 5.9,
-          "frameMsP99": 24.5,
+          "frameMsP50": 5.5,
+          "frameMsP95": 5.8,
+          "frameMsP99": 23.8,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 586,
+          "severeMs": 580,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -298,8 +298,8 @@
         },
         "overflow": 0,
         "star": {
-          "x": 221.53465783030026,
-          "y": 236.72738799485288
+          "x": 221.54054715195642,
+          "y": 236.69031814382916
         },
         "starButton": {
           "x": 140,
@@ -309,7 +309,7 @@
         },
         "titleBox": {
           "y": 22,
-          "h": 73
+          "h": 129.6875
         }
       },
       "opened": {
@@ -417,15 +417,15 @@
             "height": 1864
           },
           "avgFps": 60,
-          "measuredFps": 104.8,
+          "measuredFps": 106.4,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 5.9,
-          "frameMsP99": 23.8,
+          "frameMsP95": 6,
+          "frameMsP99": 23,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 618,
+          "severeMs": 589,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -457,8 +457,8 @@
         },
         "overflow": 0,
         "star": {
-          "x": 244.31024865500714,
-          "y": 261.3477509286711
+          "x": 244.30848100977414,
+          "y": 261.36289320819577
         },
         "starButton": {
           "x": 160,
@@ -468,7 +468,7 @@
         },
         "titleBox": {
           "y": 22,
-          "h": 76.296875
+          "h": 132.984375
         }
       },
       "opened": {
@@ -576,15 +576,15 @@
             "height": 780
           },
           "avgFps": 60,
-          "measuredFps": 111.3,
+          "measuredFps": 104.8,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 6,
-          "frameMsP99": 13,
+          "frameMsP95": 5.9,
+          "frameMsP99": 16.5,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 547,
+          "severeMs": 616,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -617,7 +617,7 @@
         "overflow": 0,
         "star": {
           "x": 422,
-          "y": 48.02378238910423
+          "y": 47.99646823973938
         },
         "starButton": {
           "x": 367,
@@ -627,7 +627,7 @@
         },
         "titleBox": {
           "y": 16,
-          "h": 59.390625
+          "h": 121.5
         }
       },
       "opened": {
@@ -740,7 +740,7 @@
           "fpsP10": 60,
           "frameMsP50": 5.6,
           "frameMsP95": 6,
-          "frameMsP99": 11.4,
+          "frameMsP99": 14.8,
           "longFrames": 0,
           "severeFrames": 0,
           "severeMs": 0,
@@ -775,8 +775,8 @@
         },
         "overflow": 0,
         "star": {
-          "x": 720,
-          "y": 76.59606082125275
+          "x": 719.9999999999999,
+          "y": 76.62264552827791
         },
         "starButton": {
           "x": 665,
@@ -786,7 +786,7 @@
         },
         "titleBox": {
           "y": 30,
-          "h": 128.421875
+          "h": 219.875
         }
       },
       "opened": {

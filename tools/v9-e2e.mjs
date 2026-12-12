@@ -118,7 +118,7 @@ try {
       await page.waitForTimeout(500);
       await shot(page, 'main-mobile-letter-envelope');
       await page.click('#letter-seal');
-      await page.waitForTimeout(1500);
+      await page.waitForTimeout(1900);
       const letter = await page.evaluate(() => ({
         stage: document.getElementById('letter')?.dataset.stage,
         title: document.getElementById('letter-title')?.textContent,
@@ -181,7 +181,7 @@ try {
     await page.click('#lite-letter-open');
     await page.waitForTimeout(450);
     await page.click('#letter-seal');
-    await page.waitForTimeout(1400);
+    await page.waitForTimeout(1900);
     const letter = await page.evaluate(() => ({
       stage: document.getElementById('letter')?.dataset.stage,
       paragraphs: document.querySelectorAll('#letter-body p').length,
