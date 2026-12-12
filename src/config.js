@@ -45,8 +45,9 @@ export const config = {
   letter: {
     enabled: true,
     hint: '还有一封信，想交给你',
-    theme: 'ivory', // ivory | midnight | memoir
+    theme: 'evergreen', // evergreen | midnight | keepsake
     kicker: 'A LETTER FOR YOU',
+    envelopeKicker: 'EVERGREEN · NOCTURNE',
     title: '写在这个圣诞夜',
     recipientName: '亲爱的你',
     envelopeNote: '这一封信，想在圣诞夜交给你',
@@ -58,6 +59,7 @@ export const config = {
       '谢谢你愿意和我一起，把普通的日子过成值得记住的夜晚。',
     ],
     closing: '圣诞快乐。',
+    signatureLatin: 'Ever yours',
     signature: '一直站在你身边的人',
     date: '2026 · 圣诞夜',
   },

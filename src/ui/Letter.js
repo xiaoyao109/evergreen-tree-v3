@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { StationerySound } from '../audio/StationerySound.js';
 
 /**
  * 私人信笺
@@ -18,12 +19,14 @@ export class Letter {
       envName: document.getElementById('letter-env-name'),
       envNote: document.getElementById('letter-env-note'),
       envHint: document.getElementById('letter-env-hint'),
+      envExcerpt: document.getElementById('letter-env-excerpt'),
       paper: document.getElementById('letter-paper'),
       kicker: document.getElementById('letter-kicker'),
       title: document.getElementById('letter-title'),
       salutation: document.getElementById('letter-salutation'),
       body: document.getElementById('letter-body'),
       closing: document.getElementById('letter-closing'),
+      signatureLatin: document.getElementById('letter-signature-latin'),
       signature: document.getElementById('letter-signature'),
       date: document.getElementById('letter-date'),
       close: document.getElementById('letter-close'),
@@ -34,6 +37,8 @@ export class Letter {
     this.stage = 'closed';
     this.lastFocus = null;
     this.timer = 0;
+    this.sound = new StationerySound();
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.abort = new AbortController();
     const signal = this.abort.signal;
 
@@ -68,17 +73,40 @@ export class Letter {
 
   applyTheme() {
     const queryTheme = new URLSearchParams(window.location.search).get('letter');
-    const allowed = new Set(['ivory', 'midnight', 'memoir']);
-    const theme = allowed.has(queryTheme) ? queryTheme : (config.letter?.theme || 'ivory');
+    const aliases = { ivory: 'evergreen', memoir: 'keepsake' };
+    const allowed = new Set(['evergreen', 'midnight', 'keepsake']);
+    const requested = aliases[queryTheme] || queryTheme;
+    const theme = allowed.has(requested) ? requested : (config.letter?.theme || 'evergreen');
     this.el.root.dataset.theme = theme;
+    this.applyWordmark(theme);
     return theme;
+  }
+
+  applyWordmark(theme) {
+    const file = {
+      evergreen: 'merry-christmas.svg',
+      midnight: 'merry-christmas-decorative-horizontal.svg',
+      keepsake: 'merry-christmas-modern.svg',
+    }[theme] || 'merry-christmas.svg';
+    for (const image of this.el.root.querySelectorAll('.env-wordmark, .paper-wordmark, .env-peek-wordmark')) {
+      const current = image.getAttribute('src') || '';
+      const inline = window.__EVERGREEN_INLINE_WORDMARKS__?.[file];
+      if (inline) image.setAttribute('src', inline);
+      else if (!current.startsWith('data:')) image.setAttribute('src', current.replace(/[^/]+$/, file));
+    }
   }
 
   fillContent() {
     const letter = config.letter;
-    this.el.envKicker.textContent = letter.kicker || 'A LETTER FOR YOU';
+    this.el.envKicker.textContent = letter.envelopeKicker || 'EVERGREEN · NOCTURNE';
     this.el.envName.textContent = letter.recipientName || config.recipient || '亲爱的你';
     this.el.envNote.textContent = letter.envelopeNote || '这一封信，想在圣诞夜交给你';
+    this.el.envExcerpt.replaceChildren();
+    for (const paragraph of (letter.paragraphs || []).slice(0, 2)) {
+      const p = document.createElement('p');
+      p.textContent = paragraph;
+      this.el.envExcerpt.appendChild(p);
+    }
     this.el.envHint.textContent = letter.envelopeHint || '轻触火漆 · 拆开这封信';
     this.el.kicker.textContent = letter.kicker || '';
     this.el.title.textContent = letter.title || '';
@@ -90,6 +118,8 @@ export class Letter {
       this.el.body.appendChild(p);
     }
     this.el.closing.textContent = letter.closing || '';
+    this.el.signatureLatin.textContent = letter.signatureLatin || '';
+    this.el.signatureLatin.hidden = !letter.signatureLatin;
     this.el.signature.textContent = letter.signature || '';
     this.el.date.textContent = letter.date || '';
   }
@@ -120,15 +150,17 @@ export class Letter {
     if (!this.open || this.stage !== 'envelope') return;
     this.setStage('opening');
     this.el.root.classList.add('is-sealed-break');
+    this.sound.open();
     clearTimeout(this.timer);
-    // 1.05s: the flap folds back and the letter edge appears. The paper then
-    // takes over without a hard cut.
+    // 1.5s: wax gives way, the flap turns on its fold, the liner is revealed
+    // and the cotton paper starts to rise. Reading then takes over without a
+    // hard cut. Reduced-motion users get the same state in a single frame.
     this.timer = window.setTimeout(() => {
       if (!this.open) return;
       this.setStage('reading');
       this.el.paper.focus?.({ preventScroll: true });
       this.el.close.focus({ preventScroll: true });
-    }, 1120);
+    }, this.reducedMotion ? 30 : 1700);
   }
 
   close() {

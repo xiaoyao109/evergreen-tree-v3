@@ -36,6 +36,7 @@ export default defineConfig({
         : {
           main: resolve(process.cwd(), 'index.html'),
           lite: resolve(process.cwd(), 'lite.html'),
+          stationery: resolve(process.cwd(), 'stationery.html'),
         },
     },
   },

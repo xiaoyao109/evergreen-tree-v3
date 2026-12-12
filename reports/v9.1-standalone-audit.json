@@ -1,0 +1,55 @@
+{
+  "url": "file:///C:/Users/Lenovo/Doubao/chats/2026-12-08/new-chat/evergreen-tree-v3/dist/standalone.html",
+  "boot": {
+    "ready": true,
+    "mode": "idle",
+    "photos": 12,
+    "fonts": {
+      "pinyon": true,
+      "cormorant": true,
+      "garamond": true
+    },
+    "externals": []
+  },
+  "reading": {
+    "stage": "reading",
+    "title": "写在这个圣诞夜",
+    "paperOpacity": "1",
+    "paperHeight": 812,
+    "paperScroll": 849,
+    "wordmarkLoaded": true,
+    "wordmarkSrc": "data:image/svg+xml;base64,PHN2ZyB4",
+    "waxLoaded": true,
+    "rootInert": false,
+    "closeInert": false,
+    "closeDisabled": false,
+    "closePointer": "auto",
+    "closeRect": {
+      "x": 329,
+      "y": 27,
+      "width": 34,
+      "height": 34,
+      "top": 27,
+      "right": 363,
+      "bottom": 61,
+      "left": 329
+    },
+    "scrollWidth": 390,
+    "innerWidth": 390
+  },
+  "errors": [],
+  "failed": [],
+  "checks": {
+    "ready": true,
+    "photos": true,
+    "fonts": true,
+    "noExternalFiles": true,
+    "reading": true,
+    "paperOpaque": true,
+    "wordmarkInline": true,
+    "waxInline": true,
+    "noHorizontalScroll": true,
+    "noPageErrors": true,
+    "noFailedRequests": true
+  }
+}

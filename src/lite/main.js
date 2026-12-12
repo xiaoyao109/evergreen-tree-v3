@@ -2,11 +2,13 @@ import '../styles.css';
 import '../styles-v6.css';
 import '../styles-v7.css';
 import './lite.css';
+import '../ui/stationery/stationery.css';
 import { config } from '../config.js';
 import { buildPhotoList } from '../content/photos.js';
 import { MusicManager } from '../audio/MusicManager.js';
 import { PhotoViewer } from '../ui/PhotoViewer.js';
 import { Letter } from '../ui/Letter.js';
+import { preloadStationery } from '../ui/stationery/preload.js';
 
 /**
  * V9 独立轻量礼物
@@ -359,7 +361,7 @@ function escapeHtml(value) {
 }
 
 const app = new LiteGift();
-app.init().catch((error) => {
+app.init().then(() => preloadStationery()).catch((error) => {
   console.error('[evergreen-lite] failed', error);
   const hint = document.getElementById('lite-hint');
   if (hint) hint.textContent = '轻量礼物暂时没有完全加载，请刷新或使用诊断页';

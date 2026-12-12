@@ -24,6 +24,7 @@
       <canvas class="lite-magic" id="lite-magic" aria-hidden="true"></canvas>
 
       <header class="lite-masthead" id="lite-masthead">
+        <img class="cover-wordmark lite-cover-wordmark" src="./assets/typography/merry-christmas.svg" alt="Merry Christmas" />
         <p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>
         <h1>长夜常青</h1>
         <p class="lite-lede">一棵属于你的圣诞树</p>
@@ -80,37 +81,59 @@
       <section class="letter" id="letter" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="letter-title">
         <div class="letter-backdrop" aria-hidden="true"></div>
         <div class="letter-stage">
-          <p class="letter-intro" id="letter-intro">有一封信，想在今夜交给你</p>
+          <p class="letter-intro" id="letter-intro">A private Christmas letter · 2026</p>
           <div class="letter-envelope" id="letter-envelope" role="button" tabindex="0" aria-label="拆开这封信">
-            <div class="env-back" aria-hidden="true"></div>
-            <div class="env-letter-peek" aria-hidden="true"><span></span></div>
-            <div class="env-front">
-              <p class="env-kicker" id="letter-env-kicker">A LETTER FOR YOU</p>
-              <p class="env-to">致 <span id="letter-env-name">亲爱的你</span></p>
-              <p class="env-note" id="letter-env-note">这一封信，想在圣诞夜交给你</p>
-              <span class="env-flourish" aria-hidden="true">✦</span>
+            <div class="env-back" aria-hidden="true">
+              <div class="env-liner"></div>
+              <span class="env-back-crest"><img src="./assets/stationery/crest-mask.svg" alt="" /></span>
             </div>
-            <div class="env-flap" aria-hidden="true"></div>
+            <div class="env-peek-window" aria-hidden="true">
+              <div class="env-letter-peek">
+                <span class="env-peek-crest"><img src="./assets/stationery/crest-burgundy.svg" alt="" /></span>
+                <img class="env-peek-wordmark" src="./assets/typography/merry-christmas-copperplate.svg" alt="" />
+                <p class="env-peek-title">写在这个圣诞夜</p>
+                <span class="env-peek-rule"></span>
+                <div class="env-peek-excerpt" id="letter-env-excerpt"></div>
+                <span class="env-peek-flourish" aria-hidden="true">✦</span>
+              </div>
+            </div>
+            <div class="env-front">
+              <img class="env-wordmark" src="./assets/typography/merry-christmas.svg" alt="Merry Christmas" />
+              <p class="env-to">For <span id="letter-env-name">亲爱的你</span></p>
+              <p class="env-note" id="letter-env-note">这一封信，想在圣诞夜交给你</p>
+              <span class="env-front-crest" aria-hidden="true"><img src="./assets/stationery/crest.svg" alt="" /></span>
+            </div>
+            <p class="env-kicker" id="letter-env-kicker">EVERGREEN · NOCTURNE</p>
+            <div class="env-flap" aria-hidden="true"><span class="env-flap-front"></span><span class="env-flap-liner"></span><span class="env-flap-edge"></span></div>
             <button class="env-seal" id="letter-seal" type="button" aria-label="按下火漆印章，打开信封">
               <span class="seal-ring" aria-hidden="true"></span>
-              <span class="seal-mark" aria-hidden="true">E</span>
+              <span class="seal-mark" aria-hidden="true">
+                <img src="./assets/stationery/crest-ivory.svg" alt="" />
+              </span>
             </button>
             <p class="env-hint" id="letter-env-hint">轻触火漆 · 拆开这封信</p>
           </div>
           <article class="letter-paper" id="letter-paper" tabindex="-1">
             <div class="letter-paper-texture" aria-hidden="true"></div>
+            <div class="letter-paper-watermark" aria-hidden="true"><img src="./assets/stationery/crest.svg" alt="" /></div>
             <button class="letter-close" id="letter-close" type="button">合上信</button>
             <div class="letter-paper-inner">
               <header class="letter-head">
+                <div class="paper-crest" aria-hidden="true"><img src="./assets/stationery/crest.svg" alt="" /></div>
                 <p class="letter-kicker" id="letter-kicker"></p>
+                <img class="paper-wordmark" src="./assets/typography/merry-christmas.svg" alt="Merry Christmas" />
                 <h2 class="letter-title" id="letter-title"></h2>
                 <p class="letter-salutation" id="letter-salutation"></p>
               </header>
               <div class="letter-body" id="letter-body"></div>
               <footer class="letter-foot">
                 <p class="letter-closing" id="letter-closing"></p>
+                <p class="letter-signature-latin" id="letter-signature-latin"></p>
                 <p class="letter-signature" id="letter-signature"></p>
                 <p class="letter-date" id="letter-date"></p>
+                <div class="paper-signoff" aria-hidden="true">
+                  <span></span><img src="./assets/stationery/crest.svg" alt="" /><span></span>
+                </div>
               </footer>
             </div>
             <span class="letter-paper-edge" aria-hidden="true"></span>

@@ -14,6 +14,8 @@
     "test:unit": "node tools/run-unit-tests.mjs",
     "test:e2e": "node tools/v9-e2e.mjs",
     "test:mobile": "node tools/v9-mobile-audit.mjs",
+    "test:stationery": "node tools/v9.1-stationery-audit.mjs",
+    "test:standalone": "node tools/v9.1-standalone-audit.mjs",
     "test:faults": "node tools/v9-faults.mjs",
     "verify:delivery": "node tools/verify-delivery.mjs",
     "e2e:v8-legacy": "node tools/v8-release-audit.mjs",
@@ -24,6 +26,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "opentype.js": "^1.3.4",
     "playwright-core": "^1.55.0",
     "sharp": "^0.35.6",
     "vite": "^7.0.0"

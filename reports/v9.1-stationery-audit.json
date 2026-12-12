@@ -1,0 +1,597 @@
+{
+  "generatedAt": "2026-12-12T16:53:27.989Z",
+  "results": [
+    {
+      "name": "360x800: sealed envelope is on screen",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "envelope": {
+          "x": 12.59375,
+          "y": 288.40625,
+          "w": 334.796875,
+          "h": 223.1875
+        },
+        "seal": {
+          "w": 70,
+          "h": 70
+        },
+        "wordmark": {
+          "w": 220.953125,
+          "h": 46.3125,
+          "y": 393.296875
+        },
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "360x800: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 360,
+          "h": 800
+        },
+        "envelope": {
+          "x": 12.59375,
+          "y": 288.40625,
+          "w": 334.796875,
+          "h": 223.1875
+        },
+        "seal": {
+          "w": 70,
+          "h": 70
+        },
+        "wordmark": {
+          "w": 220.953125,
+          "h": 46.3125,
+          "y": 393.296875
+        },
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "name": "360x800: wax seal is a real touch target",
+      "ok": true,
+      "detail": {
+        "w": 70,
+        "h": 70
+      }
+    },
+    {
+      "name": "360x800: wordmark is visible and not clipped",
+      "ok": true,
+      "detail": {
+        "w": 220.953125,
+        "h": 46.3125,
+        "y": 393.296875
+      }
+    },
+    {
+      "name": "360x800: reading state is reachable",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.138519287109375,
+          "y": 17.275634765625,
+          "w": 343.72296142578125,
+          "h": 767.3815307617188
+        },
+        "client": 766,
+        "scroll": 833,
+        "scrollWidth": 360,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.529541015625,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "360x800: licensed fonts are loaded",
+      "ok": true,
+      "detail": {
+        "pinyon": true,
+        "cormorant": true,
+        "garamond": true
+      }
+    },
+    {
+      "name": "360x800: reading has no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.138519287109375,
+          "y": 17.275634765625,
+          "w": 343.72296142578125,
+          "h": 767.3815307617188
+        },
+        "client": 766,
+        "scroll": 833,
+        "scrollWidth": 360,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.529541015625,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "360x800: paper is within the viewport",
+      "ok": true,
+      "detail": {
+        "x": 8.138519287109375,
+        "y": 17.275634765625,
+        "w": 343.72296142578125,
+        "h": 767.3815307617188
+      }
+    },
+    {
+      "name": "360x800: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "390x844: sealed envelope is on screen",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "envelope": {
+          "x": 13.65625,
+          "y": 301.109375,
+          "w": 362.6875,
+          "h": 241.78125
+        },
+        "seal": {
+          "w": 76,
+          "h": 76
+        },
+        "wordmark": {
+          "w": 232.109375,
+          "h": 48.640625,
+          "y": 415.953125
+        },
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "390x844: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "envelope": {
+          "x": 13.65625,
+          "y": 301.109375,
+          "w": 362.6875,
+          "h": 241.78125
+        },
+        "seal": {
+          "w": 76,
+          "h": 76
+        },
+        "wordmark": {
+          "w": 232.109375,
+          "h": 48.640625,
+          "y": 415.953125
+        },
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "name": "390x844: wax seal is a real touch target",
+      "ok": true,
+      "detail": {
+        "w": 76,
+        "h": 76
+      }
+    },
+    {
+      "name": "390x844: wordmark is visible and not clipped",
+      "ok": true,
+      "detail": {
+        "w": 232.109375,
+        "h": 48.640625,
+        "y": 415.953125
+      }
+    },
+    {
+      "name": "390x844: reading state is reachable",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.120208740234375,
+          "y": 17.032379150390625,
+          "w": 373.75958251953125,
+          "h": 811.47802734375
+        },
+        "client": 810,
+        "scroll": 849,
+        "scrollWidth": 390,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.5740051269531,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "390x844: licensed fonts are loaded",
+      "ok": true,
+      "detail": {
+        "pinyon": true,
+        "cormorant": true,
+        "garamond": true
+      }
+    },
+    {
+      "name": "390x844: reading has no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.120208740234375,
+          "y": 17.032379150390625,
+          "w": 373.75958251953125,
+          "h": 811.47802734375
+        },
+        "client": 810,
+        "scroll": 849,
+        "scrollWidth": 390,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.5740051269531,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "390x844: paper is within the viewport",
+      "ok": true,
+      "detail": {
+        "x": 8.120208740234375,
+        "y": 17.032379150390625,
+        "w": 373.75958251953125,
+        "h": 811.47802734375
+      }
+    },
+    {
+      "name": "390x844: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "430x932: sealed envelope is on screen",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 430,
+          "h": 932
+        },
+        "envelope": {
+          "x": 15.046875,
+          "y": 332.6875,
+          "w": 399.890625,
+          "h": 266.59375
+        },
+        "seal": {
+          "w": 76,
+          "h": 76
+        },
+        "wordmark": {
+          "w": 255.921875,
+          "h": 53.640625,
+          "y": 459.3125
+        },
+        "scrollWidth": 430,
+        "bodyScrollWidth": 430
+      }
+    },
+    {
+      "name": "430x932: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 430,
+          "h": 932
+        },
+        "envelope": {
+          "x": 15.046875,
+          "y": 332.6875,
+          "w": 399.890625,
+          "h": 266.59375
+        },
+        "seal": {
+          "w": 76,
+          "h": 76
+        },
+        "wordmark": {
+          "w": 255.921875,
+          "h": 53.640625,
+          "y": 459.3125
+        },
+        "scrollWidth": 430,
+        "bodyScrollWidth": 430
+      }
+    },
+    {
+      "name": "430x932: wax seal is a real touch target",
+      "ok": true,
+      "detail": {
+        "w": 76,
+        "h": 76
+      }
+    },
+    {
+      "name": "430x932: wordmark is visible and not clipped",
+      "ok": true,
+      "detail": {
+        "w": 255.921875,
+        "h": 53.640625,
+        "y": 459.3125
+      }
+    },
+    {
+      "name": "430x932: reading state is reachable",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.132919311523438,
+          "y": 38.342681884765625,
+          "w": 413.73419189453125,
+          "h": 856.840087890625
+        },
+        "client": 855,
+        "scroll": 855,
+        "scrollWidth": 430,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.57421875,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "430x932: licensed fonts are loaded",
+      "ok": true,
+      "detail": {
+        "pinyon": true,
+        "cormorant": true,
+        "garamond": true
+      }
+    },
+    {
+      "name": "430x932: reading has no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 8.132919311523438,
+          "y": 38.342681884765625,
+          "w": 413.73419189453125,
+          "h": 856.840087890625
+        },
+        "client": 855,
+        "scroll": 855,
+        "scrollWidth": 430,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 273.57421875,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "430x932: paper is within the viewport",
+      "ok": true,
+      "detail": {
+        "x": 8.132919311523438,
+        "y": 38.342681884765625,
+        "w": 413.73419189453125,
+        "h": 856.840087890625
+      }
+    },
+    {
+      "name": "430x932: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "844x390-landscape: sealed envelope is on screen",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 844,
+          "h": 390
+        },
+        "envelope": {
+          "x": 227.875,
+          "y": 65.59375,
+          "w": 388.234375,
+          "h": 258.8125
+        },
+        "seal": {
+          "w": 84.390625,
+          "h": 84.390625
+        },
+        "wordmark": {
+          "w": 248.46875,
+          "h": 52.078125,
+          "y": 189.8125
+        },
+        "scrollWidth": 844,
+        "bodyScrollWidth": 844
+      }
+    },
+    {
+      "name": "844x390-landscape: no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "envelope",
+        "theme": "evergreen",
+        "viewport": {
+          "w": 844,
+          "h": 390
+        },
+        "envelope": {
+          "x": 227.875,
+          "y": 65.59375,
+          "w": 388.234375,
+          "h": 258.8125
+        },
+        "seal": {
+          "w": 84.390625,
+          "h": 84.390625
+        },
+        "wordmark": {
+          "w": 248.46875,
+          "h": 52.078125,
+          "y": 189.8125
+        },
+        "scrollWidth": 844,
+        "bodyScrollWidth": 844
+      }
+    },
+    {
+      "name": "844x390-landscape: wax seal is a real touch target",
+      "ok": true,
+      "detail": {
+        "w": 84.390625,
+        "h": 84.390625
+      }
+    },
+    {
+      "name": "844x390-landscape: wordmark is visible and not clipped",
+      "ok": true,
+      "detail": {
+        "w": 248.46875,
+        "h": 52.078125,
+        "y": 189.8125
+      }
+    },
+    {
+      "name": "844x390-landscape: reading state is reachable",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 118.32357788085938,
+          "y": 24.754959106445312,
+          "w": 607.3372802734375,
+          "h": 341.8116455078125
+        },
+        "client": 340,
+        "scroll": 776,
+        "scrollWidth": 844,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 170.65597534179688,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "844x390-landscape: licensed fonts are loaded",
+      "ok": true,
+      "detail": {
+        "pinyon": true,
+        "cormorant": true,
+        "garamond": true
+      }
+    },
+    {
+      "name": "844x390-landscape: reading has no horizontal overflow",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "paper": {
+          "x": 118.32357788085938,
+          "y": 24.754959106445312,
+          "w": 607.3372802734375,
+          "h": 341.8116455078125
+        },
+        "client": 340,
+        "scroll": 776,
+        "scrollWidth": 844,
+        "title": "写在这个圣诞夜",
+        "bodyHeight": 170.65597534179688,
+        "fonts": {
+          "pinyon": true,
+          "cormorant": true,
+          "garamond": true
+        }
+      }
+    },
+    {
+      "name": "844x390-landscape: paper is within the viewport",
+      "ok": true,
+      "detail": {
+        "x": 118.32357788085938,
+        "y": 24.754959106445312,
+        "w": 607.3372802734375,
+        "h": 341.8116455078125
+      }
+    },
+    {
+      "name": "844x390-landscape: no page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "wechat UA: letter reads without horizontal scroll",
+      "ok": true,
+      "detail": {
+        "stage": "reading",
+        "title": "写在这个圣诞夜",
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "errors": []
+      }
+    }
+  ],
+  "failures": []
+}

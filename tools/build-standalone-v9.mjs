@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -40,7 +40,16 @@ const keepString = (value) => {
 js = js.replace(/\/src\/assets\/photos\/(?:thumbs\/)?[^"']+\.(?:jpe?g|png|webp)/g, keepString);
 js = js.replace(/(file:")([^"]+\.(?:jpe?g|png|webp))(")/g, (match, before, value, after) => `${before}${keepString(value)}${after}`);
 
-const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg' };
+const mime = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+};
 const toData = (file) => `data:${mime[extname(file).toLowerCase()] || 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`;
 const assetDir = resolve(dist, 'assets');
 const assets = readdirSync(assetDir).filter((name) => mime[extname(name).toLowerCase()]).map((name) => ({ name, file: resolve(assetDir, name), size: statSync(resolve(assetDir, name)).size }));
@@ -59,15 +68,19 @@ const resolveRef = (ref) => {
     const file = resolve(assetDir, clean.slice('../assets/'.length));
     try { if (statSync(file).isFile()) return file; } catch { /* next */ }
   }
+  if (clean.startsWith('./assets/')) {
+    const file = resolve(dist, clean.slice(2));
+    try { if (statSync(file).isFile()) return file; } catch { /* next */ }
+  }
   const direct = resolve(assetDir, clean.replace(/^\.\//, ''));
   try { if (statSync(direct).isFile()) return direct; } catch { /* next */ }
   const named = assets.find((item) => item.name === basename(clean));
   return named ? named.file : null;
 };
 
-const refPattern = /(?:\.{0,2}\/|\/)?(?:[\w.-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|m4a|mp3)/gi;
+const refPattern = /(?:\.{0,2}\/|\/)?(?:[\w.-]+\/)*[\w.-]+\.(?:jpe?g|png|webp|m4a|mp3|woff2|svg)/gi;
 const refs = new Set();
-for (const text of [js, css]) {
+for (const text of [js, css, html]) {
   for (const match of text.matchAll(refPattern)) refs.add(match[0]);
 }
 let replaced = 0;
@@ -104,6 +117,34 @@ let standalone = html
   .replaceAll('./loading-poster-landscape.webp', posterLandscape)
   .replaceAll('./loading-poster.webp', poster);
 standalone = standalone.replace('</head>', `<script>window.__EVERGREEN_STATIC_SCENE__=${JSON.stringify(scene)};</script>\n</head>`);
+
+// The normal build leaves crests and three wordmark variants as relative
+// images in the HTML. A single-file gift must carry those too, otherwise it
+// fails offline even though the CSS and photos are inlined.
+for (const ref of [...refs].sort((a, b) => b.length - a.length)) {
+  if (!standalone.includes(ref)) continue;
+  const file = resolveRef(ref);
+  if (!file) continue;
+  standalone = standalone.split(ref).join(toData(file));
+}
+
+const wordmarkDir = resolve(dist, 'assets/typography');
+const wordmarkFiles = [
+  'merry-christmas.svg',
+  'merry-christmas-stacked.svg',
+  'merry-christmas-copperplate.svg',
+  'merry-christmas-copperplate-stacked.svg',
+  'merry-christmas-decorative.svg',
+  'merry-christmas-decorative-horizontal.svg',
+  'merry-christmas-modern.svg',
+  'merry-christmas-modern-stacked.svg',
+];
+const wordmarkMap = {};
+for (const file of wordmarkFiles) {
+  const path = resolve(wordmarkDir, file);
+  if (existsSync(path)) wordmarkMap[file] = toData(path);
+}
+standalone = standalone.replace('</head>', `<script>window.__EVERGREEN_INLINE_WORDMARKS__=${JSON.stringify(wordmarkMap)};</script>\n</head>`);
 
 if (/<link\b[^>]*rel="stylesheet"/i.test(standalone) || /src="\.\/assets\//.test(standalone)) throw new Error('standalone still references external build assets');
 if (/srcset="\.\/loading-poster/i.test(standalone) || /src="\.\/loading-poster/i.test(standalone)) throw new Error('standalone still references an external poster');
