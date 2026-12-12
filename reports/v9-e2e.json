@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:02:06.407Z",
+  "generatedAt": "2026-12-12T07:47:34.436Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -88,8 +88,8 @@
         "fpsP50": 60,
         "fpsP10": 60,
         "frameMsP50": 5.5,
-        "frameMsP95": 6,
-        "frameMsP99": 17.8,
+        "frameMsP95": 6.1,
+        "frameMsP99": 19.3,
         "longFrames": 1,
         "severeFrames": 0,
         "severeMs": 0,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 221.5192154025643,
-          "y": 236.8405583011725
+          "x": 221.51968287374527,
+          "y": 236.82838777568796
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 83.12447691312585,
-        "y": 484.8132853103343,
+        "x": 83.11056558387294,
+        "y": 484.7904245029851,
         "visible": true,
-        "reveal": 0.9999999999687452,
-        "opacity": 0.9211862101043982,
+        "reveal": 0.9999999999743829,
+        "opacity": 0.9203435870799856,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -242,16 +242,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 78.6,
-        "measuredFps": 179.2,
-        "fpsP50": 125.7,
-        "fpsP10": 109.2,
+        "avgFps": 108.4,
+        "measuredFps": 180,
+        "fpsP50": 126,
+        "fpsP10": 108.4,
         "frameMsP50": 5.6,
-        "frameMsP95": 6.2,
-        "frameMsP99": 25.6,
-        "longFrames": 14,
+        "frameMsP95": 6.5,
+        "frameMsP99": 28.6,
+        "longFrames": 15,
         "severeFrames": 8,
-        "severeMs": 4560,
+        "severeMs": 4574,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -272,7 +272,7 @@
         "revealed": false,
         "letterHidden": true,
         "scripts": [
-          "http://127.0.0.1:4173/assets/lite-R4uhmvPg.js"
+          "http://127.0.0.1:4173/assets/lite-DRUTd9En.js"
         ],
         "mainLoaded": false
       }
@@ -281,7 +281,7 @@
       "name": "lite: no Three.js / main bundle request",
       "pass": true,
       "detail": [
-        "http://127.0.0.1:4173/assets/lite-R4uhmvPg.js"
+        "http://127.0.0.1:4173/assets/lite-DRUTd9En.js"
       ]
     },
     {

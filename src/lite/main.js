@@ -144,7 +144,10 @@ class LiteGift {
     this.root.classList.add('is-awake');
     this.revealEl.classList.add('is-visible');
     this.revealEl.setAttribute('aria-hidden', 'false');
-    this.hint.textContent = '这些微光，都是与你有关的夜晚';
+    // The reveal kicker already carries this line. Keeping it in the old
+    // bottom hint produced two identical sentences during the cross-fade.
+    this.hint.textContent = '';
+    this.hint.setAttribute('aria-hidden', 'true');
     this.star.setAttribute('aria-pressed', 'true');
     this.playMagic();
     this.startMusic();

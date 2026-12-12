@@ -129,6 +129,11 @@
   pointer-events: none;
 }
 
+.lite-stage.is-awake .lite-star-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .lite-star {
   position: absolute;
   z-index: 8;
@@ -390,9 +395,11 @@
   display: none !important;
 }
 
-.lite-stage .toast {
+#stage.lite-stage .toast {
   top: auto;
-  bottom: 28%;
+  bottom: 24%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .lite-body.is-viewing-photo .lite-masthead,
