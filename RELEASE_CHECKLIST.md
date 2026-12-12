@@ -63,7 +63,7 @@ V9 的工程、自动化测试、独立轻量版和公网预览已经可用；�
 - V9 诊断：https://xiaoyao109.github.io/evergreen-tree-v6/v9/diag.html
 - V8 原入口：https://xiaoyao109.github.io/evergreen-tree-v6/v8/
 - 源码分支：`v9`
-- 部署提交：`2cdc089`（`gh-pages` 的 V9 目录；包含最终 lite 星星点击目标修复）
+- 部署提交：`599754e`（`gh-pages` 的 V9 目录；包含最终 lite 星星点击目标修复）
 
 ## 验收记录位置
 
@@ -73,3 +73,4 @@ V9 的工程、自动化测试、独立轻量版和公网预览已经可用；�
 - `reports/v9-clean-rebuild.json`
 - `reports/v9-public-smoke.json`
 - `shots/v9/` 下的真实交互、故障、构图和公网截图
+
