@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:47:34.436Z",
+  "generatedAt": "2026-12-12T07:55:32.026Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -87,9 +87,9 @@
         "measuredFps": 60,
         "fpsP50": 60,
         "fpsP10": 60,
-        "frameMsP50": 5.5,
+        "frameMsP50": 5.6,
         "frameMsP95": 6.1,
-        "frameMsP99": 19.3,
+        "frameMsP99": 25.3,
         "longFrames": 1,
         "severeFrames": 0,
         "severeMs": 0,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 221.51968287374527,
-          "y": 236.82838777568796
+          "x": 221.51830160123885,
+          "y": 236.8458327641424
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 83.11056558387294,
-        "y": 484.7904245029851,
+        "x": 83.10438217207619,
+        "y": 484.81621876432393,
         "visible": true,
-        "reveal": 0.9999999999743829,
-        "opacity": 0.9203435870799856,
+        "reveal": 0.9999999999728024,
+        "opacity": 0.9209529070913866,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -242,16 +242,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 108.4,
+        "avgFps": 111.2,
         "measuredFps": 180,
-        "fpsP50": 126,
-        "fpsP10": 108.4,
+        "fpsP50": 117.2,
+        "fpsP10": 109.8,
         "frameMsP50": 5.6,
-        "frameMsP95": 6.5,
-        "frameMsP99": 28.6,
-        "longFrames": 15,
+        "frameMsP95": 6.3,
+        "frameMsP99": 28.1,
+        "longFrames": 14,
         "severeFrames": 8,
-        "severeMs": 4574,
+        "severeMs": 4746,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,

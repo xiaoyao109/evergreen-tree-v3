@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:03:31.690Z",
+  "generatedAt": "2026-12-12T07:56:56.576Z",
   "note": "Chromium mobile emulation, not a real Honor/WeChat device.",
   "devices": [
     {
@@ -103,11 +103,11 @@
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 7.2,
-          "frameMsP99": 24.7,
+          "frameMsP95": 5.9,
+          "frameMsP99": 24.4,
           "longFrames": 1,
-          "severeFrames": 0,
-          "severeMs": 0,
+          "severeFrames": 1,
+          "severeMs": 203,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -127,10 +127,20 @@
           720,
           1600
         ],
+        "render": {
+          "drawCalls": 129,
+          "triangles": 358172,
+          "lights": {
+            "total": 13,
+            "point": 9
+          },
+          "textures": 37,
+          "programs": 73
+        },
         "overflow": 0,
         "star": {
-          "x": 205.1767873743835,
-          "y": 224.12724908826132
+          "x": 205.179259000921,
+          "y": 224.09232070260998
         },
         "starButton": {
           "x": 125,
@@ -248,15 +258,15 @@
             "height": 1688
           },
           "avgFps": 60,
-          "measuredFps": 105.9,
+          "measuredFps": 106.8,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
           "frameMsP95": 5.9,
-          "frameMsP99": 26.1,
+          "frameMsP99": 24.5,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 601,
+          "severeMs": 586,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -276,10 +286,20 @@
           780,
           1688
         ],
+        "render": {
+          "drawCalls": 129,
+          "triangles": 358172,
+          "lights": {
+            "total": 13,
+            "point": 9
+          },
+          "textures": 37,
+          "programs": 73
+        },
         "overflow": 0,
         "star": {
-          "x": 221.54056452518844,
-          "y": 236.6905458265016
+          "x": 221.53465783030026,
+          "y": 236.72738799485288
         },
         "starButton": {
           "x": 140,
@@ -397,15 +417,15 @@
             "height": 1864
           },
           "avgFps": 60,
-          "measuredFps": 106.6,
+          "measuredFps": 104.8,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 5.8,
-          "frameMsP99": 24.8,
+          "frameMsP95": 5.9,
+          "frameMsP99": 23.8,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 603,
+          "severeMs": 618,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -425,10 +445,20 @@
           860,
           1864
         ],
+        "render": {
+          "drawCalls": 129,
+          "triangles": 358172,
+          "lights": {
+            "total": 13,
+            "point": 9
+          },
+          "textures": 37,
+          "programs": 73
+        },
         "overflow": 0,
         "star": {
-          "x": 244.3081642582166,
-          "y": 261.365969212937
+          "x": 244.31024865500714,
+          "y": 261.3477509286711
         },
         "starButton": {
           "x": 160,
@@ -546,15 +576,15 @@
             "height": 780
           },
           "avgFps": 60,
-          "measuredFps": 106.9,
+          "measuredFps": 111.3,
           "fpsP50": 60,
           "fpsP10": 60,
-          "frameMsP50": 5.5,
+          "frameMsP50": 5.6,
           "frameMsP95": 6,
-          "frameMsP99": 19.6,
+          "frameMsP99": 13,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 598,
+          "severeMs": 547,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -574,10 +604,20 @@
           1688,
           780
         ],
+        "render": {
+          "drawCalls": 129,
+          "triangles": 358172,
+          "lights": {
+            "total": 13,
+            "point": 9
+          },
+          "textures": 37,
+          "programs": 73
+        },
         "overflow": 0,
         "star": {
           "x": 422,
-          "y": 48.0141278396681
+          "y": 48.02378238910423
         },
         "starButton": {
           "x": 367,
@@ -700,7 +740,7 @@
           "fpsP10": 60,
           "frameMsP50": 5.6,
           "frameMsP95": 6,
-          "frameMsP99": 11.5,
+          "frameMsP99": 11.4,
           "longFrames": 0,
           "severeFrames": 0,
           "severeMs": 0,
@@ -723,10 +763,20 @@
           1800,
           1250
         ],
+        "render": {
+          "drawCalls": 129,
+          "triangles": 574032,
+          "lights": {
+            "total": 24,
+            "point": 20
+          },
+          "textures": 37,
+          "programs": 73
+        },
         "overflow": 0,
         "star": {
           "x": 720,
-          "y": 76.69291749301021
+          "y": 76.59606082125275
         },
         "starButton": {
           "x": 665,

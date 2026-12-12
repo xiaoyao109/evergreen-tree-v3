@@ -411,6 +411,9 @@
   pointer-events: none;
 }
 
+/* The mobile 2.5D composition places the tree star at roughly 55.5% of the
+   frame and 28% of its height. Keep the hit target on that visible star. */
+
 /* Slightly denser composition on short phones. */
 @media (max-width: 560px) {
   .lite-masthead {
@@ -514,3 +517,24 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* Final hit-target lock: keep the tappable star on the visible gold star after
+   all shorter-phone overrides. */
+@media (max-width: 760px) {
+  .lite-star {
+    left: 55.5%;
+    top: 28%;
+    width: 96px;
+    height: 96px;
+    margin: -48px 0 0 -48px;
+  }
+}
+@media (max-width: 380px) {
+  .lite-star { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+}
+
+
+/* The star label directly under the hit target is enough; the old bottom
+   instruction repeated the same sentence in the sealed state. */
+.lite-hint { display: none; }
+
