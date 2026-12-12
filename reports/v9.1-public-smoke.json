@@ -1,0 +1,44 @@
+{
+  "version": "9.1.0",
+  "verifiedAt": "2026-12-12T17:10:00Z",
+  "deploymentCommit": "f2decec",
+  "sourceCommit": "6045de2",
+  "base": "https://xiaoyao109.github.io/evergreen-tree-v6/v9.1",
+  "entries": {
+    "/": 200,
+    "/lite.html": 200,
+    "/stationery.html": 200,
+    "/diag.html": 200,
+    "/standalone.html": 200
+  },
+  "lite": {
+    "stage": "reading",
+    "paperOpacity": "1",
+    "title": "写在这个圣诞夜",
+    "wordmark": "./assets/typography/merry-christmas.svg",
+    "fonts": { "pinyon": true, "cormorant": true, "garamond": true },
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "errors": [],
+    "failedRequests": []
+  },
+  "main": {
+    "stage": "reading",
+    "paperOpacity": "1",
+    "errors": [],
+    "failedRequests": []
+  },
+  "envelope": {
+    "seal": true,
+    "peekParagraphs": 2,
+    "frontClip": "none",
+    "peekCrest": "./assets/stationery/crest-burgundy.svg"
+  },
+  "screenshots": [
+    "screenshots/lite-cover-390.png",
+    "screenshots/lite-envelope-390.png",
+    "screenshots/lite-reading-390.png",
+    "screenshots/main-envelope-390.png",
+    "screenshots/main-reading-390.png"
+  ]
+}
