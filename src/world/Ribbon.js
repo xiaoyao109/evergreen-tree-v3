@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { config } from '../config.js';
 import { clamp, damp, lerp, smoothstep } from '../utils/math.js';
 import { makeGlowTexture, makePhotoBackTexture } from '../utils/textures.js';
@@ -158,43 +159,71 @@ function makeBandGeometry(layout) {
   return geometry;
 }
 
+// V9.2 照片框：从“厚白 UI 边框”改成一张真正的暖象牙相纸。
+// 边框收窄到 4–7%，底部留白略大，接近拍立得/冲印相纸的比例；
+// 厚度降到 14 mm，倒角只有 5 mm，侧面不再是一块厚重的白色积木。
 function makeFrameGeometry(width, height) {
-  const shape = new THREE.Shape();
-  const r = 0.045;
+  const left = 0.044;
+  const right = 0.044;
+  const top = 0.05;
+  const bottom = 0.074;
+  const radius = 0.03;
   const x = -width / 2;
   const y = -height / 2;
-  shape.moveTo(x + r, y);
-  shape.lineTo(x + width - r, y);
-  shape.quadraticCurveTo(x + width, y, x + width, y + r);
-  shape.lineTo(x + width, y + height - r);
-  shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-  shape.lineTo(x + r, y + height);
-  shape.quadraticCurveTo(x, y + height, x, y + height - r);
-  shape.lineTo(x, y + r);
-  shape.quadraticCurveTo(x, y, x + r, y);
+  const innerX = x + left;
+  const innerY = y + bottom;
+  const innerW = width - left - right;
+  const innerH = height - top - bottom;
+
+  const shape = new THREE.Shape();
+  shape.moveTo(x + radius, y);
+  shape.lineTo(x + width - radius, y);
+  shape.quadraticCurveTo(x + width, y, x + width, y + radius);
+  shape.lineTo(x + width, y + height - radius);
+  shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  shape.lineTo(x + radius, y + height);
+  shape.quadraticCurveTo(x, y + height, x, y + height - radius);
+  shape.lineTo(x, y + radius);
+  shape.quadraticCurveTo(x, y, x + radius, y);
+
   const hole = new THREE.Path();
-  const inset = 0.075;
-  hole.moveTo(x + inset + r, y + inset);
-  hole.lineTo(x + width - inset - r, y + inset);
-  hole.quadraticCurveTo(x + width - inset, y + inset, x + width - inset, y + inset + r);
-  hole.lineTo(x + width - inset, y + height - inset - r);
-  hole.quadraticCurveTo(x + width - inset, y + height - inset, x + width - inset - r, y + height - inset);
-  hole.lineTo(x + inset + r, y + height - inset);
-  hole.quadraticCurveTo(x + inset, y + height - inset, x + inset, y + height - inset - r);
-  hole.lineTo(x + inset, y + inset + r);
-  hole.quadraticCurveTo(x + inset, y + inset, x + inset + r, y + inset);
+  const ir = 0.012;
+  hole.moveTo(innerX + ir, innerY);
+  hole.lineTo(innerX + innerW - ir, innerY);
+  hole.quadraticCurveTo(innerX + innerW, innerY, innerX + innerW, innerY + ir);
+  hole.lineTo(innerX + innerW, innerY + innerH - ir);
+  hole.quadraticCurveTo(innerX + innerW, innerY + innerH, innerX + innerW - ir, innerY + innerH);
+  hole.lineTo(innerX + ir, innerY + innerH);
+  hole.quadraticCurveTo(innerX, innerY + innerH, innerX, innerY + innerH - ir);
+  hole.lineTo(innerX, innerY + ir);
+  hole.quadraticCurveTo(innerX, innerY, innerX + ir, innerY);
   shape.holes.push(hole);
 
   const geometry = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.038,
+    depth: 0.014,
     bevelEnabled: true,
     bevelSegments: 2,
-    bevelSize: 0.012,
-    bevelThickness: 0.012,
+    bevelSize: 0.004,
+    bevelThickness: 0.004,
     curveSegments: 3,
   });
-  geometry.translate(0, 0, -0.019);
+  geometry.translate(0, 0, -0.007);
   return geometry;
+}
+
+// 顶部的小黄铜夹：照片不是“贴”在树上，而是被一枚旧铜夹夹在丝带上。
+function makeClipGeometry() {
+  const bar = new THREE.BoxGeometry(0.145, 0.026, 0.014);
+  bar.translate(0, 0.012, 0);
+  const left = new THREE.BoxGeometry(0.012, 0.082, 0.014);
+  left.translate(-0.062, -0.026, 0);
+  const right = new THREE.BoxGeometry(0.012, 0.082, 0.014);
+  right.translate(0.062, -0.026, 0);
+  const merged = mergeGeometries([bar, left, right], false);
+  bar.dispose();
+  left.dispose();
+  right.dispose();
+  return merged;
 }
 
 /**
@@ -212,6 +241,8 @@ export function createRibbon(photos, options = {}) {
   group.name = 'ribbon';
   const items = [];
   const frameGeometries = new Map();
+  let clipGeometry = null;
+  let clipMaterial = null;
   const photoTextures = [];
   const backTextures = [];
   const bandGeometry = makeBandGeometry(layout);
@@ -238,6 +269,7 @@ export function createRibbon(photos, options = {}) {
 
   const band = new THREE.Mesh(bandGeometry, bandMaterial);
   band.name = 'ribbon-band';
+  band.renderOrder = 0;
   group.add(band);
 
   const glowTexture = makeGlowTexture(128);
@@ -259,40 +291,42 @@ export function createRibbon(photos, options = {}) {
 
     const frameGeometry = getFrameGeometry(slot.width, slot.height);
     const frameMaterial = new THREE.MeshPhysicalMaterial({
-      color: '#e2d2b3',
-      metalness: 0.08,
-      roughness: 0.62,
-      clearcoat: 0.18,
-      clearcoatRoughness: 0.5,
-      envMapIntensity: 0.9,
-      emissive: '#3a2c18',
-      emissiveIntensity: 0.16,
+      color: '#f7ead2',
+      metalness: 0.03,
+      roughness: 0.84,
+      clearcoat: 0.05,
+      clearcoatRoughness: 0.7,
+      envMapIntensity: 0.3,
+      emissive: '#6a4b29',
+      emissiveIntensity: 0.18,
       transparent: true,
       opacity: 0,
     });
     const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+    frame.renderOrder = 3;
     frame.name = 'frame';
 
-    const inset = 0.13;
-    const photoWidth = slot.width - inset * 2;
-    const photoHeight = slot.height - inset * 2;
+    const photoWidth = slot.width - 0.088;
+    const photoHeight = slot.height - 0.124;
 
-    // 奶油色卡纸：给照片留出宝丽来式的厚边，金色外框只做一圈细边
+    // 照片下面只留一层极窄的暖纸衬，负责照片边缘的接触阴影，
+    // 不再是一整块奶油色卡纸——厚白边正是 V9.1 最突兀的地方。
     const matMaterial = new THREE.MeshStandardMaterial({
-      color: '#e7dbc3',
-      roughness: 0.86,
-      metalness: 0.02,
+      color: '#dfcfb3',
+      roughness: 0.9,
+      metalness: 0.01,
       emissive: '#2b2318',
-      emissiveIntensity: 0.12,
+      emissiveIntensity: 0.04,
       transparent: true,
       opacity: 0,
       side: THREE.DoubleSide,
     });
     const mat = new THREE.Mesh(
-      new THREE.PlaneGeometry(slot.width - 0.15, slot.height - 0.15),
+      new THREE.PlaneGeometry(slot.width - 0.062, slot.height - 0.094),
       matMaterial,
     );
-    mat.position.z = 0.022;
+    mat.position.z = 0.012;
+    mat.renderOrder = 2;
     mat.name = 'photo-mat';
 
     const photoMaterial = new THREE.ShaderMaterial({
@@ -311,7 +345,10 @@ export function createRibbon(photos, options = {}) {
       depthWrite: false,
     });
     const photoMesh = new THREE.Mesh(new THREE.PlaneGeometry(photoWidth, photoHeight), photoMaterial);
-    photoMesh.position.z = 0.03;
+    photoMesh.position.z = 0.024;
+    // 丝带与相纸都是透明材质；不写深度时，背后的带体会被排到后面绘制、
+    // 从照片正面透出来。用显式绘制顺序保证相纸永远盖住带体。
+    photoMesh.renderOrder = 4;
     photoMesh.name = 'photo-surface';
 
     const backMaterial = new THREE.MeshStandardMaterial({
@@ -348,7 +385,26 @@ export function createRibbon(photos, options = {}) {
     hit.name = 'hit';
     hit.userData.index = index;
 
-    itemGroup.add(glow, frame, mat, photoMesh, back, hit);
+    // 黄铜小夹：夹在照片上缘，一半在前一半在后，像真的被夹在丝带上。
+    // 12 张照片共用同一个几何与材质，只多 12 个很小的 draw call。
+    if (!clipGeometry) clipGeometry = makeClipGeometry();
+    if (!clipMaterial) {
+      clipMaterial = new THREE.MeshStandardMaterial({
+        color: '#b08a52',
+        roughness: 0.34,
+        metalness: 0.86,
+        envMapIntensity: 0.5,
+        transparent: true,
+        opacity: 0,
+      });
+    }
+    const clip = new THREE.Mesh(clipGeometry, clipMaterial);
+    clip.position.set(0, slot.height / 2 - 0.018, 0.018);
+    clip.renderOrder = 5;
+    clip.name = 'photo-clip';
+    clip.rotation.z = ((index % 3) - 1) * 0.03;
+
+    itemGroup.add(glow, frame, mat, photoMesh, back, hit, clip);
     group.add(itemGroup);
 
     const item = {
@@ -360,6 +416,7 @@ export function createRibbon(photos, options = {}) {
       back,
       glow,
       hit,
+      clip,
       layout: slot,
       width: slot.width,
       height: slot.height,
@@ -515,6 +572,9 @@ export function createRibbon(photos, options = {}) {
       .lerp(camera.position, 0.86);
     item.group.lookAt(facingPoint);
     item.group.rotateZ(item.layout.roll * (1 - focus * 0.85) * (1 - state.haloAmount * 0.6));
+    // 朝向确定后再沿卡片自身法线前移 6 cm：无论照片在树的哪一侧，
+    // 丝带都从相纸背后经过，不会从照片正面穿出来。
+    item.group.translateZ(0.06);
 
     const facing = item.outward
       .dot(cameraDirection.copy(camera.position).sub(targetPos).normalize());
@@ -534,14 +594,15 @@ export function createRibbon(photos, options = {}) {
     // 不能再套用“正面才显示”的规则，否则会进入一个空镜头的焦点模式。
     item.opacity = isFocused ? 1 : baseAlpha * focusDim * (1 - state.haloAmount * 0.1);
 
-    item.frame.material.opacity = Math.min(1, item.opacity * 1.55);
-    item.mat.material.opacity = Math.min(1, item.opacity * 1.16);
+    item.frame.material.opacity = Math.min(1, item.opacity * 1.32);
+    item.mat.material.opacity = Math.min(1, item.opacity * 1.0);
+    item.clip.material.opacity = Math.min(1, item.opacity * 1.2);
     const photoReveal = smoothstep(0.06, 0.72, reveal);
     item.photo.material.uniforms.uOpacity.value = item.opacity * photoReveal;
     item.photo.material.uniforms.uFocus.value = focus;
     item.back.material.opacity = item.opacity * photoReveal;
     // 金色轮廓先于照片出现，照片清晰后再把轮廓收回到普通木框。
-    item.frame.material.emissiveIntensity = 0.16 + (1 - photoReveal) * 1.15 + focus * 0.25;
+    item.frame.material.emissiveIntensity = 0.05 + (1 - photoReveal) * 0.34 + focus * 0.08;
     item.glow.material.opacity = item.opacity * (0.1 + focus * 0.24) + reveal * (1 - reveal) * 0.55;
 
     // 背面卡片完全隐藏：宁可让用户转动镜头，也不留下半透明幽灵相框。
@@ -766,11 +827,13 @@ export function createRibbon(photos, options = {}) {
         item.height = slot.height;
         item.basePosition.set(slot.position.x, slot.position.y, slot.position.z);
         item.frame.geometry = getFrameGeometry(slot.width, slot.height);
-        const inset = 0.062;
         item.photo.geometry.dispose();
-        item.photo.geometry = new THREE.PlaneGeometry(slot.width - inset * 2, slot.height - inset * 2);
+        item.photo.geometry = new THREE.PlaneGeometry(slot.width - 0.088, slot.height - 0.124);
         item.back.geometry.dispose();
-        item.back.geometry = new THREE.PlaneGeometry(slot.width - inset * 2, slot.height - inset * 2);
+        item.back.geometry = new THREE.PlaneGeometry(slot.width - 0.088, slot.height - 0.124);
+        item.mat.geometry.dispose();
+        item.mat.geometry = new THREE.PlaneGeometry(slot.width - 0.062, slot.height - 0.094);
+        item.clip.position.y = slot.height / 2 - 0.018;
         item.hit.geometry.dispose();
         item.hit.geometry = new THREE.PlaneGeometry(slot.width * 1.12, slot.height * 1.1);
         item.glow.scale.set(slot.width * 2.5, slot.height * 2.1, 1);
@@ -807,6 +870,8 @@ export function createRibbon(photos, options = {}) {
         item.hit.geometry.dispose();
         item.hit.material.dispose();
       }
+      clipGeometry?.dispose();
+      clipMaterial?.dispose();
     },
   };
 

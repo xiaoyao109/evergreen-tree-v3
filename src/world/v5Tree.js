@@ -232,7 +232,7 @@ export function buildV5Tree(options = {}) {
   const snowSeeds = [];
   const branchSegments = [];
 
-  const whorls = 27;
+  const whorls = 31;
   const baseRadius = TREE.baseRadius;
 
   function makeBranch({ start, end, radiusStart, radiusEnd, segments = 6 }) {
@@ -262,7 +262,7 @@ export function buildV5Tree(options = {}) {
   }
 
   function addBranchFoliage(curve, length, t, primary = true) {
-    const count = Math.max(10, Math.round(lerp(19, 13, t) * (primary ? 1 : 0.8) * density));
+    const count = Math.max(12, Math.round(lerp(22, 16, t) * (primary ? 1 : 0.82) * density));
     for (let i = 0; i < count; i += 1) {
       const u = clamp(0.12 + (i + random.range(0.04, 0.92)) / count * 0.88, 0.1, 0.995);
       const p = curve.getPoint(u);
@@ -334,20 +334,20 @@ export function buildV5Tree(options = {}) {
     const t = 0.06 + (w / (whorls - 1)) * 0.94;
     const y = yAt(t);
     const r = profileRadius(t);
-    const ring = Math.max(7, Math.round(lerp(15, 7, Math.pow(t, 0.58)) * density));
+    const ring = Math.max(8, Math.round(lerp(16, 8, Math.pow(t, 0.58)) * density));
     const phase = w * 2.399963 + random.range(-0.16, 0.16);
 
     for (let b = 0; b < ring; b += 1) {
-      const angle = phase + (b / ring) * TAU + random.range(-0.09, 0.09);
+      const angle = phase + (b / ring) * TAU + random.range(-0.16, 0.16);
       const dir = new THREE.Vector3(Math.sin(angle), 0, Math.cos(angle));
-      const length = r * random.range(0.84, 1.12);
+      const length = r * random.range(0.8, 1.16);
       if (length < 0.08) continue;
       const start = new THREE.Vector3(
         dir.x * 0.08,
-        y + random.range(-0.24, 0.24),
+        y + random.range(-0.34, 0.34),
         dir.z * 0.08,
       );
-      const droop = Math.min(length * random.range(0.24, 0.42), Math.max(0.06, y - 0.2));
+      const droop = Math.min(length * random.range(0.2, 0.5), Math.max(0.06, y - 0.2));
       const end = new THREE.Vector3(
         dir.x * length,
         y - droop - (t < 0.12 ? 0.02 : 0),
@@ -380,13 +380,13 @@ export function buildV5Tree(options = {}) {
     }
   }
 
-  // Mid-crown fill: the large whorl cards describe the silhouette, but after
-  // the phone tier trims needles the gaps between whorls read as a thin tree.
-  // These small tufts sit just inside the outer envelope, so they close the
-  // holes without widening the silhouette or adding another draw call.
+  // Mid-crown fill: 覆盖到 t=0.9，而不是只补下半棵。V9.1 的空洞主要出现在
+  // 中上段（层与层之间的缝隙），所以填充要一直延伸到接近树尖，
+  // 半径压在外轮廓内侧，负责“堵洞”而不是撑大轮廓。
   const fillRandom = makeRandom(31415926);
-  for (let i = 0; i < 1800; i += 1) {
-    const t = fillRandom.range(0.06, 0.66);
+  const fillCount = Math.round(2400 * density);
+  for (let i = 0; i < fillCount; i += 1) {
+    const t = fillRandom.range(0.06, 0.9);
     const r = profileRadius(t);
     const angle = fillRandom.range(0, TAU);
     const radial = new THREE.Vector3(Math.sin(angle), 0, Math.cos(angle));
@@ -395,12 +395,12 @@ export function buildV5Tree(options = {}) {
     tangent.normalize();
     addCluster(fineCards, fillRandom, {
       position: new THREE.Vector3(
-        radial.x * r * fillRandom.range(0.7, 0.98),
-        yAt(t) + fillRandom.range(-0.2, 0.16),
-        radial.z * r * fillRandom.range(0.7, 0.98),
+        radial.x * r * fillRandom.range(0.62, 0.99),
+        yAt(t) + fillRandom.range(-0.22, 0.18),
+        radial.z * r * fillRandom.range(0.62, 0.99),
       ),
       tangent,
-      scale: fillRandom.range(0.17, 0.28),
+      scale: fillRandom.range(0.19, 0.32),
       tint: colorFor(t, fillRandom, false).multiplyScalar(fillRandom.range(0.82, 0.98)),
       seed: fillRandom.next(),
     });
@@ -412,7 +412,8 @@ export function buildV5Tree(options = {}) {
   // lush base instead of a row of spikes over the snow.
   const skirtCards = [];
   const skirtRandom = makeRandom(8675309);
-  for (let i = 0; i < 1200; i += 1) {
+  const skirtCount = Math.round(1500 * density);
+  for (let i = 0; i < skirtCount; i += 1) {
     const t = skirtRandom.range(0.025, 0.24);
     const r = profileRadius(t);
     const angle = skirtRandom.range(0, TAU);
@@ -434,7 +435,7 @@ export function buildV5Tree(options = {}) {
   }
 
   // 内部体积：暗色小叶簇填实缝隙，外部轮廓交给三维针叶小枝。
-  for (let i = 0; i < Math.round(900 * density); i += 1) {
+  for (let i = 0; i < Math.round(1200 * density); i += 1) {
     const t = random.range(0.02, 0.94);
     const r = profileRadius(t);
     const angle = random.range(0, TAU);
@@ -443,12 +444,12 @@ export function buildV5Tree(options = {}) {
     addCluster(fineCards, random, {
       position: new THREE.Vector3(Math.sin(angle) * rr, yAt(t) + random.range(-0.24, 0.24), Math.cos(angle) * rr),
       tangent,
-      scale: random.range(0.28, 0.48),
+      scale: random.range(0.3, 0.52),
       tint: colorFor(t, random, true).multiplyScalar(random.range(0.7, 0.9)),
       seed: random.next(),
     });
   }
-  for (let i = 0; i < Math.round(1500 * density); i += 1) {
+  for (let i = 0; i < Math.round(2000 * density); i += 1) {
     const t = random.range(0.02, 0.94);
     const r = profileRadius(t);
     const angle = random.range(0, TAU);

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:56:57.609Z",
+  "generatedAt": "2026-12-13T13:09:02.193Z",
   "note": "Chromium mobile emulation, not a real Honor/WeChat device.",
   "devices": [
     {
@@ -64,24 +64,24 @@
         ],
         "tree": {
           "foliageCards": {
-            "visible": 36488,
-            "total": 58852
+            "visible": 62012,
+            "total": 100020
           },
           "fineCards": {
-            "visible": 9258,
-            "total": 10152
+            "visible": 10768,
+            "total": 11808
           },
           "skirtCards": {
-            "visible": 4416,
-            "total": 4800
+            "visible": 4526,
+            "total": 4920
           },
           "needles": {
-            "visible": 3423,
-            "total": 4389
+            "visible": 4871,
+            "total": 6246
           },
           "branches": {
-            "visible": 3851,
-            "total": 4203
+            "visible": 5470,
+            "total": 5970
           }
         },
         "quality": {
@@ -102,10 +102,10 @@
           "measuredFps": 60,
           "fpsP50": 60,
           "fpsP10": 60,
-          "frameMsP50": 5.6,
-          "frameMsP95": 6.1,
-          "frameMsP99": 24.2,
-          "longFrames": 1,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.7,
+          "frameMsP99": 16.7,
+          "longFrames": 0,
           "severeFrames": 0,
           "severeMs": 0,
           "ignoredResumeSamples": 0,
@@ -128,19 +128,19 @@
           1600
         ],
         "render": {
-          "drawCalls": 129,
-          "triangles": 358172,
+          "drawCalls": 203,
+          "triangles": 477752,
           "lights": {
-            "total": 13,
-            "point": 9
+            "total": 16,
+            "point": 12
           },
-          "textures": 37,
-          "programs": 73
+          "textures": 44,
+          "programs": 85
         },
         "overflow": 0,
         "star": {
-          "x": 205.180426759603,
-          "y": 224.07307457896525
+          "x": 205.3520675205077,
+          "y": 206.85421108368612
         },
         "starButton": {
           "x": 125,
@@ -223,24 +223,24 @@
         ],
         "tree": {
           "foliageCards": {
-            "visible": 36488,
-            "total": 58852
+            "visible": 62012,
+            "total": 100020
           },
           "fineCards": {
-            "visible": 9258,
-            "total": 10152
+            "visible": 10768,
+            "total": 11808
           },
           "skirtCards": {
-            "visible": 4416,
-            "total": 4800
+            "visible": 4526,
+            "total": 4920
           },
           "needles": {
-            "visible": 3423,
-            "total": 4389
+            "visible": 4871,
+            "total": 6246
           },
           "branches": {
-            "visible": 3851,
-            "total": 4203
+            "visible": 5470,
+            "total": 5970
           }
         },
         "quality": {
@@ -258,15 +258,15 @@
             "height": 1688
           },
           "avgFps": 60,
-          "measuredFps": 108.2,
+          "measuredFps": 90.9,
           "fpsP50": 60,
           "fpsP10": 60,
-          "frameMsP50": 5.5,
-          "frameMsP95": 5.8,
-          "frameMsP99": 23.8,
-          "longFrames": 1,
+          "frameMsP50": 5.6,
+          "frameMsP95": 7.8,
+          "frameMsP99": 75.1,
+          "longFrames": 2,
           "severeFrames": 1,
-          "severeMs": 580,
+          "severeMs": 693,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -287,19 +287,19 @@
           1688
         ],
         "render": {
-          "drawCalls": 129,
-          "triangles": 358172,
+          "drawCalls": 203,
+          "triangles": 477752,
           "lights": {
-            "total": 13,
-            "point": 9
+            "total": 16,
+            "point": 12
           },
-          "textures": 37,
-          "programs": 73
+          "textures": 44,
+          "programs": 85
         },
         "overflow": 0,
         "star": {
-          "x": 221.54054715195642,
-          "y": 236.69031814382916
+          "x": 221.54584041543413,
+          "y": 236.6396235985435
         },
         "starButton": {
           "x": 140,
@@ -382,24 +382,24 @@
         ],
         "tree": {
           "foliageCards": {
-            "visible": 36488,
-            "total": 58852
+            "visible": 62012,
+            "total": 100020
           },
           "fineCards": {
-            "visible": 9258,
-            "total": 10152
+            "visible": 10768,
+            "total": 11808
           },
           "skirtCards": {
-            "visible": 4416,
-            "total": 4800
+            "visible": 4526,
+            "total": 4920
           },
           "needles": {
-            "visible": 3423,
-            "total": 4389
+            "visible": 4871,
+            "total": 6246
           },
           "branches": {
-            "visible": 3851,
-            "total": 4203
+            "visible": 5470,
+            "total": 5970
           }
         },
         "quality": {
@@ -417,15 +417,15 @@
             "height": 1864
           },
           "avgFps": 60,
-          "measuredFps": 106.4,
+          "measuredFps": 94.3,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 6,
-          "frameMsP99": 23,
-          "longFrames": 1,
+          "frameMsP95": 8.3,
+          "frameMsP99": 69.3,
+          "longFrames": 2,
           "severeFrames": 1,
-          "severeMs": 589,
+          "severeMs": 636,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -446,19 +446,19 @@
           1864
         ],
         "render": {
-          "drawCalls": 129,
-          "triangles": 358172,
+          "drawCalls": 203,
+          "triangles": 477752,
           "lights": {
-            "total": 13,
-            "point": 9
+            "total": 16,
+            "point": 12
           },
-          "textures": 37,
-          "programs": 73
+          "textures": 44,
+          "programs": 85
         },
         "overflow": 0,
         "star": {
-          "x": 244.30848100977414,
-          "y": 261.36289320819577
+          "x": 244.29603533280542,
+          "y": 261.4344434297773
         },
         "starButton": {
           "x": 160,
@@ -541,24 +541,24 @@
         ],
         "tree": {
           "foliageCards": {
-            "visible": 36488,
-            "total": 58852
+            "visible": 62012,
+            "total": 100020
           },
           "fineCards": {
-            "visible": 9258,
-            "total": 10152
+            "visible": 10768,
+            "total": 11808
           },
           "skirtCards": {
-            "visible": 4416,
-            "total": 4800
+            "visible": 4526,
+            "total": 4920
           },
           "needles": {
-            "visible": 3423,
-            "total": 4389
+            "visible": 4871,
+            "total": 6246
           },
           "branches": {
-            "visible": 3851,
-            "total": 4203
+            "visible": 5470,
+            "total": 5970
           }
         },
         "quality": {
@@ -576,15 +576,15 @@
             "height": 780
           },
           "avgFps": 60,
-          "measuredFps": 104.8,
+          "measuredFps": 94,
           "fpsP50": 60,
           "fpsP10": 60,
           "frameMsP50": 5.6,
-          "frameMsP95": 5.9,
-          "frameMsP99": 16.5,
+          "frameMsP95": 7.8,
+          "frameMsP99": 17.5,
           "longFrames": 1,
           "severeFrames": 1,
-          "severeMs": 616,
+          "severeMs": 748,
           "ignoredResumeSamples": 0,
           "lowSince": 0,
           "compatSuggested": false,
@@ -605,19 +605,19 @@
           780
         ],
         "render": {
-          "drawCalls": 129,
-          "triangles": 358172,
+          "drawCalls": 203,
+          "triangles": 477752,
           "lights": {
-            "total": 13,
-            "point": 9
+            "total": 16,
+            "point": 12
           },
-          "textures": 37,
-          "programs": 73
+          "textures": 44,
+          "programs": 85
         },
         "overflow": 0,
         "star": {
           "x": 422,
-          "y": 47.99646823973938
+          "y": 48.01689997968129
         },
         "starButton": {
           "x": 367,
@@ -700,24 +700,24 @@
         ],
         "tree": {
           "foliageCards": {
-            "visible": 36488,
-            "total": 58852
+            "visible": 62012,
+            "total": 100020
           },
           "fineCards": {
-            "visible": 9258,
-            "total": 10152
+            "visible": 10768,
+            "total": 11808
           },
           "skirtCards": {
-            "visible": 4416,
-            "total": 4800
+            "visible": 4526,
+            "total": 4920
           },
           "needles": {
-            "visible": 3423,
-            "total": 4389
+            "visible": 4871,
+            "total": 6246
           },
           "branches": {
-            "visible": 3851,
-            "total": 4203
+            "visible": 5470,
+            "total": 5970
           }
         },
         "quality": {
@@ -738,9 +738,9 @@
           "measuredFps": 60,
           "fpsP50": 60,
           "fpsP10": 60,
-          "frameMsP50": 5.6,
-          "frameMsP95": 6,
-          "frameMsP99": 14.8,
+          "frameMsP50": 5.8,
+          "frameMsP95": 7.9,
+          "frameMsP99": 15.2,
           "longFrames": 0,
           "severeFrames": 0,
           "severeMs": 0,
@@ -764,19 +764,19 @@
           1250
         ],
         "render": {
-          "drawCalls": 129,
-          "triangles": 574032,
+          "drawCalls": 203,
+          "triangles": 713176,
           "lights": {
-            "total": 24,
-            "point": 20
+            "total": 27,
+            "point": 23
           },
-          "textures": 37,
-          "programs": 73
+          "textures": 44,
+          "programs": 85
         },
         "overflow": 0,
         "star": {
-          "x": 719.9999999999999,
-          "y": 76.62264552827791
+          "x": 720,
+          "y": 76.7353645410625
         },
         "starButton": {
           "x": 665,

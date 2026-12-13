@@ -216,122 +216,6 @@ function makeFootprintTexture() {
   return texture;
 }
 
-function createSnowPath(sampleHeight) {
-  const points = [
-    new THREE.Vector3(-11.6, 0, -17.4),
-    new THREE.Vector3(-10.2, 0, -12.8),
-    new THREE.Vector3(-8.2, 0, -7.4),
-    new THREE.Vector3(-7.0, 0, -2.4),
-    new THREE.Vector3(-6.4, 0, 2.6),
-    new THREE.Vector3(-6.0, 0, 7.6),
-  ];
-  const curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.35);
-  const segments = 150;
-  const halfWidth = 0.95;
-  const positions = [];
-  const uvs = [];
-  const indices = [];
-  let distance = 0;
-  let prev = null;
-  for (let i = 0; i <= segments; i += 1) {
-    const t = i / segments;
-    const p = curve.getPoint(t);
-    if (prev) distance += p.distanceTo(prev);
-    prev = p.clone();
-    const tangent = curve.getTangent(t).setY(0).normalize();
-    const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
-    for (const s of [-1, 1]) {
-      const x = p.x + side.x * halfWidth * s;
-      const z = p.z + side.z * halfWidth * s;
-      positions.push(x, sampleHeight(x, z) + 0.014, z);
-      uvs.push(s < 0 ? 0 : 1, distance / 3.4);
-    }
-    if (i < segments) {
-      const a = i * 2;
-      indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-    }
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  const texture = makeFootprintTexture();
-  const material = new THREE.MeshStandardMaterial({
-    map: texture,
-    color: '#c9d7d7',
-    transparent: true,
-    opacity: 0.7,
-    roughness: 0.94,
-    metalness: 0,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -2,
-    side: THREE.DoubleSide,
-  });
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = 'v5-snow-path';
-  mesh.renderOrder = 2;
-  return {
-    mesh,
-    dispose() {
-      geometry.dispose();
-      material.dispose();
-      texture.dispose();
-    },
-  };
-}
-
-function createSnowBanks(sampleHeight) {
-  const taken = [
-    [-14.8, 2.4, 2.6, 0.22, 1.5],
-    [-16.6, -3.2, 2.1, 0.18, 1.3],
-    [-13.6, 8.2, 3.0, 0.2, 1.7],
-    [12.6, 3.4, 2.7, 0.18, 1.5],
-    [15.8, -3.8, 2.3, 0.24, 1.4],
-    [11.6, 9.0, 2.1, 0.16, 1.6],
-    [-9.8, 12.0, 2.0, 0.14, 1.2],
-    [9.6, 13.4, 2.3, 0.15, 1.3],
-    [-3.2, 12.6, 1.6, 0.12, 1.0],
-    [5.4, 11.0, 1.5, 0.12, 1.1],
-  ];
-  const geometry = new THREE.SphereGeometry(1, 14, 8);
-  const vertex = geometry.attributes.position;
-  for (let i = 0; i < vertex.count; i += 1) {
-    const x = vertex.getX(i);
-    const y = vertex.getY(i);
-    const z = vertex.getZ(i);
-    const n = 1 + 0.14 * Math.sin(x * 7.3 + z * 5.1) + 0.08 * Math.sin(z * 11.7 - x * 3.4);
-    vertex.setXYZ(i, x * n, y * (1 + 0.05 * Math.sin(x * 9.1 + z * 6.7)), z * n);
-  }
-  geometry.computeVertexNormals();
-  const material = new THREE.MeshStandardMaterial({
-    color: '#dfeae8',
-    roughness: 0.93,
-    metalness: 0,
-    envMapIntensity: 0.18,
-  });
-  const mesh = new THREE.InstancedMesh(geometry, material, taken.length);
-  mesh.name = 'v5-snow-banks';
-  const dummy = new THREE.Object3D();
-  taken.forEach(([x, z, sx, sy, sz], i) => {
-    dummy.position.set(x, sampleHeight(x, z) - sy * 0.42, z);
-    dummy.rotation.set(0, i * 1.37, 0);
-    dummy.scale.set(sx, sy, sz);
-    dummy.updateMatrix();
-    mesh.setMatrixAt(i, dummy.matrix);
-  });
-  mesh.instanceMatrix.needsUpdate = true;
-  mesh.receiveShadow = true;
-  return {
-    mesh,
-    dispose() {
-      geometry.dispose();
-      material.dispose();
-    },
-  };
-}
-
 function terrainHeight(x, z) {
   const r = Math.hypot(x, z);
   const clearing = THREE.MathUtils.smoothstep(r, 2.2, 10.5);
@@ -345,27 +229,49 @@ function terrainHeight(x, z) {
   h += ridge * 0.11 * THREE.MathUtils.smoothstep(r, 3.2, 10.0);
   const grain = Math.sin(x * 2.7 + z * 1.9) * Math.sin(z * 2.3 - x * 0.8);
   h += grain * 0.028 * THREE.MathUtils.smoothstep(r, 3.0, 10.0);
-  // 中景几处缓慢的雪包，给平铺的雪面一点高差和受光变化。
+  // 中景几处有体积的雪丘。V9.2 把原来半埋在雪里的球体实例全部并进高度场：
+  // 雪丘和地面共用同一张网格、同一条法线、同一层材质，因此不再有接缝、
+  // 悬浮边缘或从侧面看像一块白板的问题。位置避开树脚、木屋和石板路。
   const drifts = [
-    [7.0, -6.0, 2.8, 0.18],
-    [-9.0, -2.0, 3.2, 0.14],
-    [10.0, 4.0, 2.4, 0.12],
-    [-4.0, -10.0, 3.6, 0.11],
-    [2.0, -18.0, 4.2, 0.09],
+    [7.0, -6.0, 2.8, 0.2],
+    [-9.0, -2.0, 3.2, 0.16],
+    [10.0, 4.0, 2.4, 0.14],
+    [-4.0, -10.0, 3.6, 0.13],
+    [2.0, -18.0, 4.2, 0.11],
+    [-16.4, -5.4, 3.6, 0.44],
+    [13.2, -11.0, 3.1, 0.36],
+    [7.8, 8.6, 2.8, 0.3],
+    [-6.8, 10.2, 3.4, 0.32],
+    [18.5, -21.0, 4.4, 0.5],
+    [-22.0, -14.0, 4.0, 0.42],
+    [11.0, -27.0, 5.0, 0.46],
   ];
   for (const [dx, dz, dr, amp] of drifts) {
     const d2 = ((x - dx) * (x - dx) + (z - dz) * (z - dz)) / (dr * dr);
     h += amp * Math.exp(-d2);
   }
+  // 木屋墙根的积雪也并进高度场：沿木屋外轮廓生成一圈 0.16 m 高的贴墙雪埂，
+  // 雪埂与地面共用同一张网格，不再是一颗颗半埋的球。这样无论从哪个角度看，
+  // 墙根都只是地面自然堆高，不会出现白色椭圆片或硬边。
+  {
+    const dx = Math.abs(x + 12.4) - 3.15;
+    const dz = Math.abs(z + 18.2) - 2.05;
+    const outside = Math.max(dx, dz);
+    const band = THREE.MathUtils.smoothstep(outside, -0.35, -0.02)
+      * (1 - THREE.MathUtils.smoothstep(outside, 0.05, 1.25));
+    h += band * 0.16;
+  }
   // 树根周围只保留极浅的落脚面。过高、过于完美的圆丘会在灯下形成
   // 一块像舞台光斑的亮盘，破坏雪地的自然起伏。
   h += Math.exp(-Math.pow(r / 2.6, 2.0)) * 0.008;
-  // 从树向木屋方向踩出一条很浅的雪径，视觉上引导到暖光。
-  const pathX = -9.5 + Math.sin(z * 0.07) * 1.2;
-  const path = Math.exp(-Math.pow((x - pathX) / 2.8, 2.0))
-    * THREE.MathUtils.smoothstep(z, -27, -22)
-    * (1 - THREE.MathUtils.smoothstep(z, 2, 6));
-  h -= path * 0.07;
+  // 从树脚向木屋门前踩出的浅雪径。V9.2 让它沿石板路的走向微微弯曲，
+  // 石板正好落在这一道被踩低的雪槽里，而不是浮在雪面上。
+  const pathU = THREE.MathUtils.clamp((-z - 3.2) / 11.8, 0, 1);
+  const pathX = -2.2 - pathU * 9.3 + Math.sin(pathU * Math.PI) * 0.35;
+  const path = Math.exp(-Math.pow((x - pathX) / 1.75, 2.0))
+    * THREE.MathUtils.smoothstep(-z, 2.4, 3.8)
+    * (1 - THREE.MathUtils.smoothstep(-z, 15.0, 17.2));
+  h -= path * 0.055;
   return h;
 }
 
@@ -413,13 +319,13 @@ export function createGround({ mobile = false } = {}) {
     color: '#ffffff',
     map: colorMap,
     vertexColors: true,
-    roughness: 0.84,
+    roughness: 0.9,
     metalness: 0,
     bumpMap: bump,
-    bumpScale: 0.12,
+    bumpScale: 0.055,
     normalMap: normal,
-    normalScale: new THREE.Vector2(1.15, 1.15),
-    envMapIntensity: 0.28,
+    normalScale: new THREE.Vector2(0.9, 0.9),
+    envMapIntensity: 0.24,
   });
 
   const mesh = new THREE.Mesh(geometry, material);
@@ -427,12 +333,9 @@ export function createGround({ mobile = false } = {}) {
   mesh.receiveShadow = true;
   group.add(mesh);
 
-  // 雪径叠加面在起伏地形上会被地面切成断续的暗线，改为只保留地形本身的浅凹。
-  const path = createSnowPath(terrainHeight);
-
-  const banks = createSnowBanks(terrainHeight);
-  group.add(banks.mesh);
-
+  // V9.2：雪堆必须长在地形里，而不是半埋的球体或悬空的白色平面。
+  // 所有起伏都在 terrainHeight 中完成，地面本身就是唯一一层雪，
+  // 因此从任何角度看都不会再出现“白板”“贴片”“浮空雪块”。
   const shadowTexture = makeShadowTexture(256);
   const shadowMaterial = new THREE.MeshBasicMaterial({
     map: shadowTexture,
@@ -440,9 +343,15 @@ export function createGround({ mobile = false } = {}) {
     opacity: 0.18,
     depthWrite: false,
   });
-  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(10.8, 10.8), shadowMaterial);
-  shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = terrainHeight(0, 0) + 0.009;
+  // 接触阴影也贴合地形，避免平面在雪脊上被切成硬边三角形。
+  const shadowGeometry = new THREE.PlaneGeometry(11.4, 11.4, 18, 18);
+  shadowGeometry.rotateX(-Math.PI / 2);
+  const shadowPos = shadowGeometry.attributes.position;
+  for (let i = 0; i < shadowPos.count; i += 1) {
+    shadowPos.setY(i, terrainHeight(shadowPos.getX(i), shadowPos.getZ(i)) + 0.012);
+  }
+  shadowGeometry.computeVertexNormals();
+  const shadowPlane = new THREE.Mesh(shadowGeometry, shadowMaterial);
   shadowPlane.renderOrder = 1;
   group.add(shadowPlane);
 
@@ -458,8 +367,7 @@ export function createGround({ mobile = false } = {}) {
       colorMap.dispose();
       shadowTexture.dispose();
       shadowMaterial.dispose();
-      path.dispose();
-      banks.dispose();
+      shadowGeometry.dispose();
     },
   };
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:53:37.614Z",
+  "generatedAt": "2026-12-13T13:01:31.674Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -87,12 +87,12 @@
         "measuredFps": 60,
         "fpsP50": 60,
         "fpsP10": 60,
-        "frameMsP50": 5.5,
-        "frameMsP95": 6.1,
-        "frameMsP99": 23.2,
+        "frameMsP50": 891.3,
+        "frameMsP95": 891.3,
+        "frameMsP99": 891.3,
         "longFrames": 1,
-        "severeFrames": 0,
-        "severeMs": 0,
+        "severeFrames": 1,
+        "severeMs": 891,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 221.5136875304197,
-          "y": 236.86787293535122
+          "x": 221.5464594958736,
+          "y": 235.06699448458434
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 83.09826515984578,
-        "y": 484.80622637915275,
+        "x": 83.3320521625771,
+        "y": 485.0094543214477,
         "visible": true,
-        "reveal": 0.9999999999691374,
-        "opacity": 0.9205907424406338,
+        "reveal": 0.9999999999737011,
+        "opacity": 0.9300455644433677,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -242,16 +242,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 123.4,
-        "measuredFps": 180,
-        "fpsP50": 126.5,
-        "fpsP10": 111.2,
-        "frameMsP50": 5.6,
-        "frameMsP95": 6.3,
-        "frameMsP99": 31.2,
+        "avgFps": 109.3,
+        "measuredFps": 167.3,
+        "fpsP50": 120.6,
+        "fpsP10": 109.3,
+        "frameMsP50": 5.7,
+        "frameMsP95": 7.8,
+        "frameMsP99": 35.5,
         "longFrames": 21,
         "severeFrames": 8,
-        "severeMs": 3683,
+        "severeMs": 3632,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -323,7 +323,7 @@
           "active": [
             "memory"
           ],
-          "currentTime": 2.24
+          "currentTime": 2.2
         }
       }
     },
@@ -362,7 +362,7 @@
         "active": [
           "memory"
         ],
-        "currentTime": 2.24
+        "currentTime": 2.2
       }
     },
     {
@@ -415,8 +415,8 @@
       "name": "desktop: high-quality scene is ready",
       "pass": true,
       "detail": {
-        "drawCalls": 144,
-        "triangles": 858999
+        "drawCalls": 218,
+        "triangles": 1153167
       }
     }
   ],
