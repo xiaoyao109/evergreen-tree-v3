@@ -11,7 +11,7 @@
 - V9.2 部署 commit：`ec34cab`
 - V9.3 已部署：`https://xiaoyao109.github.io/evergreen-tree-v6/v9.3/`，部署 commit `1505bd6`。
 - V9.3 兼容入口：`/v9.3/lite.html`、`/v9.3/stationery.html`、`/v9.3/diag.html`、`/v9.3/standalone.html`。
-- V9.3 源码 commit `6f1947d`，标签 `v9.3`。
+- V9.3 源码 commit `6f1947d`，标签 `v9.3`；发布文档封版标签 `v9.3-final`。
 
 ## 二、V9.3 部署步骤（已执行，保留用于复现）
 
