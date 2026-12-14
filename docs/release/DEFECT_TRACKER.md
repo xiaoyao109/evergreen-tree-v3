@@ -121,7 +121,7 @@
 - 证据：`dist/`、`dist-standalone/`、`offline-standalone.html`、`MANIFEST.sha256` 874 files verified。
 - 状态：已关闭。
 
-## D-14 V9.3 未部署，公开地址不存在
+## D-14 V9.3 部署中断（已关闭）
 
 - 严重程度：P0（发布）
 - 复现：V9.2 公网 200；V9.3 路径未创建。
