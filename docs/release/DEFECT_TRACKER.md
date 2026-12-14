@@ -99,9 +99,9 @@
 - 严重程度：P1（证据缺失）
 - 复现：`tmp/v93-photos.mjs` 在真实点击 viewer 的 next 步骤失败，只生成相纸近景。
 - 根因：脚本对查看器按钮定位/动画时序不稳定；不是查看器功能本身失败，E2E 已在手机端通过。
-- 修改：待修脚本；功能侧无需改源码。
-- 证据：`shots/v9.3/photos/desktop-viewer-first.png`；E2E `shots/v9/e2e/main-mobile-photo.png`。
-- 状态：未关闭；需补桌面完整截图。
+- 修改：脚本已修正为先真实点星再真实点击照片；`focus=3`，next 05/06/07 正常。
+- 证据：`shots/v9.3/photos/desktop-viewer-first.png`；`reports/v9.3-photos.json`。
+- 状态：已关闭。
 
 ## D-12 性能报告与 150 帧灯光证据缺失
 
@@ -115,20 +115,20 @@
 ## D-13 独立版/离线版未以 V9.3 产物统一构建
 
 - 严重程度：P0（交付）
-- 复现：`dist/` 与 `dist-standalone/` 曾重建，但未与 V9.3 最终版本、文档、MANIFEST 对齐。
-- 根因：审查中途设备掉线，构建未做最终封版。
-- 修改：待执行最终 `npm run build` 与 `npm run build:standalone`。
-- 证据：`dist-standalone/` 13.84 MB 旧产物。
-- 状态：未关闭。
+- 复现：审查中途 `dist/` 与 `dist-standalone/` 曾未与 V9.3 最终版本、文档、MANIFEST 对齐。
+- 根因：设备掉线导致构建中断。
+- 修改：已执行最终 `npm run build` 与 `npm run build:standalone`；独立版 13.84 MB、45 个媒体内联，`test:standalone` 11/11。
+- 证据：`dist/`、`dist-standalone/`、`offline-standalone.html`、`MANIFEST.sha256` 872 files verified。
+- 状态：已关闭。
 
 ## D-14 V9.3 未部署，公开地址不存在
 
 - 严重程度：P0（发布）
 - 复现：V9.2 公网 200；V9.3 路径未创建。
 - 根因：设备掉线导致部署中断。
-- 修改：待创建 `gh-pages-v7/v9.3/`，提交并推送 `gh-pages`。
-- 证据：V9.2 部署 commit `ec34cab`。
-- 状态：未关闭。
+- 修改：已创建并推送 `gh-pages-v7/v9.3/`，部署 commit `1505bd6`。
+- 证据：首页/lite/stationery/diag 200；standalone HEAD 200、14,513,072 bytes；`reports/v9.3-public.json`。
+- 状态：已关闭（预览部署）。
 
 ## D-15 真实手机、微信与真实内容缺失
 

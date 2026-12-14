@@ -9,9 +9,11 @@
 - V9.2 公网：`https://xiaoyao109.github.io/evergreen-tree-v6/v9.2/`
 - V9.2 兼容入口：`/v9.2/lite.html`、`/v9.2/stationery.html`、`/v9.2/diag.html`、`/v9.2/standalone.html`
 - V9.2 部署 commit：`ec34cab`
-- V9.3 尚未部署。
+- V9.3 已部署：`https://xiaoyao109.github.io/evergreen-tree-v6/v9.3/`，部署 commit `1505bd6`。
+- V9.3 兼容入口：`/v9.3/lite.html`、`/v9.3/stationery.html`、`/v9.3/diag.html`、`/v9.3/standalone.html`。
+- V9.3 源码 commit `6f1947d`，标签 `v9.3`。
 
-## 二、V9.3 部署步骤
+## 二、V9.3 部署步骤（已执行，保留用于复现）
 
 在源码工程完成最终构建后：
 

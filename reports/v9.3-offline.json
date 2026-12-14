@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-14T15:14:11+08:00",
+  "note": "Local file:// offline standalone smoke test in Chromium headless. Not a real-phone result.",
+  "file": "offline-standalone.html",
+  "sizeBytes": 14513072,
+  "title": "长夜常青 · Evergreen Nocturne",
+  "canvas": true,
+  "photoButtons": 12,
+  "pageErrors": 0,
+  "consoleErrors": 0,
+  "requestFailures": 0,
+  "screenshot": "screenshots/v9.3/offline-standalone.png"
+}

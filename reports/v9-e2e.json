@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T13:01:31.674Z",
+  "generatedAt": "2026-12-13T15:58:49.160Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -37,7 +37,7 @@
           "ready"
         ],
         [
-          "v5-photo-forest-31",
+          "v5-photo-forest-35",
           "ready"
         ],
         [
@@ -87,12 +87,12 @@
         "measuredFps": 60,
         "fpsP50": 60,
         "fpsP10": 60,
-        "frameMsP50": 891.3,
-        "frameMsP95": 891.3,
-        "frameMsP99": 891.3,
+        "frameMsP50": 893.1,
+        "frameMsP95": 893.1,
+        "frameMsP99": 893.1,
         "longFrames": 1,
         "severeFrames": 1,
-        "severeMs": 891,
+        "severeMs": 893,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 221.5464594958736,
-          "y": 235.06699448458434
+          "x": 222.31623689738183,
+          "y": 188.56891907038494
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 83.3320521625771,
-        "y": 485.0094543214477,
+        "x": 65.90538488711438,
+        "y": 502.69451087156153,
         "visible": true,
-        "reveal": 0.9999999999737011,
-        "opacity": 0.9300455644433677,
+        "reveal": 0.999999999976889,
+        "opacity": 0.9258276299945989,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -137,14 +137,15 @@
         "focus": 3,
         "open": true,
         "title": "旧唱片",
-        "counter": "04 / 12"
+        "counter": "十二月 · 04 / 12"
       }
     },
     {
-      "name": "main: all twelve unique photos can be browsed",
+      "name": "main: every configured photo can be browsed exactly once",
       "pass": true,
       "detail": {
-        "allTwelve": {
+        "photoCount": 12,
+        "allPhotos": {
           "photos": 12,
           "loaded": 12,
           "seen": 2
@@ -152,57 +153,57 @@
         "seen": [
           {
             "index": 4,
-            "counter": "05 / 12",
+            "counter": "十二月 · 05 / 12",
             "title": "雪夜电车"
           },
           {
             "index": 5,
-            "counter": "06 / 12",
+            "counter": "十二月 · 06 / 12",
             "title": "晚归的路"
           },
           {
             "index": 6,
-            "counter": "07 / 12",
+            "counter": "十二月 · 07 / 12",
             "title": "树下的礼物"
           },
           {
             "index": 7,
-            "counter": "08 / 12",
+            "counter": "十二月 · 08 / 12",
             "title": "炉边猫"
           },
           {
             "index": 8,
-            "counter": "09 / 12",
+            "counter": "十二月 · 09 / 12",
             "title": "厨房里的光"
           },
           {
             "index": 9,
-            "counter": "10 / 12",
+            "counter": "十二月 · 10 / 12",
             "title": "平安夜"
           },
           {
             "index": 10,
-            "counter": "11 / 12",
+            "counter": "十二月 · 11 / 12",
             "title": "平安夜桌"
           },
           {
             "index": 11,
-            "counter": "12 / 12",
+            "counter": "十二月 · 12 / 12",
             "title": "雪停之后"
           },
           {
             "index": 0,
-            "counter": "01 / 12",
+            "counter": "十二月 · 01 / 12",
             "title": "十二月的窗"
           },
           {
             "index": 1,
-            "counter": "02 / 12",
+            "counter": "十二月 · 02 / 12",
             "title": "第一场雪"
           },
           {
             "index": 2,
-            "counter": "03 / 12",
+            "counter": "十二月 · 03 / 12",
             "title": "热可可"
           }
         ]
@@ -242,16 +243,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 109.3,
-        "measuredFps": 167.3,
-        "fpsP50": 120.6,
-        "fpsP10": 109.3,
-        "frameMsP50": 5.7,
-        "frameMsP95": 7.8,
-        "frameMsP99": 35.5,
-        "longFrames": 21,
-        "severeFrames": 8,
-        "severeMs": 3632,
+        "avgFps": 91.2,
+        "measuredFps": 114.1,
+        "fpsP50": 119.6,
+        "fpsP10": 91.2,
+        "frameMsP50": 5.9,
+        "frameMsP95": 8.5,
+        "frameMsP99": 33.1,
+        "longFrames": 19,
+        "severeFrames": 9,
+        "severeMs": 4675,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -272,7 +273,7 @@
         "revealed": false,
         "letterHidden": true,
         "scripts": [
-          "http://127.0.0.1:4173/assets/lite-BX2LRPou.js"
+          "http://127.0.0.1:4173/assets/lite-BLhWh-9-.js"
         ],
         "mainLoaded": false
       }
@@ -281,7 +282,7 @@
       "name": "lite: no Three.js / main bundle request",
       "pass": true,
       "detail": [
-        "http://127.0.0.1:4173/assets/lite-BX2LRPou.js"
+        "http://127.0.0.1:4173/assets/lite-BLhWh-9-.js"
       ]
     },
     {
@@ -323,7 +324,7 @@
           "active": [
             "memory"
           ],
-          "currentTime": 2.2
+          "currentTime": 2.2213333333333334
         }
       }
     },
@@ -362,7 +363,7 @@
         "active": [
           "memory"
         ],
-        "currentTime": 2.2
+        "currentTime": 2.2213333333333334
       }
     },
     {
@@ -371,7 +372,7 @@
       "detail": {
         "open": true,
         "title": "十二月的窗",
-        "counter": "01 / 12"
+        "counter": "十二月 · 01 / 12"
       }
     },
     {
@@ -416,7 +417,7 @@
       "pass": true,
       "detail": {
         "drawCalls": 218,
-        "triangles": 1153167
+        "triangles": 1162479
       }
     }
   ],
