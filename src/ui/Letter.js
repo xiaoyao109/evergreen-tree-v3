@@ -37,6 +37,9 @@ export class Letter {
     this.stage = 'closed';
     this.lastFocus = null;
     this.timer = 0;
+    // 内容引用而不是散落读取全局 config：正式站仍由 config.letter 驱动，
+    // 审查脚本可以在真实拆封前替换不同长度的信件，验证 100–1500 字排版。
+    this.content = config.letter || {};
     this.sound = new StationerySound();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.abort = new AbortController();
@@ -68,7 +71,7 @@ export class Letter {
   }
 
   get enabled() {
-    return Boolean(config.letter?.enabled);
+    return Boolean(this.content?.enabled);
   }
 
   applyTheme() {
@@ -76,7 +79,7 @@ export class Letter {
     const aliases = { ivory: 'evergreen', memoir: 'keepsake' };
     const allowed = new Set(['evergreen', 'midnight', 'keepsake']);
     const requested = aliases[queryTheme] || queryTheme;
-    const theme = allowed.has(requested) ? requested : (config.letter?.theme || 'evergreen');
+    const theme = allowed.has(requested) ? requested : (this.content?.theme || 'evergreen');
     this.el.root.dataset.theme = theme;
     this.applyWordmark(theme);
     return theme;
@@ -97,7 +100,7 @@ export class Letter {
   }
 
   fillContent() {
-    const letter = config.letter;
+    const letter = this.content;
     this.el.envKicker.textContent = letter.envelopeKicker || 'EVERGREEN · NOCTURNE';
     this.el.envName.textContent = letter.recipientName || config.recipient || '亲爱的你';
     this.el.envNote.textContent = letter.envelopeNote || '这一封信，想在圣诞夜交给你';

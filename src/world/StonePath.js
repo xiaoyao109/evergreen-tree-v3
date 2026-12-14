@@ -140,7 +140,7 @@ export function createStonePath({ sampleHeight, mobile = false } = {}) {
     // 末端两块略微抬高，与门廊台阶形成很轻的“石阶”节奏。
     const rise = i >= slabCount - 3 ? (i - (slabCount - 4)) * stepHeight : 0;
 
-    const width = (mobile ? 0.48 : 0.52) * (0.9 + ((i * 37) % 11) / 55);
+    const width = (mobile ? 0.43 : 0.46) * (0.9 + ((i * 37) % 11) / 55);
     const depth = width * (0.8 + ((i * 17) % 7) / 30);
     const thickness = 0.1;
 
@@ -158,19 +158,21 @@ export function createStonePath({ sampleHeight, mobile = false } = {}) {
     dummy.updateMatrix();
     slabs.setMatrixAt(i, dummy.matrix);
 
-    color.setHSL(0.085 + ((i * 31) % 13) / 1500, 0.012, 0.5 + ((i * 19) % 9) / 140);
+    color.setHSL(0.085 + ((i * 31) % 13) / 1500, 0.012, 0.43 + ((i * 19) % 9) / 240);
     slabs.setColorAt(i, color);
 
     // 雪沿：只在左右两侧各压一团很扁的雪，把石板边缘埋进雪里。
+    // V9.3 把 0.44 的亮白边降到 0.30：原来每块石头都像描了一圈白边，
+    // 现在雪只是从边缘漫上来，局部盖住，不再形成连续的白色塑料轮廓。
     const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
     for (let k = 0; k < 2; k += 1) {
       const lateral = k === 0 ? -1 : 1;
-      const sx = point.x + side.x * lateral * width * 0.72 + tangent.x * 0.02;
-      const sz = point.z + side.z * lateral * width * 0.72 + tangent.z * 0.02;
-      const size = width * 0.44;
-      dummy.position.set(sx, sampleHeight(sx, sz) + 0.004 + rise * 0.5, sz);
+      const sx = point.x + side.x * lateral * width * 0.68 + tangent.x * 0.02;
+      const sz = point.z + side.z * lateral * width * 0.68 + tangent.z * 0.02;
+      const size = width * 0.30;
+      dummy.position.set(sx, sampleHeight(sx, sz) + 0.002 + rise * 0.5, sz);
       dummy.rotation.set(0, angle + k * 0.9, 0);
-      dummy.scale.set(size, 0.016, size * 0.86);
+      dummy.scale.set(size, 0.012, size * 0.86);
       dummy.updateMatrix();
       snowMesh.setMatrixAt(snowIndex, dummy.matrix);
       snowIndex += 1;

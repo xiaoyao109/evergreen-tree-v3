@@ -39,7 +39,7 @@ const haloVertex = /* glsl */ `
     float waveBand = exp(-pow((position.y - uWaveY) / 0.48, 2.0)) * uWaveStrength;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float twinkle = 0.55 + 0.45 * sin(uTime * aSpeed + aPhase);
-    gl_PointSize = clamp(aSize * uSizeMul * uViewScale / max(1.0, -mv.z), 2.0, 32.0) * (1.0 + waveBand * 0.12);
+    gl_PointSize = clamp(aSize * uSizeMul * uViewScale / max(1.0, -mv.z), 2.0, 24.0) * (1.0 + waveBand * 0.12);
     vAlpha = clamp(uOpacity * (0.25 + 0.75 * twinkle) + waveBand * 0.04, 0.0, uOpacity * 1.12 + 0.02);
     vColor = mix(aColor, vec3(1.0, 0.88, 0.62), min(1.0, waveBand * 0.32));
     gl_Position = projectionMatrix * mv;
@@ -323,8 +323,8 @@ export function createDecor(treeData, { mobile = false } = {}) {
       blending: THREE.AdditiveBlending,
     });
 
-  const haloMaterial = makeHaloMaterial(1.35, 0.13);
-  const coreMaterial = makeHaloMaterial(0.46, 0.55);
+  const haloMaterial = makeHaloMaterial(1.12, 0.10);
+  const coreMaterial = makeHaloMaterial(0.40, 0.36);
   const haloPoints = new THREE.Points(lightGeometry, haloMaterial);
   haloPoints.name = 'v5-lights-halo';
   haloPoints.frustumCulled = false;
@@ -370,7 +370,7 @@ export function createDecor(treeData, { mobile = false } = {}) {
   const bulbMaterial = new THREE.MeshStandardMaterial({
     color: '#ffe0ad',
     emissive: '#ffb15c',
-    emissiveIntensity: 1.3,
+    emissiveIntensity: 1.12,
     roughness: 0.28,
     metalness: 0.08,
     toneMapped: false,
@@ -424,7 +424,7 @@ export function createDecor(treeData, { mobile = false } = {}) {
     point.name = `v8-bulb-light-${bandIndex}`;
     point.position.copy(best.position);
     point.position.multiplyScalar(1.035);
-    point.userData.baseIntensity = 3.3 + band * 1.3;
+    point.userData.baseIntensity = 2.35 + band * 0.9;
     point.userData.phase = band * 5.1;
     point.userData.band = band;
     group.add(point);
@@ -433,7 +433,7 @@ export function createDecor(treeData, { mobile = false } = {}) {
 
   // A very soft inner ember stops the middle of the crown from reading as a
   // black hole. It is deliberately weak; the local lights do the modelling.
-  const innerEmber = new THREE.PointLight('#ff9d54', 2.1, 5.4, 1.75);
+  const innerEmber = new THREE.PointLight('#ff9d54', 1.45, 5.4, 1.75);
   innerEmber.name = 'v8-inner-ember';
   innerEmber.position.set(0.1, 4.35, 0.2);
   // 树芯的暖感在手机上由针叶 Shader 的局部暖光和自发光核心完成；再放一盏
@@ -742,9 +742,9 @@ export function createDecor(treeData, { mobile = false } = {}) {
       innerEmber.visible = bulbLightingEnabled;
       groundWarm.visible = bulbLightingEnabled;
       warmPool.visible = bulbLightingEnabled;
-      bulbMaterial.emissiveIntensity = bulbLightingEnabled ? 1.3 : 0.18;
-      haloMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.11 : 0;
-      coreMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.55 : 0;
+      bulbMaterial.emissiveIntensity = bulbLightingEnabled ? 1.12 : 0.18;
+      haloMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.085 : 0;
+      coreMaterial.uniforms.uOpacity.value = bulbLightingEnabled ? 0.36 : 0;
       treeData.setBulbWarm?.(bulbLightingEnabled ? 1 : 0);
     },
     update(camera, heightPx, eggStrength = 0) {
@@ -753,13 +753,13 @@ export function createDecor(treeData, { mobile = false } = {}) {
       haloMaterial.uniforms.uViewScale.value = viewScale;
       coreMaterial.uniforms.uViewScale.value = viewScale;
       haloMaterial.uniforms.uOpacity.value = bulbLightingEnabled
-        ? 0.11 + eggStrength * 0.035 + waveStrength * 0.012
+        ? 0.085 + eggStrength * 0.028 + waveStrength * 0.008
         : 0;
       coreMaterial.uniforms.uOpacity.value = bulbLightingEnabled
-        ? 0.55 + eggStrength * 0.12 + waveStrength * 0.09
+        ? 0.36 + eggStrength * 0.08 + waveStrength * 0.05
         : 0;
       bulbMaterial.emissiveIntensity = bulbLightingEnabled
-        ? 1.15 + Math.sin(shared.time.value * 1.8) * 0.08 + waveStrength * 0.22
+        ? 1.02 + Math.sin(shared.time.value * 1.8) * 0.06 + waveStrength * 0.15
         : 0.16;
       // 波纹所在高度前后摆动一点，避免灯串只像整体调亮。
       waveLight.position.z = 5.8 + Math.sin(shared.time.value * 2.2) * 0.2;
@@ -773,10 +773,10 @@ export function createDecor(treeData, { mobile = false } = {}) {
           const waveBoost = expBand(light.userData.band, waveY, 8.85) * waveStrength;
           light.intensity = light.userData.baseIntensity * breath * (1 + waveBoost * 0.55) + waveBoost * 1.8;
         }
-        innerEmber.intensity = 1.75 + Math.sin(shared.time.value * 0.43) * 0.12 + eggStrength * 0.35;
+        innerEmber.intensity = 1.35 + Math.sin(shared.time.value * 0.43) * 0.1 + eggStrength * 0.28;
         // The snow and gift boxes should acknowledge the magic too, but only
         // as a low, broad warmth rather than a second spotlight.
-        groundWarm.intensity = 0.78 + eggStrength * 0.32;
+        groundWarm.intensity = 0.7 + eggStrength * 0.28;
         groundWarm.position.z = 2.82 + Math.sin(shared.time.value * 0.8) * 0.08;
       }
     },

@@ -69,7 +69,8 @@ try {
     await shot(page, 'main-mobile-open');
 
     const visiblePhoto = await page.evaluate(() => {
-      for (let i = 0; i < 12; i += 1) {
+      const count = window.__evergreen.stats().photos;
+      for (let i = 0; i < count; i += 1) {
         const p = window.__evergreen.photoScreenPosition(i);
         if (p?.visible) return { ...p, index: i };
       }
@@ -89,8 +90,9 @@ try {
     check('main: actual photo tap opens the real viewer', firstPhoto.open && firstPhoto.focus >= 0 && Boolean(firstPhoto.title), firstPhoto);
     await shot(page, 'main-mobile-photo');
 
+    const photoCount = boot.photos;
     const seen = [];
-    for (let i = 0; i < 11; i += 1) {
+    for (let i = 0; i < photoCount - 1; i += 1) {
       await page.click('#viewer-next');
       await page.waitForTimeout(220);
       seen.push(await page.evaluate(() => ({
@@ -99,12 +101,12 @@ try {
         title: document.getElementById('viewer-title')?.textContent,
       })));
     }
-    const allTwelve = await page.evaluate(() => ({
+    const allPhotos = await page.evaluate(() => ({
       photos: window.__evergreen.stats().photos,
       loaded: window.__evergreen.stats().loaded,
       seen: window.__evergreen.focusIndex,
     }));
-    check('main: all twelve unique photos can be browsed', allTwelve.photos === 12 && new Set(seen.map((item) => item.counter)).size === 11, { allTwelve, seen });
+    check('main: every configured photo can be browsed exactly once', allPhotos.photos === photoCount && seen.length === photoCount - 1 && new Set(seen.map((item) => item.counter)).size === photoCount - 1, { photoCount, allPhotos, seen });
     await page.click('#viewer-close');
     await page.waitForTimeout(500);
 

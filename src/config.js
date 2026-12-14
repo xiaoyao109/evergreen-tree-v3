@@ -19,19 +19,21 @@ export const config = {
   anniversary: '',
 
   // 照片标题 / 日期 / 地点 / 一句话。file 必须与 src/assets/photos 里的文件名一致。
+  // V9.3：photos 数量不再固定为 12；month 为 1–12，按月分组后按 order 排序。
+  // 当前这 12 张是明确的美术占位素材，正式年度照片待替换，不能当作真实回忆。
   photos: [
-    { file: '01-winter-window.jpg', id: 'winter-window', order: 1, aspect: 0.8, title: '十二月的窗', date: '2026 · 12 · 03', place: '窗边', note: '窗上起了雾，屋里刚好有一盏灯。' },
-    { file: '02-first-snow.jpg', id: 'first-snow', order: 2, aspect: 0.8, title: '第一场雪', date: '2026 · 12 · 08', place: '雪街', note: '雪落下来的时候，整条街都安静了。' },
-    { file: '03-hot-cocoa.jpg', id: 'hot-cocoa', order: 3, aspect: 0.8, title: '热可可', date: '2026 · 12 · 12', place: '家里', note: '你说冬天最适合捧着一杯热的东西。' },
-    { file: '04-old-record.jpg', id: 'old-record', order: 4, aspect: 0.8, title: '旧唱片', date: '2026 · 12 · 16', place: '客厅', note: '同一首歌，今年听起来不太一样。' },
-    { file: '10-snow-tram.jpg', id: 'snow-tram', order: 5, aspect: 1.5, title: '雪夜电车', date: '2026 · 12 · 18', place: '街角', note: '末班车从雪里开过来，像一小段暖色的梦。' },
-    { file: '05-walk-home.jpg', id: 'walk-home', order: 6, aspect: 0.8, title: '晚归的路', date: '2026 · 12 · 19', place: '回家的路', note: '灯把影子拉得很长，像一条回家的丝带。' },
-    { file: '06-gifts.jpg', id: 'gifts', order: 7, aspect: 0.8, title: '树下的礼物', date: '2026 · 12 · 21', place: '圣诞树下', note: '包装纸有点皱，但心意是平整的。' },
-    { file: '11-fire-cat.jpg', id: 'fire-cat', order: 8, aspect: 0.8, title: '炉边猫', date: '2026 · 12 · 22', place: '炉边', note: '它把整个冬天，蜷成了一个温暖的圆。' },
-    { file: '07-kitchen-light.jpg', id: 'kitchen-light', order: 9, aspect: 0.8, title: '厨房里的光', date: '2026 · 12 · 23', place: '厨房', note: '烤箱亮着，冬天就有了具体的形状。' },
-    { file: '08-christmas-eve.jpg', id: 'christmas-eve', order: 10, aspect: 0.8, title: '平安夜', date: '2026 · 12 · 24', place: '窗边', note: '愿这一夜的光，留到很远的以后。' },
-    { file: '09-eve-table.jpg', id: 'eve-table', order: 11, aspect: 0.8, title: '平安夜桌', date: '2026 · 12 · 24', place: '餐桌', note: '两只杯子，一束松枝，窗外正好落雪。' },
-    { file: '12-park-bench.jpg', id: 'park-bench', order: 12, aspect: 1.0, title: '雪停之后', date: '2026 · 12 · 24', place: '公园', note: '长椅空着，雪替谁坐了一会儿。' },
+    { file: '01-winter-window.jpg', id: 'winter-window', order: 1, month: 12, aspect: 0.8, title: '十二月的窗', date: '2026 · 12 · 03', place: '窗边', note: '窗上起了雾，屋里刚好有一盏灯。' },
+    { file: '02-first-snow.jpg', id: 'first-snow', order: 2, month: 12, aspect: 0.8, title: '第一场雪', date: '2026 · 12 · 08', place: '雪街', note: '雪落下来的时候，整条街都安静了。' },
+    { file: '03-hot-cocoa.jpg', id: 'hot-cocoa', order: 3, month: 12, aspect: 0.8, title: '热可可', date: '2026 · 12 · 12', place: '家里', note: '你说冬天最适合捧着一杯热的东西。' },
+    { file: '04-old-record.jpg', id: 'old-record', order: 4, month: 12, aspect: 0.8, title: '旧唱片', date: '2026 · 12 · 16', place: '客厅', note: '同一首歌，今年听起来不太一样。' },
+    { file: '10-snow-tram.jpg', id: 'snow-tram', order: 5, month: 12, aspect: 1.5, title: '雪夜电车', date: '2026 · 12 · 18', place: '街角', note: '末班车从雪里开过来，像一小段暖色的梦。' },
+    { file: '05-walk-home.jpg', id: 'walk-home', order: 6, month: 12, aspect: 0.8, title: '晚归的路', date: '2026 · 12 · 19', place: '回家的路', note: '灯把影子拉得很长，像一条回家的丝带。' },
+    { file: '06-gifts.jpg', id: 'gifts', order: 7, month: 12, aspect: 0.8, title: '树下的礼物', date: '2026 · 12 · 21', place: '圣诞树下', note: '包装纸有点皱，但心意是平整的。' },
+    { file: '11-fire-cat.jpg', id: 'fire-cat', order: 8, month: 12, aspect: 0.8, title: '炉边猫', date: '2026 · 12 · 22', place: '炉边', note: '它把整个冬天，蜷成了一个温暖的圆。' },
+    { file: '07-kitchen-light.jpg', id: 'kitchen-light', order: 9, month: 12, aspect: 0.8, title: '厨房里的光', date: '2026 · 12 · 23', place: '厨房', note: '烤箱亮着，冬天就有了具体的形状。' },
+    { file: '08-christmas-eve.jpg', id: 'christmas-eve', order: 10, month: 12, aspect: 0.8, title: '平安夜', date: '2026 · 12 · 24', place: '窗边', note: '愿这一夜的光，留到很远的以后。' },
+    { file: '09-eve-table.jpg', id: 'eve-table', order: 11, month: 12, aspect: 0.8, title: '平安夜桌', date: '2026 · 12 · 24', place: '餐桌', note: '两只杯子，一束松枝，窗外正好落雪。' },
+    { file: '12-park-bench.jpg', id: 'park-bench', order: 12, month: 12, aspect: 1.0, title: '雪停之后', date: '2026 · 12 · 24', place: '公园', note: '长椅空着，雪替谁坐了一会儿。' },
   ],
   defaultPhotoTitle: '被记住的一瞬',
 

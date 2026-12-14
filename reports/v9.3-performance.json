@@ -1,0 +1,544 @@
+{
+  "generatedAt": "2026-12-13T16:24:18.822Z",
+  "note": "Chromium desktop and mobile emulation; no physical phone attached.",
+  "desktop30": {
+    "seconds": 30,
+    "startQuality": {
+      "level": 1,
+      "levelName": "cinema",
+      "dpr": 1.25,
+      "maxDpr": 1.75,
+      "minDpr": 1.25,
+      "css": {
+        "width": 1440,
+        "height": 900
+      },
+      "buffer": {
+        "width": 1800,
+        "height": 1125
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 high",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 1
+    },
+    "endQuality": {
+      "level": 1,
+      "levelName": "cinema",
+      "dpr": 1.25,
+      "maxDpr": 1.75,
+      "minDpr": 1.25,
+      "css": {
+        "width": 1440,
+        "height": 900
+      },
+      "buffer": {
+        "width": 1800,
+        "height": 1125
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 high",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 1
+    },
+    "sample": {
+      "quality": {
+        "level": 1,
+        "levelName": "cinema",
+        "dpr": 1.25,
+        "maxDpr": 1.75,
+        "minDpr": 1.25,
+        "css": {
+          "width": 1440,
+          "height": 900
+        },
+        "buffer": {
+          "width": 1800,
+          "height": 1125
+        },
+        "avgFps": 60,
+        "measuredFps": 60,
+        "fpsP50": 60,
+        "fpsP10": 60,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.7,
+        "frameMsP99": 16.7,
+        "longFrames": 0,
+        "severeFrames": 0,
+        "severeMs": 0,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "手动选择 high",
+        "locked": false,
+        "manual": true,
+        "manualLevel": 1
+      },
+      "render": {
+        "frame": 17414,
+        "calls": 218,
+        "triangles": 1162479,
+        "points": 4018,
+        "lines": 128
+      },
+      "memory": {
+        "geometries": 187,
+        "textures": 83
+      },
+      "canvasCss": [
+        1440,
+        900
+      ],
+      "canvasBuffer": [
+        1800,
+        1125
+      ]
+    },
+    "errors": []
+  },
+  "desktopMagic": {
+    "during": [
+      {
+        "t": 1,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 2,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 3,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 4,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 5,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 6,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 7,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "revealing"
+      },
+      {
+        "t": 8,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 9,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 10,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 11,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 12,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      }
+    ],
+    "final": {
+      "level": 1,
+      "levelName": "cinema",
+      "dpr": 1.25,
+      "maxDpr": 1.75,
+      "minDpr": 1.25,
+      "css": {
+        "width": 1440,
+        "height": 900
+      },
+      "buffer": {
+        "width": 1800,
+        "height": 1125
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 high",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 1
+    }
+  },
+  "mobile30": {
+    "seconds": 30,
+    "startQuality": {
+      "level": 3,
+      "levelName": "light",
+      "dpr": 2,
+      "maxDpr": 2,
+      "minDpr": 1.5,
+      "css": {
+        "width": 390,
+        "height": 844
+      },
+      "buffer": {
+        "width": 780,
+        "height": 1688
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 low",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 3
+    },
+    "endQuality": {
+      "level": 3,
+      "levelName": "light",
+      "dpr": 2,
+      "maxDpr": 2,
+      "minDpr": 1.5,
+      "css": {
+        "width": 390,
+        "height": 844
+      },
+      "buffer": {
+        "width": 780,
+        "height": 1688
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 low",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 3
+    },
+    "sample": {
+      "quality": {
+        "level": 3,
+        "levelName": "light",
+        "dpr": 2,
+        "maxDpr": 2,
+        "minDpr": 1.5,
+        "css": {
+          "width": 390,
+          "height": 844
+        },
+        "buffer": {
+          "width": 780,
+          "height": 1688
+        },
+        "avgFps": 60,
+        "measuredFps": 60,
+        "fpsP50": 60,
+        "fpsP10": 60,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.7,
+        "frameMsP99": 16.7,
+        "longFrames": 0,
+        "severeFrames": 0,
+        "severeMs": 0,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "手动选择 low",
+        "locked": false,
+        "manual": true,
+        "manualLevel": 3
+      },
+      "render": {
+        "frame": 3473,
+        "calls": 203,
+        "triangles": 487048,
+        "points": 1856,
+        "lines": 128
+      },
+      "memory": {
+        "geometries": 185,
+        "textures": 71
+      },
+      "canvasCss": [
+        390,
+        844
+      ],
+      "canvasBuffer": [
+        780,
+        1688
+      ]
+    },
+    "errors": []
+  },
+  "mobileMagic": {
+    "during": [
+      {
+        "t": 1,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 2,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 3,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 4,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 5,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 6,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "igniting"
+      },
+      {
+        "t": 7,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "revealing"
+      },
+      {
+        "t": 8,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 9,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 10,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 11,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      },
+      {
+        "t": 12,
+        "avg": 60,
+        "p95": 16.7,
+        "long": 0,
+        "severe": 0,
+        "act": "open"
+      }
+    ],
+    "final": {
+      "level": 3,
+      "levelName": "light",
+      "dpr": 2,
+      "maxDpr": 2,
+      "minDpr": 1.5,
+      "css": {
+        "width": 390,
+        "height": 844
+      },
+      "buffer": {
+        "width": 780,
+        "height": 1688
+      },
+      "avgFps": 60,
+      "measuredFps": 60,
+      "fpsP50": 60,
+      "fpsP10": 60,
+      "frameMsP50": 16.7,
+      "frameMsP95": 16.7,
+      "frameMsP99": 16.7,
+      "longFrames": 0,
+      "severeFrames": 0,
+      "severeMs": 0,
+      "ignoredResumeSamples": 0,
+      "lowSince": 0,
+      "compatSuggested": false,
+      "compatibilityReason": "",
+      "degraded": 0,
+      "recovered": 0,
+      "reason": "手动选择 low",
+      "locked": false,
+      "manual": true,
+      "manualLevel": 3
+    }
+  },
+  "lightObservation": {
+    "seconds": 30,
+    "frames": 150,
+    "clip": {
+      "x": 500,
+      "y": 380,
+      "width": 460,
+      "height": 460
+    }
+  }
+}

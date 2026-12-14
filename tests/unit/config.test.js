@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { config } from '../../src/config.js';
 import { TREE, profileRadius, yAt, radiusAtY } from '../../src/world/treeShape.js';
 
-test('config exposes the public content and the twelve memories', () => {
+test('config exposes the public content without hard-coding twelve memories', () => {
   assert.equal(config.title, '长夜常青');
-  assert.equal(config.photos.length, 12);
+  assert.ok(config.photos.length > 0);
   assert.ok(config.photos.every((photo) => photo.title && photo.note));
+  assert.ok(config.photos.every((photo) => Number.isInteger(photo.month) && photo.month >= 1 && photo.month <= 12));
 });
 
 test('config options define the four interactive switches', () => {

@@ -159,15 +159,64 @@ function makeBandGeometry(layout) {
   return geometry;
 }
 
+// V9.3 相纸：一张有纤维、有极轻压痕、在夜色里仍然读成暖象牙的相纸。
+// 不是白色 UI 框，也不是会随树影变绿的塑料边。
+let photoPaperTexture = null;
+function getPhotoPaperTexture() {
+  if (photoPaperTexture) return photoPaperTexture;
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#efe1c9';
+  ctx.fillRect(0, 0, size, size);
+  let seed = 9173;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  // 长纤维：非常低对比度，只在近景读得出来。
+  for (let i = 0; i < 900; i += 1) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const len = 4 + rand() * 28;
+    ctx.strokeStyle = rand() > 0.45
+      ? `rgba(255,252,243,${0.02 + rand() * 0.05})`
+      : `rgba(118,92,60,${0.015 + rand() * 0.035})`;
+    ctx.lineWidth = 0.5 + rand() * 0.8;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + len, y + (rand() - 0.5) * 4);
+    ctx.stroke();
+  }
+  // 细小的纸浆颗粒与两道几乎看不见的压痕。
+  for (let i = 0; i < 2200; i += 1) {
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(90,68,42,0.025)';
+    ctx.fillRect(rand() * size, rand() * size, 1, 1);
+  }
+  const fold = ctx.createLinearGradient(0, size * 0.42, 0, size * 0.58);
+  fold.addColorStop(0, 'rgba(255,255,255,0)');
+  fold.addColorStop(0.48, 'rgba(112,87,55,0.05)');
+  fold.addColorStop(0.52, 'rgba(255,252,244,0.10)');
+  fold.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = fold;
+  ctx.fillRect(0, size * 0.42, size, size * 0.16);
+  photoPaperTexture = new THREE.CanvasTexture(canvas);
+  photoPaperTexture.colorSpace = THREE.SRGBColorSpace;
+  photoPaperTexture.anisotropy = 4;
+  return photoPaperTexture;
+}
+
 // V9.2 照片框：从“厚白 UI 边框”改成一张真正的暖象牙相纸。
 // 边框收窄到 4–7%，底部留白略大，接近拍立得/冲印相纸的比例；
 // 厚度降到 14 mm，倒角只有 5 mm，侧面不再是一块厚重的白色积木。
 function makeFrameGeometry(width, height) {
-  const left = 0.044;
-  const right = 0.044;
-  const top = 0.05;
-  const bottom = 0.074;
-  const radius = 0.03;
+  const left = 0.034;
+  const right = 0.034;
+  const top = 0.038;
+  const bottom = 0.062;
+  const radius = 0.024;
   const x = -width / 2;
   const y = -height / 2;
   const innerX = x + left;
@@ -290,24 +339,23 @@ export function createRibbon(photos, options = {}) {
     itemGroup.position.set(slot.position.x, slot.position.y, slot.position.z);
 
     const frameGeometry = getFrameGeometry(slot.width, slot.height);
-    const frameMaterial = new THREE.MeshPhysicalMaterial({
-      color: '#f7ead2',
-      metalness: 0.03,
-      roughness: 0.84,
-      clearcoat: 0.05,
-      clearcoatRoughness: 0.7,
-      envMapIntensity: 0.3,
-      emissive: '#6a4b29',
-      emissiveIntensity: 0.18,
+    // 相纸不靠树上的暖光“打亮”：它在夜里也应该保持暖象牙，而不是被
+    // 针叶的绿色环境光染成灰绿。因此使用无光照的纸纹材质，阴影交给
+    // 下面那层窄纸衬和丝带本身的遮挡。
+    const frameMaterial = new THREE.MeshBasicMaterial({
+      map: getPhotoPaperTexture(),
+      color: '#fff8eb',
       transparent: true,
       opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite: true,
     });
     const frame = new THREE.Mesh(frameGeometry, frameMaterial);
     frame.renderOrder = 3;
     frame.name = 'frame';
 
-    const photoWidth = slot.width - 0.088;
-    const photoHeight = slot.height - 0.124;
+    const photoWidth = slot.width - 0.068;
+    const photoHeight = slot.height - 0.100;
 
     // 照片下面只留一层极窄的暖纸衬，负责照片边缘的接触阴影，
     // 不再是一整块奶油色卡纸——厚白边正是 V9.1 最突兀的地方。
@@ -322,7 +370,7 @@ export function createRibbon(photos, options = {}) {
       side: THREE.DoubleSide,
     });
     const mat = new THREE.Mesh(
-      new THREE.PlaneGeometry(slot.width - 0.062, slot.height - 0.094),
+      new THREE.PlaneGeometry(slot.width - 0.048, slot.height - 0.076),
       matMaterial,
     );
     mat.position.z = 0.012;
@@ -390,10 +438,12 @@ export function createRibbon(photos, options = {}) {
     if (!clipGeometry) clipGeometry = makeClipGeometry();
     if (!clipMaterial) {
       clipMaterial = new THREE.MeshStandardMaterial({
-        color: '#b08a52',
-        roughness: 0.34,
-        metalness: 0.86,
+        color: '#c69a5b',
+        roughness: 0.32,
+        metalness: 0.8,
         envMapIntensity: 0.5,
+        emissive: '#6f4c22',
+        emissiveIntensity: 0.22,
         transparent: true,
         opacity: 0,
       });
@@ -828,11 +878,11 @@ export function createRibbon(photos, options = {}) {
         item.basePosition.set(slot.position.x, slot.position.y, slot.position.z);
         item.frame.geometry = getFrameGeometry(slot.width, slot.height);
         item.photo.geometry.dispose();
-        item.photo.geometry = new THREE.PlaneGeometry(slot.width - 0.088, slot.height - 0.124);
+        item.photo.geometry = new THREE.PlaneGeometry(slot.width - 0.068, slot.height - 0.100);
         item.back.geometry.dispose();
-        item.back.geometry = new THREE.PlaneGeometry(slot.width - 0.088, slot.height - 0.124);
+        item.back.geometry = new THREE.PlaneGeometry(slot.width - 0.068, slot.height - 0.100);
         item.mat.geometry.dispose();
-        item.mat.geometry = new THREE.PlaneGeometry(slot.width - 0.062, slot.height - 0.094);
+        item.mat.geometry = new THREE.PlaneGeometry(slot.width - 0.048, slot.height - 0.076);
         item.clip.position.y = slot.height / 2 - 0.018;
         item.hit.geometry.dispose();
         item.hit.geometry = new THREE.PlaneGeometry(slot.width * 1.12, slot.height * 1.1);

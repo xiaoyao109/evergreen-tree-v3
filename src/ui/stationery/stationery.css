@@ -369,8 +369,8 @@
   background:
     linear-gradient(90deg, transparent 5.1%, rgba(255, 255, 255, 0.045) 5.25%, rgba(0, 0, 0, 0.035) 5.4%, transparent 5.7%),
     linear-gradient(270deg, transparent 5.1%, rgba(255, 255, 255, 0.045) 5.25%, rgba(0, 0, 0, 0.035) 5.4%, transparent 5.7%),
-    linear-gradient(180deg, transparent calc(33.2% - 1px), rgba(0, 0, 0, 0.085) 33.2%, rgba(255, 255, 255, 0.14) 33.32%, transparent calc(33.2% + 2px)),
-    linear-gradient(180deg, transparent calc(66.4% - 1px), rgba(0, 0, 0, 0.07) 66.4%, rgba(255, 255, 255, 0.11) 66.52%, transparent calc(66.4% + 2px)),
+    linear-gradient(180deg, transparent calc(33.2% - 7px), rgba(0, 0, 0, 0.035) 33.2%, rgba(0, 0, 0, 0.10) 33.9%, rgba(255, 255, 255, 0.13) 34.1%, transparent calc(34.1% + 9px)),
+    linear-gradient(180deg, transparent calc(66.4% - 6px), rgba(0, 0, 0, 0.03) 66.4%, rgba(0, 0, 0, 0.085) 67%, rgba(255, 255, 255, 0.10) 67.2%, transparent calc(67.2% + 8px)),
     linear-gradient(180deg, rgba(0, 0, 0, 0.1), transparent 14%, rgba(255, 255, 255, 0.025) 56%, rgba(0, 0, 0, 0.12)),
     linear-gradient(180deg, var(--env-a), var(--env-b));
   box-shadow:
@@ -378,6 +378,7 @@
     inset -1px 0 0 rgba(0, 0, 0, 0.22),
     inset 0 1px 0 rgba(255, 250, 238, 0.12),
     inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    inset 0 2px 0 rgba(255, 250, 238, 0.055),
     inset 0 0 0 1px rgba(255, 246, 226, 0.1),
     inset 0 -22px 42px rgba(0, 0, 0, 0.17);
 }
@@ -390,7 +391,7 @@
     var(--paper-fibre),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
   background-size: 410px 410px, auto;
-  opacity: 0.38;
+  opacity: 0.5;
   mix-blend-mode: soft-light;
   pointer-events: none;
 }

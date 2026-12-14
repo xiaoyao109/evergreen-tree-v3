@@ -177,19 +177,19 @@ export class PostFX {
     this.renderer.toneMappingExposure = this.direct ? this.baseExposure * 1.42 : this.baseExposure;
     this.bloomPass.enabled = level < 3;
     if (level <= 1) {
-      this.bloomPass.strength = this.mobile ? 0.5 : 0.58;
-      this.bloomPass.radius = 0.8;
-      this.bloomPass.threshold = 0.7;
+      this.bloomPass.strength = this.mobile ? 0.38 : 0.44;
+      this.bloomPass.radius = 0.72;
+      this.bloomPass.threshold = 0.82;
       this.gradePass.uniforms.uCA.value = 0.0016;
     } else if (level === 2) {
-      this.bloomPass.strength = 0.45;
-      this.bloomPass.radius = 0.7;
-      this.bloomPass.threshold = 0.78;
+      this.bloomPass.strength = 0.34;
+      this.bloomPass.radius = 0.62;
+      this.bloomPass.threshold = 0.88;
       this.gradePass.uniforms.uCA.value = 0.001;
     } else {
-      this.bloomPass.strength = 0.36;
-      this.bloomPass.radius = 0.62;
-      this.bloomPass.threshold = 0.85;
+      this.bloomPass.strength = 0.30;
+      this.bloomPass.radius = 0.58;
+      this.bloomPass.threshold = 0.95;
       this.gradePass.uniforms.uCA.value = 0.0006;
     }
   }

@@ -49,12 +49,12 @@ export class CameraRig {
     this.isLandscape = aspect > 2.0;
     if (this.isMobile) {
       this.basePhi = 1.32;
-      // 竖屏必须给树冠、树下礼物和页脚留出真实空间；V4 早期直接沿用桌面距离，
-      // 树冠铺满屏幕、礼物被裁掉，属于真实体验缺陷。V8 真机截图中树仍然横向
-      // 出画，因此按竖屏水平视场重新计算距离，而不是继续用桌面距离加一点。
-      this.baseRadius = 24.6;
-      this.fovGoal = 50;
-      this.target.set(-0.7, 4.55, 0);
+      // V9.3：24.6 米是为早期树冠出画做的保守距离，但真机基线显示树只占
+      // 画面 44%，上方还露出近景森林的黑色剪影。20.5 米 + 46° 让树冠、
+      // 礼物和木屋同时进入画面，近景森林也退到 11 米外，不再像一堵黑墙。
+      this.baseRadius = 20.5;
+      this.fovGoal = 46;
+      this.target.set(-0.55, 4.8, 0);
     } else if (aspect < 1.25) {
       this.basePhi = 1.32;
       this.baseRadius = 17.1;

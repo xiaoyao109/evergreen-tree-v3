@@ -1,0 +1,1148 @@
+{
+  "generatedAt": "2026-12-14T06:59:09.113Z",
+  "desktop": {
+    "ready": true,
+    "stats": {
+      "ready": true,
+      "mode": "idle",
+      "act": "sealed",
+      "bootState": "READY_DEGRADED_3D",
+      "bootHistory": [
+        {
+          "state": "CORE_ASSET_LOADING",
+          "detail": "正在展开树冠",
+          "at": 12746
+        },
+        {
+          "state": "CORE_ASSET_LOADING",
+          "detail": "正在唤醒远处森林",
+          "at": 18749
+        },
+        {
+          "state": "SHADER_PREPARING",
+          "detail": "正在编译第一束灯光",
+          "at": 22340
+        },
+        {
+          "state": "RENDER_VALIDATING",
+          "detail": "正在检查树冠与森林",
+          "at": 23370
+        },
+        {
+          "state": "READY_DEGRADED_3D",
+          "detail": "主场景已渲染，部分资源使用了兜底",
+          "at": 23968
+        }
+      ],
+      "fps": 94.4,
+      "lastRawDelta": 0.0096,
+      "lastSimDelta": 0.0096,
+      "frameCount": 571,
+      "camera": [
+        5.58,
+        8.45,
+        15.25
+      ],
+      "drawCalls": 218,
+      "triangles": 1162479,
+      "points": 4018,
+      "lines": 128,
+      "geometries": 187,
+      "textures": 84,
+      "programs": 100,
+      "lights": {
+        "total": 27,
+        "point": 23
+      },
+      "dpr": 1.25,
+      "size": [
+        1800,
+        1125
+      ],
+      "canvasCss": [
+        1440,
+        900
+      ],
+      "qualityInfo": {
+        "level": 1,
+        "levelName": "cinema",
+        "dpr": 1.25,
+        "maxDpr": 1.75,
+        "minDpr": 1.25,
+        "css": {
+          "width": 1440,
+          "height": 900
+        },
+        "buffer": {
+          "width": 1800,
+          "height": 1125
+        },
+        "avgFps": 93.7,
+        "measuredFps": 93.7,
+        "fpsP50": 93.7,
+        "fpsP10": 65.6,
+        "frameMsP50": 10.4,
+        "frameMsP95": 12.7,
+        "frameMsP99": 25.4,
+        "longFrames": 3,
+        "severeFrames": 1,
+        "severeMs": 796,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "桌面自适应",
+        "locked": false,
+        "manual": false,
+        "manualLevel": 1
+      },
+      "forest": [
+        {
+          "name": "v8-forest-backdrop-80",
+          "slot": "a",
+          "visible": true,
+          "instances": 1,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 4096,
+            "height": 1024
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v8-forest-backdrop-59",
+          "slot": "a",
+          "visible": true,
+          "instances": 1,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 4096,
+            "height": 1024
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-31",
+          "slot": "a",
+          "visible": true,
+          "instances": 24,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-46",
+          "slot": "a",
+          "visible": true,
+          "instances": 68,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-47",
+          "slot": "b",
+          "visible": true,
+          "instances": 68,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58",
+          "slot": "full",
+          "visible": true,
+          "instances": 100,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58.5",
+          "slot": "a",
+          "visible": true,
+          "instances": 64,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "slot": "a",
+          "visible": true,
+          "instances": 5,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "slot": "a",
+          "visible": true,
+          "instances": 4,
+          "textureStatus": "fallback",
+          "textureFallback": true,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 256
+          },
+          "materialVisible": true
+        }
+      ],
+      "forestStatus": {
+        "full": {
+          "name": "fir-full-photo",
+          "status": "ready",
+          "fallback": false,
+          "width": 512,
+          "height": 768
+        },
+        "a": {
+          "name": "fir-alt-a",
+          "status": "fallback",
+          "fallback": true,
+          "width": 512,
+          "height": 256
+        },
+        "b": {
+          "name": "fir-alt-b",
+          "status": "fallback",
+          "fallback": true,
+          "width": 512,
+          "height": 256
+        }
+      },
+      "compatibility": {
+        "offered": false,
+        "suggested": false,
+        "reason": "",
+        "lowSince": 0
+      },
+      "photos": 12,
+      "loaded": 12,
+      "photoAspects": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.5,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1
+      ],
+      "visiblePhotos": 0,
+      "revealed": false,
+      "needles": 8632,
+      "treeInstances": {
+        "foliageCards": {
+          "visible": 167584,
+          "total": 167584
+        },
+        "fineCards": {
+          "visible": 14400,
+          "total": 14400
+        },
+        "skirtCards": {
+          "visible": 6000,
+          "total": 6000
+        },
+        "needles": {
+          "visible": 8632,
+          "total": 8632
+        },
+        "branches": {
+          "visible": 8238,
+          "total": 8238
+        }
+      },
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 1,
+      "software": false,
+      "music": {
+        "enabled": true,
+        "unlocked": false,
+        "playing": false,
+        "loading": false,
+        "blocked": true,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": null,
+        "volume": 1,
+        "error": null
+      },
+      "musicContext": "suspended",
+      "bootPhases": {
+        "start": 10147,
+        "renderer": 10183,
+        "preWorld": 10184,
+        "world": 12740,
+        "quality": 12744,
+        "finishBoot": 12746,
+        "loop": 23370
+      },
+      "assets": {
+        "progress": 1,
+        "records": [
+          {
+            "name": "fir-tuft-a",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 7944,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-tuft-b",
+            "status": "ready",
+            "attempts": 2,
+            "error": "texture timeout after 8500ms",
+            "width": 720,
+            "height": 720,
+            "ms": 12494,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-full-photo",
+            "status": "ready",
+            "attempts": 2,
+            "error": "texture timeout after 7500ms",
+            "width": 512,
+            "height": 768,
+            "ms": 12748,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-alt-a",
+            "status": "fallback",
+            "attempts": 2,
+            "error": "texture timeout after 7500ms",
+            "width": 512,
+            "height": 256,
+            "ms": 34352,
+            "fallbackUsed": true
+          },
+          {
+            "name": "fir-alt-b",
+            "status": "fallback",
+            "attempts": 2,
+            "error": "texture timeout after 7500ms",
+            "width": 512,
+            "height": 256,
+            "ms": 34352,
+            "fallbackUsed": true
+          }
+        ]
+      },
+      "health": {
+        "firstFrameAt": 13830,
+        "contextLostCount": 0,
+        "contextRestoredCount": 0,
+        "textureFallbacks": 2,
+        "shaderErrors": 0,
+        "photoErrors": 0,
+        "events": [
+          {
+            "type": "boot-state",
+            "at": 12746,
+            "state": "CORE_ASSET_LOADING",
+            "detail": "正在展开树冠"
+          },
+          {
+            "type": "texture-ready",
+            "at": 8227,
+            "name": "fir-tuft-a",
+            "attempt": 1,
+            "ms": 7944
+          },
+          {
+            "type": "boot-wait-timeout",
+            "at": 8612,
+            "label": "正在展开树冠",
+            "timeout": 6000
+          },
+          {
+            "type": "boot-state",
+            "at": 18749,
+            "state": "CORE_ASSET_LOADING",
+            "detail": "正在唤醒远处森林"
+          },
+          {
+            "type": "texture-error",
+            "at": 8786,
+            "name": "fir-tuft-b",
+            "attempt": 1,
+            "error": "texture timeout after 8500ms"
+          },
+          {
+            "type": "texture-error",
+            "at": 12202,
+            "name": "fir-full-photo",
+            "attempt": 1,
+            "error": "texture timeout after 7500ms"
+          },
+          {
+            "type": "texture-error",
+            "at": 12202,
+            "name": "fir-alt-a",
+            "attempt": 1,
+            "error": "texture timeout after 7500ms"
+          },
+          {
+            "type": "texture-error",
+            "at": 12202,
+            "name": "fir-alt-b",
+            "attempt": 1,
+            "error": "texture timeout after 7500ms"
+          },
+          {
+            "type": "boot-wait-timeout",
+            "at": 12202,
+            "label": "正在唤醒远处森林",
+            "timeout": 3500
+          },
+          {
+            "type": "boot-state",
+            "at": 22340,
+            "state": "SHADER_PREPARING",
+            "detail": "正在编译第一束灯光"
+          },
+          {
+            "type": "texture-ready",
+            "at": 12778,
+            "name": "fir-tuft-b",
+            "attempt": 2,
+            "ms": 12494
+          },
+          {
+            "type": "shader-compiled",
+            "at": 13073,
+            "group": "core-scene",
+            "ms": 3462,
+            "programs": 40
+          },
+          {
+            "type": "textures-warmed",
+            "at": 13232,
+            "group": "core-scene",
+            "count": 42,
+            "ms": 158
+          },
+          {
+            "type": "boot-state",
+            "at": 23370,
+            "state": "RENDER_VALIDATING",
+            "detail": "正在检查树冠与森林"
+          },
+          {
+            "type": "first-frame",
+            "at": 13830,
+            "drawCalls": 214,
+            "triangles": 1160915,
+            "textures": 56,
+            "programs": 51
+          },
+          {
+            "type": "boot-state",
+            "at": 23968,
+            "state": "READY_DEGRADED_3D",
+            "detail": "主场景已渲染，部分资源使用了兜底"
+          },
+          {
+            "type": "long-frame",
+            "at": 14032,
+            "ms": 796
+          },
+          {
+            "type": "texture-ready",
+            "at": 14884,
+            "name": "fir-full-photo",
+            "attempt": 2,
+            "ms": 12748
+          },
+          {
+            "type": "textures-warmed",
+            "at": 16287,
+            "group": "ribbon-deferred",
+            "count": 27,
+            "ms": 152
+          },
+          {
+            "type": "ribbon-precompiled",
+            "at": 16287,
+            "ms": 853,
+            "programs": 61
+          },
+          {
+            "type": "long-frame",
+            "at": 36482,
+            "ms": 20180
+          },
+          {
+            "type": "textures-warmed",
+            "at": 36488,
+            "group": "magic-deferred",
+            "count": 1,
+            "ms": 0
+          },
+          {
+            "type": "magic-precompiled",
+            "at": 36488,
+            "ms": 20201,
+            "programs": 100
+          },
+          {
+            "type": "texture-error",
+            "at": 36488,
+            "name": "fir-alt-a",
+            "attempt": 2,
+            "error": "texture timeout after 7500ms"
+          },
+          {
+            "type": "texture-fallback",
+            "at": 36488,
+            "name": "fir-alt-a",
+            "error": "texture timeout after 7500ms",
+            "attempts": 2
+          },
+          {
+            "type": "texture-error",
+            "at": 36488,
+            "name": "fir-alt-b",
+            "attempt": 2,
+            "error": "texture timeout after 7500ms"
+          },
+          {
+            "type": "texture-fallback",
+            "at": 36488,
+            "name": "fir-alt-b",
+            "error": "texture timeout after 7500ms",
+            "attempts": 2
+          }
+        ]
+      },
+      "treeTextures": [
+        {
+          "name": "fir-tuft-a",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        },
+        {
+          "name": "fir-tuft-b",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        }
+      ],
+      "loading": {
+        "progress": 1,
+        "detail": "圣诞夜准备好了",
+        "visible": false
+      },
+      "errors": [],
+      "heapMB": 125
+    },
+    "failed": [],
+    "errors": []
+  },
+  "mobile": {
+    "ready": true,
+    "stats": {
+      "ready": true,
+      "mode": "idle",
+      "act": "sealed",
+      "bootState": "READY_3D",
+      "bootHistory": [
+        {
+          "state": "CORE_ASSET_LOADING",
+          "detail": "正在展开树冠",
+          "at": 9358
+        },
+        {
+          "state": "CORE_ASSET_LOADING",
+          "detail": "正在唤醒远处森林",
+          "at": 13179
+        },
+        {
+          "state": "SHADER_PREPARING",
+          "detail": "正在编译第一束灯光",
+          "at": 23664
+        },
+        {
+          "state": "RENDER_VALIDATING",
+          "detail": "正在检查树冠与森林",
+          "at": 23664
+        },
+        {
+          "state": "READY_3D",
+          "detail": "主树冠、森林与首帧均已验证",
+          "at": 23665
+        }
+      ],
+      "fps": 152.8,
+      "lastRawDelta": 0.0057,
+      "lastSimDelta": 0.0057,
+      "frameCount": 241,
+      "camera": [
+        4.43,
+        9.89,
+        19.23
+      ],
+      "drawCalls": 201,
+      "triangles": 487014,
+      "points": 1856,
+      "lines": 128,
+      "geometries": 185,
+      "textures": 74,
+      "programs": 130,
+      "lights": {
+        "total": 16,
+        "point": 12
+      },
+      "dpr": 2,
+      "size": [
+        780,
+        1688
+      ],
+      "canvasCss": [
+        390,
+        844
+      ],
+      "qualityInfo": {
+        "level": 3,
+        "levelName": "light",
+        "dpr": 2,
+        "maxDpr": 2,
+        "minDpr": 1.5,
+        "css": {
+          "width": 390,
+          "height": 844
+        },
+        "buffer": {
+          "width": 780,
+          "height": 1688
+        },
+        "avgFps": 60,
+        "measuredFps": 84.9,
+        "fpsP50": 60,
+        "fpsP10": 60,
+        "frameMsP50": 5.6,
+        "frameMsP95": 14.1,
+        "frameMsP99": 70.2,
+        "longFrames": 3,
+        "severeFrames": 2,
+        "severeMs": 1230,
+        "ignoredResumeSamples": 0,
+        "lowSince": 0,
+        "compatSuggested": false,
+        "compatibilityReason": "",
+        "degraded": 0,
+        "recovered": 0,
+        "reason": "移动端轻几何 + 全分辨率画布",
+        "locked": false,
+        "manual": false,
+        "manualLevel": 3
+      },
+      "forest": [
+        {
+          "name": "v8-forest-backdrop-80",
+          "slot": "a",
+          "visible": true,
+          "instances": 1,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 2048,
+            "height": 512
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v8-forest-backdrop-59",
+          "slot": "a",
+          "visible": true,
+          "instances": 1,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 2048,
+            "height": 512
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-35",
+          "slot": "a",
+          "visible": true,
+          "instances": 20,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-46",
+          "slot": "a",
+          "visible": true,
+          "instances": 68,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-47",
+          "slot": "b",
+          "visible": true,
+          "instances": 68,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58",
+          "slot": "full",
+          "visible": true,
+          "instances": 100,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-forest-58.5",
+          "slot": "a",
+          "visible": true,
+          "instances": 64,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "slot": "a",
+          "visible": true,
+          "instances": 5,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        },
+        {
+          "name": "v5-photo-midground",
+          "slot": "a",
+          "visible": true,
+          "instances": 4,
+          "textureStatus": "ready",
+          "textureFallback": false,
+          "texture": {
+            "complete": true,
+            "width": 512,
+            "height": 768
+          },
+          "materialVisible": true
+        }
+      ],
+      "forestStatus": {
+        "full": {
+          "name": "fir-full-photo",
+          "status": "ready",
+          "fallback": false,
+          "width": 512,
+          "height": 768
+        },
+        "a": {
+          "name": "fir-alt-a",
+          "status": "ready",
+          "fallback": false,
+          "width": 512,
+          "height": 768
+        },
+        "b": {
+          "name": "fir-alt-b",
+          "status": "ready",
+          "fallback": false,
+          "width": 512,
+          "height": 768
+        }
+      },
+      "compatibility": {
+        "offered": false,
+        "suggested": false,
+        "reason": "",
+        "lowSince": 0
+      },
+      "photos": 12,
+      "loaded": 12,
+      "photoAspects": [
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1.5,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        0.8,
+        1
+      ],
+      "visiblePhotos": 0,
+      "revealed": false,
+      "needles": 4871,
+      "treeInstances": {
+        "foliageCards": {
+          "visible": 62012,
+          "total": 100020
+        },
+        "fineCards": {
+          "visible": 10768,
+          "total": 11808
+        },
+        "skirtCards": {
+          "visible": 4526,
+          "total": 4920
+        },
+        "needles": {
+          "visible": 4871,
+          "total": 6246
+        },
+        "branches": {
+          "visible": 5470,
+          "total": 5970
+        }
+      },
+      "treeScheme": "v5",
+      "halo": false,
+      "quality": 3,
+      "software": false,
+      "music": {
+        "enabled": true,
+        "unlocked": false,
+        "playing": false,
+        "loading": false,
+        "blocked": true,
+        "hidden": false,
+        "scene": "sealed",
+        "desiredTrack": "christmas",
+        "currentTrack": null,
+        "volume": 1,
+        "error": null
+      },
+      "musicContext": "suspended",
+      "bootPhases": {
+        "start": 7474,
+        "renderer": 7509,
+        "preWorld": 7510,
+        "world": 9354,
+        "quality": 9355,
+        "finishBoot": 9358,
+        "loop": 13415
+      },
+      "assets": {
+        "progress": 1,
+        "records": [
+          {
+            "name": "fir-tuft-a",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 3148,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-tuft-b",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 720,
+            "height": 720,
+            "ms": 4054,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-full-photo",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 512,
+            "height": 768,
+            "ms": 14436,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-alt-a",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 512,
+            "height": 768,
+            "ms": 14426,
+            "fallbackUsed": false
+          },
+          {
+            "name": "fir-alt-b",
+            "status": "ready",
+            "attempts": 1,
+            "error": null,
+            "width": 512,
+            "height": 768,
+            "ms": 14445,
+            "fallbackUsed": false
+          }
+        ]
+      },
+      "health": {
+        "firstFrameAt": 16232,
+        "contextLostCount": 0,
+        "contextRestoredCount": 0,
+        "textureFallbacks": 0,
+        "shaderErrors": 0,
+        "photoErrors": 0,
+        "events": [
+          {
+            "type": "boot-state",
+            "at": 9358,
+            "state": "CORE_ASSET_LOADING",
+            "detail": "正在展开树冠"
+          },
+          {
+            "type": "texture-ready",
+            "at": 3405,
+            "name": "fir-tuft-a",
+            "attempt": 1,
+            "ms": 3148
+          },
+          {
+            "type": "texture-ready",
+            "at": 4311,
+            "name": "fir-tuft-b",
+            "attempt": 1,
+            "ms": 4054
+          },
+          {
+            "type": "boot-state",
+            "at": 13179,
+            "state": "CORE_ASSET_LOADING",
+            "detail": "正在唤醒远处森林"
+          },
+          {
+            "type": "shader-compiled",
+            "at": 5929,
+            "group": "core-scene",
+            "ms": 1617,
+            "programs": 40
+          },
+          {
+            "type": "textures-warmed",
+            "at": 5983,
+            "group": "core-scene",
+            "count": 42,
+            "ms": 54
+          },
+          {
+            "type": "long-frame",
+            "at": 16198,
+            "ms": 10184
+          },
+          {
+            "type": "texture-ready",
+            "at": 16214,
+            "name": "fir-alt-a",
+            "attempt": 1,
+            "ms": 14426
+          },
+          {
+            "type": "texture-ready",
+            "at": 16223,
+            "name": "fir-full-photo",
+            "attempt": 1,
+            "ms": 14436
+          },
+          {
+            "type": "texture-ready",
+            "at": 16232,
+            "name": "fir-alt-b",
+            "attempt": 1,
+            "ms": 14445
+          },
+          {
+            "type": "boot-state",
+            "at": 23664,
+            "state": "SHADER_PREPARING",
+            "detail": "正在编译第一束灯光"
+          },
+          {
+            "type": "boot-state",
+            "at": 23664,
+            "state": "RENDER_VALIDATING",
+            "detail": "正在检查树冠与森林"
+          },
+          {
+            "type": "first-frame",
+            "at": 16232,
+            "drawCalls": 100,
+            "triangles": 481694,
+            "textures": 44,
+            "programs": 81
+          },
+          {
+            "type": "boot-state",
+            "at": 23665,
+            "state": "READY_3D",
+            "detail": "主树冠、森林与首帧均已验证"
+          },
+          {
+            "type": "long-frame",
+            "at": 16969,
+            "ms": 702
+          },
+          {
+            "type": "textures-warmed",
+            "at": 18257,
+            "group": "ribbon-deferred",
+            "count": 27,
+            "ms": 75
+          },
+          {
+            "type": "ribbon-precompiled",
+            "at": 18257,
+            "ms": 420,
+            "programs": 91
+          },
+          {
+            "type": "long-frame",
+            "at": 29438,
+            "ms": 11176
+          },
+          {
+            "type": "textures-warmed",
+            "at": 29445,
+            "group": "magic-deferred",
+            "count": 1,
+            "ms": 0
+          },
+          {
+            "type": "magic-precompiled",
+            "at": 29445,
+            "ms": 11188,
+            "programs": 130
+          },
+          {
+            "type": "long-frame",
+            "at": 30150,
+            "ms": 528
+          }
+        ]
+      },
+      "treeTextures": [
+        {
+          "name": "fir-tuft-a",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        },
+        {
+          "name": "fir-tuft-b",
+          "fallback": false,
+          "width": 720,
+          "height": 720,
+          "complete": true
+        }
+      ],
+      "loading": {
+        "progress": 1,
+        "detail": "圣诞夜准备好了",
+        "visible": false
+      },
+      "errors": [],
+      "heapMB": 76
+    },
+    "failed": [],
+    "errors": []
+  },
+  "lite": {
+    "title": "长夜常青 · 轻量礼物",
+    "failed": [],
+    "errors": []
+  }
+}

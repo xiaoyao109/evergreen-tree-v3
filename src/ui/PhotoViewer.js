@@ -106,16 +106,18 @@ export class PhotoViewer {
     const apply = () => {
       if (token !== this.loadToken) return;
       this.el.image.src = photo.thumb || photo.src;
-      this.el.image.alt = `${photo.title || '回忆照片'}${photo.place ? `，${photo.place}` : ''}`;
+      this.el.image.alt = `${photo.title || '回忆照片'}${photo.monthLabel ? `，${photo.monthLabel}` : ''}${photo.place ? `，${photo.place}` : ''}`;
       const aspect = photo.aspect || 0.8;
       this.el.figure.style.setProperty('--photo-aspect', String(aspect));
       this.el.figure.classList.toggle('is-portrait', aspect < 0.92);
       this.el.figure.classList.toggle('is-square', aspect >= 0.92 && aspect <= 1.12);
       this.el.figure.classList.toggle('is-landscape', aspect > 1.12);
+      this.el.root.dataset.month = photo.month ? String(photo.month) : '';
       this.el.index.textContent = String(this.index + 1).padStart(2, '0');
-      this.el.counter.textContent = `${String(this.index + 1).padStart(2, '0')} / ${String(this.photos.length).padStart(2, '0')}`;
+      const monthPrefix = photo.monthLabel ? `${photo.monthLabel} · ` : '';
+      this.el.counter.textContent = `${monthPrefix}${String(this.index + 1).padStart(2, '0')} / ${String(this.photos.length).padStart(2, '0')}`;
       this.el.title.textContent = photo.title || config.defaultPhotoTitle;
-      const meta = [photo.date, photo.place].filter(Boolean).join(' · ');
+      const meta = [photo.monthLabel && !photo.date ? photo.monthLabel : '', photo.date, photo.place].filter(Boolean).join(' · ');
       this.el.meta.textContent = meta;
       this.el.meta.hidden = !meta;
       this.el.note.textContent = photo.note || '';

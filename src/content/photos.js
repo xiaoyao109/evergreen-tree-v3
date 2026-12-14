@@ -1,6 +1,6 @@
 import { config } from '../config.js';
 import photoSources from 'virtual:photo-sources';
-import { normalizePhotoEntries } from './photoModel.js';
+import { monthLabelOf, monthOf, normalizePhotoEntries } from './photoModel.js';
 
 /**
  * 照片清单（V7）
@@ -102,10 +102,13 @@ function makePlaceholder(index) {
   return canvas.toDataURL('image/jpeg', 0.82);
 }
 
-export function placeholderPhotos(count = 12) {
-  const total = Math.max(12, count, config.photos.length);
+export function placeholderPhotos(count = config.photos.length || 1) {
+  // V9.3: 数量由实际内容决定，不再强制至少 12 张。
+  // 这样 6 张、9 张、24 张的年度回忆都能按真实数量进入丝带和焦点层。
+  const total = Math.max(1, Number.isFinite(count) ? count : config.photos.length || 1);
   return Array.from({ length: total }, (_, index) => {
     const caption = config.photos[index] || {};
+    const month = monthOf(caption.month) ?? monthOf(caption.date);
     return {
       id: caption.id || `placeholder-${index + 1}`,
       src: makePlaceholder(index),
@@ -113,6 +116,8 @@ export function placeholderPhotos(count = 12) {
       file: caption.file || `placeholder-${String(index + 1).padStart(2, '0')}.jpg`,
       index,
       order: index,
+      month,
+      monthLabel: monthLabelOf(month),
       aspect: caption.aspect ?? 0.8,
       title: caption.title || `${config.defaultPhotoTitle} ${index + 1}`,
       date: caption.date || '',

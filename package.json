@@ -1,9 +1,9 @@
 {
   "name": "evergreen-nocturne",
   "private": true,
-  "version": "9.0.0",
+  "version": "9.3.0",
   "type": "module",
-  "description": "Evergreen Nocturne V9 - real-device resilience, an independent lite gift, honest performance metrics and a reproducible delivery.",
+  "description": "Evergreen Nocturne V9.3 - independent release audit, dynamic monthly memories and a reproducible pre-release build.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",

@@ -338,7 +338,7 @@ function createRoofSnow(side, material) {
   // A single displaced plane reads as a cloth thrown over the roof. Give the
   // snow a real slab thickness, then break the eave and ridge with soft lumps
   // so the silhouette stays organic at close range.
-  const slab = new THREE.BoxGeometry(7.2, 0.28, 3.38, 26, 1, 12);
+  const slab = new THREE.BoxGeometry(7.2, 0.28, 3.38, 40, 1, 18);
   const position = slab.attributes.position;
   for (let i = 0; i < position.count; i += 1) {
     const x = position.getX(i);
@@ -368,21 +368,21 @@ function createRoofSnow(side, material) {
 
   // Soft snow lumps: eave lip, ridge cap, and a few wind drifts on the slope.
   const lumps = [];
-  for (let i = 0; i < 15; i += 1) {
-    const t = i / 14;
-    const x = -3.35 + t * 6.7 + ((i * 17) % 7 - 3) * 0.022;
-    const r = 0.28 + ((i * 13) % 7) * 0.028;
-    const eave = new THREE.SphereGeometry(1, 7, 5);
-    eave.scale(r * 1.55, 0.075 + (i % 4) * 0.012, 0.2 + (i % 5) * 0.014);
-    eave.translate(x, 3.4 + (i % 4) * 0.011, side * (2.86 + (i % 3) * 0.02));
+  for (let i = 0; i < 19; i += 1) {
+    const t = i / 18;
+    const x = -3.35 + t * 6.7 + ((i * 17) % 7 - 3) * 0.016;
+    const r = 0.26 + ((i * 13) % 7) * 0.024;
+    const eave = new THREE.SphereGeometry(1, 10, 7);
+    eave.scale(r * 1.48, 0.065 + (i % 4) * 0.01, 0.16 + (i % 5) * 0.011);
+    eave.translate(x, 3.4 + (i % 4) * 0.008, side * (2.86 + (i % 3) * 0.016));
     lumps.push(eave);
   }
-  for (let i = 0; i < 11; i += 1) {
-    const x = -3.2 + (i / 10) * 6.4;
-    const ridge = new THREE.SphereGeometry(1, 7, 5);
-    const r = 0.28 + ((i * 7) % 5) * 0.025;
-    ridge.scale(r * 1.35, 0.11, 0.24);
-    ridge.translate(x, 4.8 + (i % 2) * 0.008, (i % 3 - 1) * 0.045);
+  for (let i = 0; i < 13; i += 1) {
+    const x = -3.2 + (i / 12) * 6.4;
+    const ridge = new THREE.SphereGeometry(1, 10, 7);
+    const r = 0.28 + ((i * 7) % 5) * 0.022;
+    ridge.scale(r * 1.35, 0.1, 0.22);
+    ridge.translate(x, 4.8 + (i % 2) * 0.006, (i % 3 - 1) * 0.04);
     lumps.push(ridge);
   }
   // 坡面不做贴片式雪脊：扁球与坡面交界会在雪面上留下深色接缝。
@@ -924,13 +924,13 @@ function createCabin({ x, z, sampleHeight, mobile = false }) {
   for (let i = 0; i < 14; i += 1) {
     const ly = 0.43 + i * 0.202;
     for (const side of [-1, 1]) {
-      const geo = new THREE.CylinderGeometry(0.155, 0.155, 6.0, 9, 1);
+      const geo = new THREE.CylinderGeometry(0.155, 0.155, 6.0, 14, 1);
       geo.rotateZ(Math.PI / 2);
       geo.translate(0, ly, side * 2.58);
       logs.push(geo);
     }
     for (const side of [-1, 1]) {
-      const geo = new THREE.CylinderGeometry(0.155, 0.155, 5.1, 9, 1);
+      const geo = new THREE.CylinderGeometry(0.155, 0.155, 5.1, 14, 1);
       geo.rotateX(Math.PI / 2);
       geo.translate(side * 2.98, ly, 0);
       logs.push(geo);
@@ -1331,20 +1331,20 @@ function createLantern({ x, z, scale = 1, sampleHeight, mobile = false }) {
     map: makeGlowTexture(128),
     color: '#ffb468',
     transparent: true,
-    opacity: 0.13,
+    opacity: 0.06,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
   }));
   glow.position.y = 2.44 * scale;
-  glow.scale.set(0.55 * scale, 0.55 * scale, 1);
+  glow.scale.set(0.42 * scale, 0.42 * scale, 1);
   group.add(glow);
 
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({
     map: makeGlowTexture(128),
     color: '#ff8a3c',
     transparent: true,
-    opacity: 0.03,
+    opacity: 0.02,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     toneMapped: false,
@@ -1354,7 +1354,9 @@ function createLantern({ x, z, scale = 1, sampleHeight, mobile = false }) {
   group.add(halo);
 
   // 真实点光源。灯不是“自己亮”，而是真的把雪地、石板和木屋门廊照亮。
-  const light = new THREE.PointLight('#ffb168', mobile ? 3.4 : 6.0, mobile ? 7.0 : 10.0, 2.0);
+  // V9.3 从 6.0 降到 2.8：V9.2 的灯下雪面与木屋墙被推到接近纯白，暖光
+  // 反而失去了颜色。降低强度后仍保留 9 米衰减和地面光池，只是不再爆光。
+  const light = new THREE.PointLight('#ffb168', mobile ? 2.1 : 2.8, mobile ? 6.8 : 9.0, 2.0);
   light.position.y = 2.44 * scale;
   light.name = 'v92-lantern-light';
   group.add(light);
@@ -1596,10 +1598,13 @@ export function createV5Environment({ sampleHeight = () => 0, mobile = false, as
   addForest('a', createPhotoForest({
     sampleHeight,
     texture: fallbackA,
-    radius: 31,
-    count: 24,
-    minHeight: 7.6,
-    maxHeight: 12.6,
+    // 手机相机在 20.5 米处；31 米的近景环只剩 10.5 米，7.6–12.6 米高的
+    // 树冠会顶到屏幕上方成为一块黑色剪影。把手机近环外推到 35 米并略降
+    // 高度，森林仍有层次，但不再遮住标题和星星。
+    radius: mobile ? 35 : 31,
+    count: mobile ? 20 : 24,
+    minHeight: mobile ? 6.6 : 7.6,
+    maxHeight: mobile ? 10.8 : 12.6,
     color: '#667f89',
     seed: 27,
     jitter: 4.5,
