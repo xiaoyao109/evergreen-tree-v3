@@ -118,7 +118,7 @@
 - 复现：审查中途 `dist/` 与 `dist-standalone/` 曾未与 V9.3 最终版本、文档、MANIFEST 对齐。
 - 根因：设备掉线导致构建中断。
 - 修改：已执行最终 `npm run build` 与 `npm run build:standalone`；独立版 13.84 MB、45 个媒体内联，`test:standalone` 11/11。
-- 证据：`dist/`、`dist-standalone/`、`offline-standalone.html`、`MANIFEST.sha256` 872 files verified。
+- 证据：`dist/`、`dist-standalone/`、`offline-standalone.html`、`MANIFEST.sha256` 874 files verified。
 - 状态：已关闭。
 
 ## D-14 V9.3 未部署，公开地址不存在

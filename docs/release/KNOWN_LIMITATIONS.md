@@ -16,7 +16,7 @@
 1. 60 FPS 是本机 Chromium headless 数据，不是手机数据。
 2. 手机 low 画质三角形 487k、Draw Calls 203；低端机可能仍偏高。
 3. 首屏资源与 standalone 13.84 MB 体积在弱网下可能偏慢。
-4. 150 帧灯光观察已生成，但尚未完成逐帧人工频闪审查。
+4. 150 帧灯光观察已生成并完成逐帧自动亮度统计；5fps 采样无法证明 >2.5Hz 频闪安全，真机 30/60fps 与人工逐帧复核未完成。
 5. 自动画质在真实手机上的降级阈值需重新校准。
 
 ## 三、内容
@@ -74,7 +74,7 @@
 ## 九、2026-12-14 交付封版补充
 
 1. 交付包 `delivery/Evergreen-Nocturne-V9.3-2026-12-14/` 已生成，含 `dist/`、离线单文件、完整源码、9 份发布文档、测试报告、截图、对比图与录屏。
-2. `MANIFEST.sha256` 覆盖 872 个文件，`node verify-manifest.mjs` 返回 `OK: 872 files verified`。
+2. `MANIFEST.sha256` 覆盖 874 个文件，`node verify-manifest.mjs` 返回 `OK: 874 files verified`。
 3. 7 组 V9.2/V9.3 对比图在 `screenshots/v9.3/compare/`；对比图只证明对应视角的差异，不替代全场景验收。
 4. 录屏画面是本地 V9.3 生产构建的真实交互；音轨是站点原始 `christmas-nocturne` 5 秒 + `memory-nocturne` 63 秒合成，明确不是声卡采集。
 5. 正式发布仍被真机、真实内容、公开授权、150 帧频闪审查和 D-16 阻塞；这份包只能用于内部验收与预览。
