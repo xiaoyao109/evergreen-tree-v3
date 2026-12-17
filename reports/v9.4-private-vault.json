@@ -1,0 +1,290 @@
+{
+  "generatedAt": "2026-12-17T11:05:18.291Z",
+  "checks": [
+    {
+      "name": "打包：生成 vault.json / manifest.enc / 随机密文照片",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "泄露检查：verify:private 通过，无原图/标题/配文/信件明文",
+      "pass": true
+    },
+    {
+      "name": "Lite 门禁：解锁前不创建礼物实例，页面不出现任何私密文字",
+      "pass": true,
+      "detail": {
+        "lite": false,
+        "main": false,
+        "inputType": "password",
+        "activeId": "vault-gate-input",
+        "bodyClass": "lite-body has-vault-gate"
+      }
+    },
+    {
+      "name": "Lite 门禁：Tab 焦点留在解锁门内",
+      "pass": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Lite 错误暗号：给出提示、清空输入、保持锁定且未请求任何照片",
+      "pass": true,
+      "detail": {
+        "wrong": {
+          "error": "暗号不对，再想一想。",
+          "lite": false,
+          "inputValue": "",
+          "disabled": false
+        },
+        "beforeCorrectPrivatePhotoRequests": 0
+      }
+    },
+    {
+      "name": "Lite 解锁：按月份排序加载 3 张私密照片，缩略图为本地 Blob 且原图尚未下载",
+      "pass": true,
+      "detail": {
+        "count": 3,
+        "titles": [
+          "CANARY_TITLE_一月灯",
+          "CANARY_TITLE_二月雪",
+          "CANARY_TITLE_三月风"
+        ],
+        "months": [
+          "一月",
+          "二月",
+          "三月"
+        ],
+        "thumbs": [
+          "blob:",
+          "blob:",
+          "blob:"
+        ],
+        "srcs": [
+          null,
+          null,
+          null
+        ],
+        "aria": "3 张回忆照片",
+        "bodyInert": "lite-body"
+      }
+    },
+    {
+      "name": "Lite 照片查看器：打开时才解密原图，标题配文正确且无错误提示",
+      "pass": true,
+      "detail": {
+        "title": "CANARY_TITLE_一月灯",
+        "note": "CANARY_NOTE_一月的灯只为你亮。",
+        "index": "01",
+        "imageSrc": "blob:",
+        "naturalWidth": 800,
+        "errorHidden": true,
+        "fullUrl": "blob:"
+      }
+    },
+    {
+      "name": "Lite 照片查看器：切到第二张可继续解密显示",
+      "pass": true
+    },
+    {
+      "name": "Lite 网络：私密目录只请求 vault.json 与 .enc 密文",
+      "pass": true,
+      "detail": {
+        "privateRequests": [
+          "http://127.0.0.1:4173/private/vault.json",
+          "http://127.0.0.1:4173/private/manifest.enc",
+          "http://127.0.0.1:4173/private/manifest.enc",
+          "http://127.0.0.1:4173/private/photos/t-05f267bb8443d6cd.enc",
+          "http://127.0.0.1:4173/private/photos/t-3017258d037249fe.enc",
+          "http://127.0.0.1:4173/private/photos/t-22bfd19b4c5246ae.enc",
+          "http://127.0.0.1:4173/private/photos/p-3f5dbb5fd8452bbb.enc",
+          "http://127.0.0.1:4173/private/photos/p-0739dfd903c872f4.enc"
+        ],
+        "privatePhotoRequests": [
+          "http://127.0.0.1:4173/private/photos/t-05f267bb8443d6cd.enc",
+          "http://127.0.0.1:4173/private/photos/t-3017258d037249fe.enc",
+          "http://127.0.0.1:4173/private/photos/t-22bfd19b4c5246ae.enc",
+          "http://127.0.0.1:4173/private/photos/p-3f5dbb5fd8452bbb.enc",
+          "http://127.0.0.1:4173/private/photos/p-0739dfd903c872f4.enc"
+        ]
+      }
+    },
+    {
+      "name": "Lite 信件：信封与阅读页均显示私密信件内容",
+      "pass": true,
+      "detail": {
+        "letterEnvelope": {
+          "peekTitle": "CANARY_LETTER_TITLE_给特别的你",
+          "envName": "CANARY_RECIPIENT_小名",
+          "envNote": "CANARY_ENVELOPE_NOTE_信封上的那句话",
+          "excerpt": "CANARY_PARAGRAPH_第一段只给你看的信。CANARY_PARAGRAPH_第二段只有输入暗号才会显示。"
+        },
+        "letterReading": {
+          "title": "CANARY_LETTER_TITLE_给特别的你",
+          "salutation": "CANARY_SALUTATION_亲爱的：",
+          "body": "CANARY_PARAGRAPH_第一段只给你看的信。CANARY_PARAGRAPH_第二段只有输入暗号才会显示。",
+          "closing": "CANARY_CLOSING_圣诞快乐。",
+          "signature": "CANARY_SIGNATURE_署名",
+          "date": "CANARY_DATE_2026 圣诞夜"
+        }
+      }
+    },
+    {
+      "name": "Lite 解锁流程：无页面脚本错误",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "主站门禁：解锁前不创建 App，页面无私密文字",
+      "pass": true,
+      "detail": {
+        "main": false
+      }
+    },
+    {
+      "name": "主站解锁：解锁门关闭，App 使用 3 张私密照片并正常就绪",
+      "pass": true,
+      "detail": {
+        "gateGone": true,
+        "count": 3,
+        "titles": [
+          "CANARY_TITLE_一月灯",
+          "CANARY_TITLE_二月雪",
+          "CANARY_TITLE_三月风"
+        ],
+        "thumbs": [
+          "blob:",
+          "blob:",
+          "blob:"
+        ]
+      }
+    },
+    {
+      "name": "主站照片查看器：私密照片按需解密并显示",
+      "pass": true,
+      "detail": {
+        "title": "CANARY_TITLE_一月灯",
+        "imageSrc": "blob:",
+        "fullUrl": "blob:",
+        "loadedTexture": true
+      }
+    },
+    {
+      "name": "主站信件：显示解密后的私密信件",
+      "pass": true,
+      "detail": {
+        "title": "CANARY_LETTER_TITLE_给特别的你",
+        "body": "CANARY_PARAGRAPH_第一段只给你看的信。CANARY_PARAGRAPH_第二段只有输入暗号才会显示。"
+      }
+    },
+    {
+      "name": "主站解锁流程：无页面脚本错误",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "shots": [
+    "/home/user/evergreen-v9.4/shots/v9.4/private-vault/01-lite-locked.png",
+    "/home/user/evergreen-v9.4/shots/v9.4/private-vault/02-lite-wrong-passphrase.png",
+    "/home/user/evergreen-v9.4/shots/v9.4/private-vault/03-lite-unlocked.png",
+    "/home/user/evergreen-v9.4/shots/v9.4/private-vault/04-lite-private-photo.png",
+    "/home/user/evergreen-v9.4/shots/v9.4/private-vault/05-lite-private-letter.png"
+  ],
+  "requests": {
+    "lite": [
+      "http://127.0.0.1:4173/lite.html",
+      "http://127.0.0.1:4173/assets/lite-D1vTRdyz.js",
+      "http://127.0.0.1:4173/assets/modulepreload-polyfill-B5Qt9EMX.js",
+      "http://127.0.0.1:4173/assets/preload-DECpdfxI.js",
+      "http://127.0.0.1:4173/assets/style-BD9XQGYG.css",
+      "http://127.0.0.1:4173/lite-scene-mobile.webp",
+      "http://127.0.0.1:4173/assets/typography/merry-christmas.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-mask.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-burgundy.svg",
+      "http://127.0.0.1:4173/assets/typography/merry-christmas-copperplate.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-ivory.svg",
+      "http://127.0.0.1:4173/assets/paper-fibre-1KHFj-vI.svg",
+      "http://127.0.0.1:4173/assets/liner-botanical-DoNzcQid.svg",
+      "http://127.0.0.1:4173/assets/wax-seal-SEcNC1K7.svg",
+      "http://127.0.0.1:4173/assets/EBGaramond-jNVVzLPF.woff2",
+      "http://127.0.0.1:4173/assets/CormorantGaramond-DXMJUR6P.woff2",
+      "http://127.0.0.1:4173/private/vault.json",
+      "http://127.0.0.1:4173/private/manifest.enc",
+      "http://127.0.0.1:4173/private/manifest.enc",
+      "http://127.0.0.1:4173/private/photos/t-05f267bb8443d6cd.enc",
+      "http://127.0.0.1:4173/private/photos/t-3017258d037249fe.enc",
+      "http://127.0.0.1:4173/private/photos/t-22bfd19b4c5246ae.enc",
+      "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+      "blob:http://127.0.0.1:4173/f09a4ba1-0265-436b-a45e-f2024c1cad64",
+      "blob:http://127.0.0.1:4173/c8a7459c-dc59-468d-b807-5f19ad518ca3",
+      "blob:http://127.0.0.1:4173/c0980e89-04b9-4acd-a1ae-2c428dc42bda",
+      "http://127.0.0.1:4173/assets/PinyonScript-Regular--KV7TDYk.woff2",
+      "http://127.0.0.1:4173/assets/GreatVibes-Regular-8xlcMatG.woff2",
+      "http://127.0.0.1:4173/assets/stationery/paper-fibre.svg",
+      "http://127.0.0.1:4173/assets/stationery/liner-botanical.svg",
+      "http://127.0.0.1:4173/assets/stationery/wax-seal.svg",
+      "http://127.0.0.1:4173/private/photos/p-3f5dbb5fd8452bbb.enc",
+      "blob:http://127.0.0.1:4173/43214b1b-1102-40b3-8663-c0691da45b4a",
+      "http://127.0.0.1:4173/private/photos/p-0739dfd903c872f4.enc",
+      "blob:http://127.0.0.1:4173/cf9c690c-f1bf-451a-a1b5-3aed662f5ddd"
+    ],
+    "main": [
+      "http://127.0.0.1:4173/?quality=low&adaptive=0",
+      "http://127.0.0.1:4173/assets/main-Cc9M_WMu.js",
+      "http://127.0.0.1:4173/assets/modulepreload-polyfill-B5Qt9EMX.js",
+      "http://127.0.0.1:4173/assets/preload-DECpdfxI.js",
+      "http://127.0.0.1:4173/assets/style-BD9XQGYG.css",
+      "http://127.0.0.1:4173/assets/typography/merry-christmas.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-mask.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-burgundy.svg",
+      "http://127.0.0.1:4173/assets/typography/merry-christmas-copperplate.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest.svg",
+      "http://127.0.0.1:4173/assets/stationery/crest-ivory.svg",
+      "http://127.0.0.1:4173/loading-poster.webp",
+      "http://127.0.0.1:4173/assets/paper-fibre-1KHFj-vI.svg",
+      "http://127.0.0.1:4173/assets/liner-botanical-DoNzcQid.svg",
+      "http://127.0.0.1:4173/assets/wax-seal-SEcNC1K7.svg",
+      "http://127.0.0.1:4173/assets/EBGaramond-jNVVzLPF.woff2",
+      "http://127.0.0.1:4173/assets/CormorantGaramond-DXMJUR6P.woff2",
+      "http://127.0.0.1:4173/private/vault.json",
+      "http://127.0.0.1:4173/private/manifest.enc",
+      "http://127.0.0.1:4173/private/photos/t-05f267bb8443d6cd.enc",
+      "http://127.0.0.1:4173/private/photos/t-3017258d037249fe.enc",
+      "http://127.0.0.1:4173/private/photos/t-22bfd19b4c5246ae.enc",
+      "http://127.0.0.1:4173/assets/fir-tuft-a-B2KsQus-.png",
+      "http://127.0.0.1:4173/assets/fir-tuft-b-DMk9cF_e.png",
+      "blob:http://127.0.0.1:4173/fa47a7df-9cee-44af-879a-202434801767",
+      "blob:http://127.0.0.1:4173/e064a7c5-1c52-494b-b8ff-df6243840a18",
+      "blob:http://127.0.0.1:4173/9189a46f-4664-4ad2-9d4a-084a60f2b608",
+      "http://127.0.0.1:4173/assets/fir-full-photo-BhxaaM87.png",
+      "http://127.0.0.1:4173/assets/fir-alt-a-8jfooXSf.png",
+      "http://127.0.0.1:4173/assets/fir-alt-b-CvEr_s4x.png",
+      "http://127.0.0.1:4173/assets/PinyonScript-Regular--KV7TDYk.woff2",
+      "http://127.0.0.1:4173/assets/GreatVibes-Regular-8xlcMatG.woff2",
+      "http://127.0.0.1:4173/assets/stationery/paper-fibre.svg",
+      "http://127.0.0.1:4173/assets/stationery/liner-botanical.svg",
+      "http://127.0.0.1:4173/assets/stationery/wax-seal.svg",
+      "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
+      "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+      "http://127.0.0.1:4173/private/photos/p-3f5dbb5fd8452bbb.enc",
+      "http://127.0.0.1:4173/private/photos/p-0739dfd903c872f4.enc",
+      "http://127.0.0.1:4173/private/photos/p-7ec98a5ba87dd5ff.enc",
+      "blob:http://127.0.0.1:4173/c8932ad6-d205-4729-af77-a53533552786",
+      "blob:http://127.0.0.1:4173/b5d41a94-3320-4cf1-bc00-950eb380b17a",
+      "blob:http://127.0.0.1:4173/facf9064-5b0c-4e0d-aabd-99c05d35fe32",
+      "blob:http://127.0.0.1:4173/fa47a7df-9cee-44af-879a-202434801767",
+      "blob:http://127.0.0.1:4173/c8932ad6-d205-4729-af77-a53533552786",
+      "blob:http://127.0.0.1:4173/facf9064-5b0c-4e0d-aabd-99c05d35fe32",
+      "blob:http://127.0.0.1:4173/b5d41a94-3320-4cf1-bc00-950eb380b17a"
+    ]
+  },
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0
+  }
+}

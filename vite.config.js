@@ -3,7 +3,10 @@ import { resolve } from 'node:path';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
-const APP_VERSION = process.env.APP_VERSION || pkg.version || '9.3.0';
+const APP_VERSION = process.env.APP_VERSION || pkg.version || '9.4.0';
+const PRIVATE_VAULT = process.env.STANDALONE !== '1'
+  && process.env.PRIVATE_VAULT !== '0'
+  && existsSync(resolve(process.cwd(), 'public/private/vault.json'));
 
 function photoSources() {
   const virtualId = 'virtual:photo-sources';
@@ -51,6 +54,9 @@ export default defineConfig({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(APP_VERSION),
+    // 只有 public/private/vault.json 存在时（npm run pack:private 生成）才启用解锁门。
+    // 公开演示构建与离线单文件始终为 false，不会探测或加载私密内容。
+    __PRIVATE_VAULT__: JSON.stringify(PRIVATE_VAULT),
   },
   plugins: [photoSources(), injectDiagVersion()],
   build: {

@@ -488,6 +488,7 @@ export function createRibbon(photos, options = {}) {
       fullRequested: false,
       fullLoaded: false,
       photoSrc: photo.src,
+      photoData: photo,
     };
 
     // 星环（可选实验）位置：围绕树冠的扁椭圆
@@ -568,29 +569,39 @@ export function createRibbon(photos, options = {}) {
   function loadFull(item) {
     if (!item || !item.hasFull || item.fullRequested || item.failed) return;
     item.fullRequested = true;
-    loader.load(
-      item.photoSrc,
-      (texture) => {
-        texture.colorSpace = THREE.SRGBColorSpace;
-        texture.anisotropy = options.anisotropy ?? 8;
-        texture.minFilter = THREE.LinearMipmapLinearFilter;
-        texture.magFilter = THREE.LinearFilter;
-        photoTextures.push(texture);
-        item.photo.material.uniforms.uPhoto.value = texture;
-        item.photo.material.uniforms.uImageAspect.value =
-          texture.image?.width && texture.image?.height
-            ? texture.image.width / texture.image.height
-            : item.layout.aspect;
-        item.photo.material.needsUpdate = true;
-        item.fullLoaded = true;
-        options.onFullPhotoReady?.(item.index);
-      },
-      undefined,
-      () => {
-        // 原图失败时保留缩略图，不把照片孔洞留给用户
-        item.fullRequested = false;
-      },
-    );
+    const applyTexture = (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = options.anisotropy ?? 8;
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.magFilter = THREE.LinearFilter;
+      photoTextures.push(texture);
+      item.photo.material.uniforms.uPhoto.value = texture;
+      item.photo.material.uniforms.uImageAspect.value =
+        texture.image?.width && texture.image?.height
+          ? texture.image.width / texture.image.height
+          : item.layout.aspect;
+      item.photo.material.needsUpdate = true;
+      item.fullLoaded = true;
+      options.onFullPhotoReady?.(item.index);
+    };
+    const fail = () => {
+      // 原图失败时保留缩略图，不把照片孔洞留给用户
+      item.fullRequested = false;
+    };
+    if (typeof item.photoData?.loadFull === 'function' && !item.photoSrc) {
+      // 私密照片：原图加密存储，需要高清纹理时再下载并解密。
+      item.photoData.loadFull()
+        .then((url) => {
+          if (!url || item.failed) {
+            fail();
+            return;
+          }
+          loader.load(url, applyTexture, undefined, fail);
+        })
+        .catch(fail);
+      return;
+    }
+    loader.load(item.photoSrc, applyTexture, undefined, fail);
   }
 
   function applyTransform(item, dt, camera) {

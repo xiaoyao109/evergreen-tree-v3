@@ -1,6 +1,7 @@
 import { config } from '../config.js';
 import photoSources from 'virtual:photo-sources';
 import { monthLabelOf, monthOf, normalizePhotoEntries } from './photoModel.js';
+import { getPrivateContent } from '../privacy/contentStore.js';
 
 /**
  * 照片清单（V7）
@@ -11,6 +12,11 @@ import { monthLabelOf, monthOf, normalizePhotoEntries } from './photoModel.js';
  * 在启动阶段探测尺寸，保证比例仍然准确。
  */
 export async function buildPhotoList({ onProgress = null, deferAspect = true, onAspect = null } = {}) {
+  const privateContent = getPrivateContent();
+  if (privateContent?.photos?.length) {
+    onProgress?.(1);
+    return privateContent.photos;
+  }
   const entries = Object.entries(photoSources).map(([path, src]) => ({ path, src }));
   const fulls = entries.filter(
     (entry) => !entry.path.includes('/thumbs/') && !entry.path.includes('\\thumbs\\'),

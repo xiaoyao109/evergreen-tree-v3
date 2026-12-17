@@ -236,21 +236,40 @@ export class PhotoViewer {
       if (!photo.thumb || photo.thumb === photo.src) return;
 
       // 缩略图先顶住相框，高清图下载完再替换，避免慢网下出现一块黑色空框。
-      const full = new Image();
-      full.decoding = 'async';
-      full.onload = () => {
-        if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
-        this.imageState.stage = 'full';
-        this.el.image.dataset.stage = 'full';
-        this.el.image.src = this.srcFor(photo.src, retry);
+      const loadFullImage = (fullSrc) => {
+        if (!fullSrc) return;
+        const full = new Image();
+        full.decoding = 'async';
+        full.onload = () => {
+          if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
+          this.imageState.stage = 'full';
+          this.el.image.dataset.stage = 'full';
+          this.el.image.src = this.srcFor(fullSrc, retry);
+        };
+        full.onerror = () => {
+          if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
+          if (this.errorKind !== 'hard') {
+            this.showImageError(true, '高清照片没有加载完整', '当前显示的是缩略图，可以重新加载或继续看下一张。');
+          }
+        };
+        full.src = this.srcFor(fullSrc, retry);
       };
-      full.onerror = () => {
+      const softFailure = () => {
         if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
         if (this.errorKind !== 'hard') {
           this.showImageError(true, '高清照片没有加载完整', '当前显示的是缩略图，可以重新加载或继续看下一张。');
         }
       };
-      full.src = this.srcFor(photo.src, retry);
+
+      if (typeof photo.loadFull === 'function' && !photo.src) {
+        // 私密照片：原图在真正打开时才下载并解密，避免一次把全部真照片拉到手机上。
+        photo.loadFull().then((fullSrc) => {
+          if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
+          loadFullImage(fullSrc);
+        }).catch(softFailure);
+      } else {
+        loadFullImage(photo.src);
+      }
     };
 
     if (!animate) {
@@ -264,7 +283,7 @@ export class PhotoViewer {
     // 预取相邻照片，连续浏览时不会每张都等下载。
     for (const offset of [-1, 1, 2]) {
       const next = this.photos[(this.index + offset + this.photos.length) % this.photos.length];
-      if (next) {
+      if (next && next.src) {
         const image = new Image();
         image.decoding = 'async';
         image.src = next.src;

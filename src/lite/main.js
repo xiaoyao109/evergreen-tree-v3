@@ -3,7 +3,9 @@ import '../styles-v6.css';
 import '../styles-v7.css';
 import './lite.css';
 import '../ui/stationery/stationery.css';
+import '../privacy/vault.css';
 import { config } from '../config.js';
+import { preparePrivateAccess } from '../privacy/gate.js';
 import { buildPhotoList } from '../content/photos.js';
 import { MusicManager } from '../audio/MusicManager.js';
 import { PhotoViewer } from '../ui/PhotoViewer.js';
@@ -378,9 +380,17 @@ function escapeHtml(value) {
   }[char]));
 }
 
-const app = new LiteGift();
-app.init().then(() => preloadStationery()).catch((error) => {
-  console.error('[evergreen-lite] failed', error);
-  const hint = document.getElementById('lite-hint');
-  if (hint) hint.textContent = '轻量礼物暂时没有完全加载，请刷新或使用诊断页';
-});
+async function start() {
+  try {
+    if (__PRIVATE_VAULT__) await preparePrivateAccess();
+    const app = new LiteGift();
+    await app.init();
+    await preloadStationery();
+  } catch (error) {
+    console.error('[evergreen-lite] failed', error);
+    const hint = document.getElementById('lite-hint');
+    if (hint) hint.textContent = '轻量礼物暂时没有完全加载，请刷新或使用诊断页';
+  }
+}
+
+start();

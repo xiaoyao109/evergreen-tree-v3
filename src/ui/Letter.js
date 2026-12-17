@@ -17,6 +17,7 @@ export class Letter {
       envelope: document.getElementById('letter-envelope'),
       seal: document.getElementById('letter-seal'),
       envKicker: document.getElementById('letter-env-kicker'),
+      peekTitle: document.querySelector('.env-peek-title'),
       envName: document.getElementById('letter-env-name'),
       envNote: document.getElementById('letter-env-note'),
       envHint: document.getElementById('letter-env-hint'),
@@ -115,6 +116,7 @@ export class Letter {
     this.el.envKicker.textContent = letter.envelopeKicker || 'EVERGREEN · NOCTURNE';
     this.el.envName.textContent = letter.recipientName || config.recipient || '亲爱的你';
     this.el.envNote.textContent = letter.envelopeNote || '这一封信，想在圣诞夜交给你';
+    if (this.el.peekTitle) this.el.peekTitle.textContent = letter.title || '';
     this.el.envExcerpt.replaceChildren();
     for (const paragraph of (letter.paragraphs || []).slice(0, 2)) {
       const p = document.createElement('p');

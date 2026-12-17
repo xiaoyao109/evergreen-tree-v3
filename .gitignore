@@ -14,3 +14,7 @@ tools/__pycache__/
 
 /standalone-v7.html
 /dist-web-v7/
+
+# 私密素材与加密内容包（只保存在本地，不提交到公开仓库）
+private/
+public/private/

@@ -2,6 +2,11 @@
 
 一份可以发给特定对象的私人数字圣诞礼物。V8 以 V7 为基线，优先修真实手机访问、微信内卡顿和模糊、移动端森林消失、首屏白屏风险，再升级树冠彩灯照明、私人信笺、木屋与环境质感。
 
+
+## V9.4 私密内容包
+
+真实照片、标题配文与信件现在可以先在本地用暗号加密，再部署为带解锁门的私密版；公开构建默认不启用。完整流程见 [docs/release/PRIVATE_CONTENT_V9.4.md](docs/release/PRIVATE_CONTENT_V9.4.md)。常用命令：`npm run pack:private -- --new-passphrase`、`npm run build:private`、`npm run verify:private`、`npm run test:private`。
+
 ## 当前版本
 
 - 当前开发分支：`v8`
