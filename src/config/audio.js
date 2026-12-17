@@ -58,6 +58,9 @@ export const audioConfig = {
   masterVolume: 0.9,
   sfxVolume: 0.55,
   crossfade: 2.4,
+  // 当前音轨开始播放后，只按这个顺序预取“下一首”，不再两首同时抢带宽。
+  prefetchOrder: ['christmas', 'memory'],
+  prefetchDelay: 2400,
   autoplayPrompt: '开启声音，聆听这个圣诞夜',
   storageKey: 'evergreen-nocturne-v6-sound',
   volumeStorageKey: 'evergreen-nocturne-v6-volume',

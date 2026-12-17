@@ -43,6 +43,7 @@ class LiteGift {
     this.magicRaf = null;
     this.snow = [];
     this.toastTimer = 0;
+    this.musicErrorShown = false;
     this.ready = false;
   }
 
@@ -63,8 +64,11 @@ class LiteGift {
     this.music = new MusicManager({
       enabled: Boolean(config.options.sound),
       volume: config.options.musicVolume ?? 1,
+      // 独立 Lite 只会用到 open 场景的回忆曲；不再顺手把另一首也拉下来。
+      preloadNext: false,
       onState: (state) => this.onMusic(state),
     });
+    this.music.setScene('open', { fade: 0 });
     this.music.tryAutoplay().catch(() => {});
     this.ready = true;
     this.exposeApi();
@@ -125,6 +129,8 @@ class LiteGift {
 
   renderRibbon() {
     if (!this.ribbon) return;
+    // 读屏标签必须跟随真实照片数量：12 张、16 张或任意年度相册都不能写死。
+    this.ribbon.setAttribute('aria-label', `${this.photos.length} 张回忆照片`);
     this.ribbon.innerHTML = this.photos.map((photo, index) => `
       <button class="lite-photo" type="button" data-photo-index="${index}" aria-label="打开第 ${index + 1} 张照片：${escapeHtml(photo.title || '')}">
         <span class="lite-photo-frame" style="--photo-aspect:${photo.aspect || 0.8}">
@@ -160,25 +166,26 @@ class LiteGift {
 
   async startMusic() {
     if (!this.music) return;
+    // 先切到 open 场景再解锁：unlock 会直接请求 memory 音轨，
+    // 不再先按默认的 christmas 音轨下载一遍。
+    this.music.setScene('open', { fade: 2.4 });
     try {
       await this.music.enable();
-      this.music.setScene('open', { fade: 2.4 });
-      if (!this.music.state.playing) await this.music.playDesired({ fade: 2.4 });
     } catch {
-      this.toast('音乐加载失败，但礼物仍可继续阅读');
+      this.toast('音乐加载失败，点声音按钮可以重试');
     }
   }
 
   async toggleSound() {
     if (!this.music) return;
-    if (this.music.state.playing || this.music.state.enabled && this.music.state.unlocked) {
+    if (this.music.state.playing) {
       this.music.disable();
       return;
     }
+    this.music.setScene('open', { fade: 1.8 });
     try {
-      await this.music.enable();
-      if (this.music.state.scene === 'open' || this.revealed) this.music.setScene('open', { fade: 1.8 });
-      if (!this.music.state.playing) await this.music.playDesired({ fade: 1.8 });
+      if (this.music.state.error) await this.music.retry();
+      else await this.music.enable();
     } catch {
       this.toast('这台设备暂时无法播放音乐');
     }
@@ -187,11 +194,21 @@ class LiteGift {
   onMusic(state) {
     const playing = Boolean(state?.playing);
     const loading = Boolean(state?.loading);
+    const failed = Boolean(state?.error) && !playing && !loading;
     if (this.soundButton) {
       this.soundButton.setAttribute('aria-pressed', String(playing));
-      this.soundButton.textContent = playing ? '音乐开启' : loading ? '正在开启' : '开启声音';
+      this.soundButton.textContent = playing ? '音乐开启' : loading ? '正在开启' : failed ? '音乐加载失败 · 重试' : '开启声音';
+      this.soundButton.classList.toggle('is-error', failed);
     }
-    if (this.soundCue) this.soundCue.hidden = !(state?.enabled && !playing && !loading && (state?.blocked || !state?.unlocked));
+    if (this.soundCue) {
+      this.soundCue.hidden = !(state?.enabled && !playing && !loading && !failed && (state?.blocked || !state?.unlocked));
+    }
+    if (failed && !this.musicErrorShown) {
+      this.musicErrorShown = true;
+      this.toast('音乐暂时没有加载出来，可以点声音按钮重试');
+    } else if (!failed) {
+      this.musicErrorShown = false;
+    }
   }
 
   openPhoto(index) {
@@ -333,6 +350,7 @@ class LiteGift {
 
   exposeApi() {
     window.__evergreenLite = {
+      app: this,
       ready: this.ready,
       mode: 'lite',
       photos: this.photos,

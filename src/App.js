@@ -252,11 +252,21 @@ export class App {
   offerLite(reason = '') {
     if (this.liteOffered) return;
     this.liteOffered = true;
+    // 离线单文件（standalone.html）旁边没有 lite.html，不能再把用户送往
+    // 一个不存在的地址；单文件本身已经内置了同一张可用的静态贺卡。
+    if (window.__EVERGREEN_STANDALONE__) {
+      this.health.record('compatibility-suggested', { reason, standalone: true });
+      return;
+    }
     this.health.record('compatibility-suggested', { reason });
     this.ui?.showCompatibilityPrompt?.(reason, () => this.switchToLite(reason));
   }
 
   switchToLite(reason = '') {
+    if (window.__EVERGREEN_STANDALONE__) {
+      this.ui?.toast?.('当前是离线单文件，轻量贺卡已内置', 2200);
+      return;
+    }
     try {
       sessionStorage.setItem('evergreen-lite-handoff', JSON.stringify({
         reason,
@@ -1226,6 +1236,8 @@ export class App {
     if (ok) {
       this.chimes.click();
       this.ui.toast('声音已开启', 1600);
+    } else if (this.music.state.error) {
+      this.ui.toast('音乐加载失败，请检查网络后再点一次重试', 2800);
     } else {
       this.ui.toast('浏览器还在等待一次点击，再试一次即可', 2400);
     }

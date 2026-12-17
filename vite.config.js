@@ -1,5 +1,9 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+const APP_VERSION = process.env.APP_VERSION || pkg.version || '9.3.0';
 
 function photoSources() {
   const virtualId = 'virtual:photo-sources';
@@ -20,9 +24,35 @@ function photoSources() {
   };
 }
 
+// public/diag.html is copied verbatim by Vite, so its version placeholder is
+// filled in after the build lands in dist/. Keeps diag page, ?diag=1 panel
+// and package.json on the same version instead of V8/V9/v9 drifting apart.
+function injectDiagVersion() {
+  let rootDir = process.cwd();
+  let outDir = 'dist';
+  return {
+    name: 'evergreen-inject-diag-version',
+    apply: 'build',
+    configResolved(config) {
+      rootDir = config.root || process.cwd();
+      outDir = config.build.outDir || 'dist';
+    },
+    closeBundle() {
+      const file = resolve(rootDir, outDir, 'diag.html');
+      if (!existsSync(file)) return;
+      const source = readFileSync(file, 'utf8');
+      if (!source.includes('__EVERGREEN_VERSION__')) return;
+      writeFileSync(file, source.split('__EVERGREEN_VERSION__').join(APP_VERSION));
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [photoSources()],
+  define: {
+    __APP_VERSION__: JSON.stringify(APP_VERSION),
+  },
+  plugins: [photoSources(), injectDiagVersion()],
   build: {
     target: 'es2020',
     assetsInlineLimit: process.env.INLINE_PHOTOS === '1' ? 100000000 : 0,

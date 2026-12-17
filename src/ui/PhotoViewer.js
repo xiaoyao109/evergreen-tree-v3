@@ -1,4 +1,5 @@
 import { config } from '../config.js';
+import { trapTabKey } from '../utils/modalFocus.js';
 
 /**
  * 照片焦点层
@@ -9,6 +10,9 @@ import { config } from '../config.js';
  *
  * 这样横版、竖版、方形合照都能用 object-fit: contain 完整显示，手机上也
  * 能接近全屏；切换照片只换 DOM 图片，不重建 Three.js 场景，不重播音乐。
+ *
+ * V9.3 审查修复：弹窗内圈禁 Tab 焦点、焦点外逃时 Esc 仍能关闭；缩略图或
+ * 高清图加载失败时明确提示并保留配文与下一张，提供重新加载入口。
  */
 export class PhotoViewer {
   constructor({ onPrev, onNext, onClose } = {}) {
@@ -16,6 +20,7 @@ export class PhotoViewer {
       root: document.getElementById('photo-viewer'),
       image: document.getElementById('viewer-image'),
       figure: document.getElementById('viewer-figure'),
+      frame: document.querySelector('.viewer-frame'),
       index: document.getElementById('viewer-index'),
       title: document.getElementById('viewer-title'),
       meta: document.getElementById('viewer-meta'),
@@ -34,9 +39,35 @@ export class PhotoViewer {
     this.lastFocus = null;
     this.loadToken = 0;
     this.switchTimer = 0;
+    this.imageState = { token: 0, stage: 'idle', thumbLoaded: false };
+    this.errorKind = '';
     this.abort = new AbortController();
+    this.ensureErrorElement();
     this.bind();
     this.el.root.inert = true;
+  }
+
+  ensureErrorElement() {
+    if (!this.el.frame) return;
+    let box = document.getElementById('viewer-error');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'viewer-error';
+      box.id = 'viewer-error';
+      box.setAttribute('role', 'status');
+      box.setAttribute('aria-live', 'polite');
+      box.hidden = true;
+      box.innerHTML = `
+        <p class="viewer-error-title"></p>
+        <p class="viewer-error-hint"></p>
+        <button class="viewer-retry" type="button">重新加载照片</button>
+      `;
+      this.el.frame.appendChild(box);
+    }
+    this.el.error = box;
+    this.el.errorTitle = box.querySelector('.viewer-error-title');
+    this.el.errorHint = box.querySelector('.viewer-error-hint');
+    this.el.retry = box.querySelector('.viewer-retry');
   }
 
   bind() {
@@ -44,6 +75,43 @@ export class PhotoViewer {
     this.el.prev.addEventListener('click', () => this.onPrev?.(), { signal });
     this.el.next.addEventListener('click', () => this.onNext?.(), { signal });
     this.el.close.addEventListener('click', () => this.onClose?.(), { signal });
+    this.el.retry?.addEventListener('click', () => this.retryImage(), { signal });
+
+    this.el.image.addEventListener('load', () => {
+      if (!this.open) return;
+      const state = this.imageState;
+      if (!state.current || state.token !== this.loadToken) return;
+      if (state.stage === 'thumb') {
+        state.thumbLoaded = true;
+        return;
+      }
+      if (state.stage === 'full' || state.stage === 'single') {
+        this.clearImageError();
+      }
+    }, { signal });
+
+    this.el.image.addEventListener('error', () => {
+      if (!this.open) return;
+      const state = this.imageState;
+      if (!state.current || state.token !== this.loadToken) return;
+      if (state.stage === 'thumb' || state.stage === 'single') {
+        this.showImageError(false, '这张照片暂时没有加载出来', '配文和下一张都还在，可以重新加载或继续浏览。');
+      } else if (state.stage === 'full') {
+        this.showImageError(true, '高清照片没有加载完整', '当前显示的是缩略图，可以重新加载或继续看下一张。');
+      }
+    }, { signal });
+
+    // 用捕获阶段监听：即使焦点已经逃到弹窗外，Esc / Tab 仍先由弹窗处理。
+    document.addEventListener('keydown', (event) => {
+      if (!this.open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.onClose?.();
+        return;
+      }
+      if (event.key === 'Tab') trapTabKey(this.el.root, event);
+    }, { signal, capture: true });
 
     // 手机上横向滑动切换；只处理明显的水平手势，避免和图片纵向滚动打架。
     let start = null;
@@ -76,6 +144,40 @@ export class PhotoViewer {
     );
   }
 
+  srcFor(url, retry) {
+    if (!retry || !url || /^(data:|blob:)/i.test(url)) return url;
+    return `${url}${url.includes('?') ? '&' : '?'}retry=${Date.now()}`;
+  }
+
+  showImageError(soft, title, hint) {
+    if (!this.el.error) return;
+    if (this.errorKind === 'hard' && soft) return;
+    this.errorKind = soft ? 'soft' : 'hard';
+    this.el.errorTitle.textContent = title;
+    this.el.errorHint.textContent = hint;
+    this.el.error.classList.toggle('is-soft', soft);
+    this.el.error.hidden = false;
+    this.el.figure.classList.add('is-image-error');
+    this.el.figure.classList.toggle('is-image-error-hard', !soft);
+    this.el.image.classList.remove('is-switching');
+    this.el.figure.classList.remove('is-switching');
+  }
+
+  clearImageError() {
+    this.errorKind = '';
+    if (this.el.error) {
+      this.el.error.hidden = true;
+      this.el.error.classList.remove('is-soft');
+    }
+    this.el.figure.classList.remove('is-image-error', 'is-image-error-hard');
+  }
+
+  retryImage() {
+    if (!this.open) return;
+    this.render({ animate: false, retry: true });
+    this.el.close.focus({ preventScroll: true });
+  }
+
   show(index, photos) {
     if (!photos?.length) return;
     const firstOpen = !this.open;
@@ -97,15 +199,20 @@ export class PhotoViewer {
     this.render({ animate: !firstOpen });
   }
 
-  render({ animate = true } = {}) {
+  render({ animate = true, retry = false } = {}) {
     const photo = this.photos[this.index];
     if (!photo) return;
     const token = ++this.loadToken;
     clearTimeout(this.switchTimer);
+    this.clearImageError();
+    this.imageState = { token, current: true, stage: 'idle', thumbLoaded: false };
 
     const apply = () => {
       if (token !== this.loadToken) return;
-      this.el.image.src = photo.thumb || photo.src;
+      const initial = photo.thumb || photo.src;
+      this.imageState.stage = photo.thumb && photo.thumb !== photo.src ? 'thumb' : 'single';
+      this.el.image.dataset.stage = this.imageState.stage;
+      this.el.image.src = this.srcFor(initial, retry);
       this.el.image.alt = `${photo.title || '回忆照片'}${photo.monthLabel ? `，${photo.monthLabel}` : ''}${photo.place ? `，${photo.place}` : ''}`;
       const aspect = photo.aspect || 0.8;
       this.el.figure.style.setProperty('--photo-aspect', String(aspect));
@@ -132,9 +239,18 @@ export class PhotoViewer {
       const full = new Image();
       full.decoding = 'async';
       full.onload = () => {
-        if (token === this.loadToken) this.el.image.src = photo.src;
+        if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
+        this.imageState.stage = 'full';
+        this.el.image.dataset.stage = 'full';
+        this.el.image.src = this.srcFor(photo.src, retry);
       };
-      full.src = photo.src;
+      full.onerror = () => {
+        if (token !== this.loadToken || !this.open || this.imageState.token !== token) return;
+        if (this.errorKind !== 'hard') {
+          this.showImageError(true, '高清照片没有加载完整', '当前显示的是缩略图，可以重新加载或继续看下一张。');
+        }
+      };
+      full.src = this.srcFor(photo.src, retry);
     };
 
     if (!animate) {
@@ -172,14 +288,16 @@ export class PhotoViewer {
     if (!this.open) return;
     this.open = false;
     this.loadToken += 1;
+    this.imageState = { token: this.loadToken, current: false, stage: 'idle', thumbLoaded: false };
     clearTimeout(this.switchTimer);
+    this.clearImageError();
     this.el.root.classList.remove('is-open');
     this.el.root.setAttribute('aria-hidden', 'true');
     this.el.root.inert = true;
     document.body.classList.remove('is-viewing-photo');
     const target = this.lastFocus;
     this.lastFocus = null;
-    if (target?.isConnected && typeof target.focus === 'function') {
+    if (target?.isConnected && typeof target.focus === 'function' && target.getClientRects().length) {
       target.focus({ preventScroll: true });
     }
   }

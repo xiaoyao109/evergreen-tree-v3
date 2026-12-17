@@ -9,7 +9,8 @@
  * Privacy: no photo bytes, letter text, precise location or account ids are
  * read here. Only capability, timing, resource status and errors.
  */
-const VERSION = '8.0.0';
+const VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '9.3.0';
+const VERSION_LABEL = `V${VERSION}`;
 
 function browserName(ua) {
   if (/MicroMessenger/i.test(ua)) return 'WeChat';
@@ -91,12 +92,13 @@ export function installDiagnostics() {
   root.className = 'diag';
   root.id = 'diag';
   root.setAttribute('role', 'dialog');
-  root.setAttribute('aria-label', '长夜常青 V8 诊断报告');
+  root.setAttribute('aria-label', `长夜常青 ${VERSION_LABEL} 诊断报告`);
+  const standalone = Boolean(window.__EVERGREEN_STANDALONE__);
   root.innerHTML = `
     <div class="diag-shell">
       <header class="diag-head">
         <div>
-          <p class="diag-kicker">EVERGREEN · NOCTURNE V8</p>
+          <p class="diag-kicker">EVERGREEN · NOCTURNE ${VERSION_LABEL}</p>
           <h2>真机诊断</h2>
         </div>
         <button class="diag-close" type="button" aria-label="关闭诊断">关闭</button>
@@ -106,7 +108,7 @@ export function installDiagnostics() {
         <button class="diag-refresh" type="button">刷新数据</button>
         <button class="diag-copy" type="button">复制报告</button>
         <button class="diag-download" type="button">下载 JSON</button>
-        <a class="diag-link" href="./diag.html" target="_blank" rel="noopener">独立检测页</a>
+        ${standalone ? '' : '<a class="diag-link" href="./diag.html" target="_blank" rel="noopener">独立检测页</a>'}
       </div>
       <pre class="diag-output" id="diag-output">正在读取设备信息…</pre>
     </div>
@@ -233,7 +235,7 @@ export function installDiagnostics() {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `evergreen-v8-diag-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+    anchor.download = `evergreen-v${VERSION}-diag-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

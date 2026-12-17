@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:20:19.950Z",
+  "generatedAt": "2026-12-17T09:45:58.676Z",
   "note": "Headless fault injection. Real-phone confirmation still required.",
   "checks": [
     {
@@ -221,7 +221,7 @@
       "detail": {
         "lost": true,
         "before": {
-          "firstFrameAt": 2875,
+          "firstFrameAt": 1911,
           "contextLostCount": 0,
           "contextRestoredCount": 0,
           "textureFallbacks": 0,
@@ -230,101 +230,96 @@
           "events": [
             {
               "type": "boot-state",
-              "at": 2182,
+              "at": 1447,
               "state": "CORE_ASSET_LOADING",
               "detail": "正在展开树冠"
             },
             {
               "type": "texture-ready",
-              "at": 2001,
+              "at": 1358,
               "name": "fir-tuft-a",
               "attempt": 1,
-              "ms": 1777
+              "ms": 1216
             },
             {
               "type": "texture-ready",
-              "at": 2019,
+              "at": 1369,
               "name": "fir-tuft-b",
               "attempt": 1,
-              "ms": 1794
+              "ms": 1227
             },
             {
               "type": "boot-state",
-              "at": 2363,
+              "at": 1567,
               "state": "CORE_ASSET_LOADING",
               "detail": "正在唤醒远处森林"
             },
             {
               "type": "texture-ready",
-              "at": 2111,
-              "name": "fir-alt-a",
-              "attempt": 1,
-              "ms": 342
-            },
-            {
-              "type": "texture-ready",
-              "at": 2122,
+              "at": 1430,
               "name": "fir-full-photo",
               "attempt": 1,
-              "ms": 353
+              "ms": 214
             },
             {
               "type": "texture-ready",
-              "at": 2135,
+              "at": 1439,
+              "name": "fir-alt-a",
+              "attempt": 1,
+              "ms": 223
+            },
+            {
+              "type": "texture-ready",
+              "at": 1448,
               "name": "fir-alt-b",
               "attempt": 1,
-              "ms": 365
+              "ms": 232
             },
             {
               "type": "boot-state",
-              "at": 2402,
+              "at": 1594,
               "state": "SHADER_PREPARING",
               "detail": "正在编译第一束灯光"
             },
             {
               "type": "shader-compiled",
-              "at": 2188,
+              "at": 1463,
               "group": "core-scene",
-              "ms": 169,
+              "ms": 94,
               "programs": 40
             },
             {
               "type": "textures-warmed",
-              "at": 2238,
+              "at": 1535,
               "group": "core-scene",
               "count": 42,
-              "ms": 49
+              "ms": 72
             },
             {
               "type": "boot-state",
-              "at": 2506,
+              "at": 1681,
               "state": "RENDER_VALIDATING",
               "detail": "正在检查树冠与森林"
             },
             {
               "type": "first-frame",
-              "at": 2875,
-              "drawCalls": 97,
-              "triangles": 481658,
+              "at": 1911,
+              "drawCalls": 94,
+              "triangles": 481654,
               "textures": 44,
-              "programs": 81
+              "programs": 80
             },
             {
               "type": "boot-state",
-              "at": 3143,
+              "at": 2058,
               "state": "READY_3D",
               "detail": "主树冠、森林与首帧均已验证"
-            },
-            {
-              "type": "long-frame",
-              "at": 2965,
-              "ms": 699
             }
           ]
         },
         "after": {
           "health": {
-            "firstFrameAt": 2875,
+            "firstFrameAt": 1911,
             "contextLostCount": 1,
             "contextRestoredCount": 1,
             "textureFallbacks": 0,
@@ -333,135 +328,117 @@
             "events": [
               {
                 "type": "boot-state",
-                "at": 2182,
+                "at": 1447,
                 "state": "CORE_ASSET_LOADING",
                 "detail": "正在展开树冠"
               },
               {
                 "type": "texture-ready",
-                "at": 2001,
+                "at": 1358,
                 "name": "fir-tuft-a",
                 "attempt": 1,
-                "ms": 1777
+                "ms": 1216
               },
               {
                 "type": "texture-ready",
-                "at": 2019,
+                "at": 1369,
                 "name": "fir-tuft-b",
                 "attempt": 1,
-                "ms": 1794
+                "ms": 1227
               },
               {
                 "type": "boot-state",
-                "at": 2363,
+                "at": 1567,
                 "state": "CORE_ASSET_LOADING",
                 "detail": "正在唤醒远处森林"
               },
               {
                 "type": "texture-ready",
-                "at": 2111,
-                "name": "fir-alt-a",
-                "attempt": 1,
-                "ms": 342
-              },
-              {
-                "type": "texture-ready",
-                "at": 2122,
+                "at": 1430,
                 "name": "fir-full-photo",
                 "attempt": 1,
-                "ms": 353
+                "ms": 214
               },
               {
                 "type": "texture-ready",
-                "at": 2135,
+                "at": 1439,
+                "name": "fir-alt-a",
+                "attempt": 1,
+                "ms": 223
+              },
+              {
+                "type": "texture-ready",
+                "at": 1448,
                 "name": "fir-alt-b",
                 "attempt": 1,
-                "ms": 365
+                "ms": 232
               },
               {
                 "type": "boot-state",
-                "at": 2402,
+                "at": 1594,
                 "state": "SHADER_PREPARING",
                 "detail": "正在编译第一束灯光"
               },
               {
                 "type": "shader-compiled",
-                "at": 2188,
+                "at": 1463,
                 "group": "core-scene",
-                "ms": 169,
+                "ms": 94,
                 "programs": 40
               },
               {
                 "type": "textures-warmed",
-                "at": 2238,
+                "at": 1535,
                 "group": "core-scene",
                 "count": 42,
-                "ms": 49
+                "ms": 72
               },
               {
                 "type": "boot-state",
-                "at": 2506,
+                "at": 1681,
                 "state": "RENDER_VALIDATING",
                 "detail": "正在检查树冠与森林"
               },
               {
                 "type": "first-frame",
-                "at": 2875,
-                "drawCalls": 97,
-                "triangles": 481658,
+                "at": 1911,
+                "drawCalls": 94,
+                "triangles": 481654,
                 "textures": 44,
-                "programs": 81
+                "programs": 80
               },
               {
                 "type": "boot-state",
-                "at": 3143,
+                "at": 2058,
                 "state": "READY_3D",
                 "detail": "主树冠、森林与首帧均已验证"
               },
               {
-                "type": "long-frame",
-                "at": 2965,
-                "ms": 699
-              },
-              {
                 "type": "context-lost",
-                "at": 3077
+                "at": 2078
               },
               {
                 "type": "context-restored",
-                "at": 3585
+                "at": 2580
               },
               {
                 "type": "context-restore-render",
-                "at": 3798,
+                "at": 2696,
                 "textures": 2,
                 "treeReady": "promise"
               },
               {
                 "type": "textures-warmed",
-                "at": 4570,
+                "at": 3577,
                 "group": "ribbon-deferred",
                 "count": 27,
-                "ms": 86
+                "ms": 61
               },
               {
                 "type": "ribbon-precompiled",
-                "at": 4570,
-                "ms": 89,
+                "at": 3577,
+                "ms": 63,
                 "programs": 57
-              },
-              {
-                "type": "textures-warmed",
-                "at": 15832,
-                "group": "magic-deferred",
-                "count": 1,
-                "ms": 0
-              },
-              {
-                "type": "magic-precompiled",
-                "at": 15833,
-                "ms": 11263,
-                "programs": 96
               }
             ]
           },
@@ -481,7 +458,7 @@
           "photo 1 failed to decode"
         ],
         "health": {
-          "firstFrameAt": 2910,
+          "firstFrameAt": 1942,
           "contextLostCount": 0,
           "contextRestoredCount": 0,
           "textureFallbacks": 0,
@@ -490,101 +467,96 @@
           "events": [
             {
               "type": "boot-state",
-              "at": 2194,
+              "at": 1485,
               "state": "CORE_ASSET_LOADING",
               "detail": "正在展开树冠"
             },
             {
               "type": "texture-ready",
-              "at": 2025,
+              "at": 1371,
               "name": "fir-tuft-a",
               "attempt": 1,
-              "ms": 1802
+              "ms": 1229
             },
             {
               "type": "texture-ready",
-              "at": 2044,
+              "at": 1387,
               "name": "fir-tuft-b",
               "attempt": 1,
-              "ms": 1820
+              "ms": 1244
             },
             {
               "type": "boot-state",
-              "at": 2395,
+              "at": 1607,
               "state": "CORE_ASSET_LOADING",
               "detail": "正在唤醒远处森林"
             },
             {
               "type": "photo-error",
-              "at": 2132,
+              "at": 1447,
               "index": 0,
               "source": "ribbon-thumb"
             },
             {
               "type": "texture-ready",
-              "at": 2145,
+              "at": 1454,
               "name": "fir-full-photo",
               "attempt": 1,
-              "ms": 366
+              "ms": 212
             },
             {
               "type": "texture-ready",
-              "at": 2156,
+              "at": 1462,
               "name": "fir-alt-a",
               "attempt": 1,
-              "ms": 377
+              "ms": 220
             },
             {
               "type": "texture-ready",
-              "at": 2170,
+              "at": 1469,
               "name": "fir-alt-b",
               "attempt": 1,
-              "ms": 391
+              "ms": 228
             },
             {
               "type": "boot-state",
-              "at": 2440,
+              "at": 1633,
               "state": "SHADER_PREPARING",
               "detail": "正在编译第一束灯光"
             },
             {
               "type": "shader-compiled",
-              "at": 2224,
+              "at": 1485,
               "group": "core-scene",
-              "ms": 180,
+              "ms": 98,
               "programs": 40
             },
             {
               "type": "textures-warmed",
-              "at": 2270,
+              "at": 1566,
               "group": "core-scene",
               "count": 42,
-              "ms": 45
+              "ms": 80
             },
             {
               "type": "boot-state",
-              "at": 2541,
+              "at": 1729,
               "state": "RENDER_VALIDATING",
               "detail": "正在检查树冠与森林"
             },
             {
               "type": "first-frame",
-              "at": 2910,
-              "drawCalls": 94,
-              "triangles": 481654,
+              "at": 1942,
+              "drawCalls": 96,
+              "triangles": 481658,
               "textures": 44,
               "programs": 80
             },
             {
               "type": "boot-state",
-              "at": 3181,
+              "at": 2106,
               "state": "READY_3D",
               "detail": "主树冠、森林与首帧均已验证"
-            },
-            {
-              "type": "long-frame",
-              "at": 2938,
-              "ms": 663
             }
           ]
         }

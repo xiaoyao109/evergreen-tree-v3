@@ -117,6 +117,10 @@ let standalone = html
   .replaceAll('./loading-poster-landscape.webp', posterLandscape)
   .replaceAll('./loading-poster.webp', poster);
 standalone = standalone.replace('</head>', `<script>window.__EVERGREEN_STATIC_SCENE__=${JSON.stringify(scene)};</script>\n</head>`);
+// A single-file gift does not ship lite.html or diag.html next to itself.
+// Mark the document before any inline script runs so fallback UI hides those
+// links and keeps only entries that really exist inside this file.
+standalone = standalone.replace('<head>', '<head>\n<script>window.__EVERGREEN_STANDALONE__=true;</script>');
 
 // The normal build leaves crests and three wordmark variants as relative
 // images in the HTML. A single-file gift must carry those too, otherwise it

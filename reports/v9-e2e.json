@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:58:49.160Z",
+  "generatedAt": "2026-12-17T09:44:14.938Z",
   "note": "Playwright headless. Not a real-phone result.",
   "checks": [
     {
@@ -87,12 +87,12 @@
         "measuredFps": 60,
         "fpsP50": 60,
         "fpsP10": 60,
-        "frameMsP50": 893.1,
-        "frameMsP95": 893.1,
-        "frameMsP99": 893.1,
+        "frameMsP50": 5.5,
+        "frameMsP95": 10.4,
+        "frameMsP99": 746.9,
         "longFrames": 1,
         "severeFrames": 1,
-        "severeMs": 893,
+        "severeMs": 747,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -110,8 +110,8 @@
       "pass": true,
       "detail": {
         "starPoint": {
-          "x": 222.31623689738183,
-          "y": 188.56891907038494
+          "x": 222.51492144887897,
+          "y": 188.12850340624098
         },
         "act": "open"
       }
@@ -120,11 +120,11 @@
       "name": "main: a photo is visibly clickable after the magic",
       "pass": true,
       "detail": {
-        "x": 65.90538488711438,
-        "y": 502.69451087156153,
+        "x": 65.87338646397653,
+        "y": 502.65235124937226,
         "visible": true,
-        "reveal": 0.999999999976889,
-        "opacity": 0.9258276299945989,
+        "reveal": 0.9999999999740804,
+        "opacity": 0.9245968373813416,
         "width": 0.74,
         "height": 0.9249999999999999,
         "index": 3
@@ -243,16 +243,16 @@
           "width": 780,
           "height": 1688
         },
-        "avgFps": 91.2,
-        "measuredFps": 114.1,
-        "fpsP50": 119.6,
-        "fpsP10": 91.2,
-        "frameMsP50": 5.9,
-        "frameMsP95": 8.5,
-        "frameMsP99": 33.1,
-        "longFrames": 19,
+        "avgFps": 112.1,
+        "measuredFps": 174.2,
+        "fpsP50": 112.1,
+        "fpsP10": 96.2,
+        "frameMsP50": 5.6,
+        "frameMsP95": 8,
+        "frameMsP99": 32.6,
+        "longFrames": 18,
         "severeFrames": 9,
-        "severeMs": 4675,
+        "severeMs": 4939,
         "ignoredResumeSamples": 0,
         "lowSince": 0,
         "compatSuggested": false,
@@ -273,7 +273,7 @@
         "revealed": false,
         "letterHidden": true,
         "scripts": [
-          "http://127.0.0.1:4173/assets/lite-BLhWh-9-.js"
+          "http://127.0.0.1:4173/assets/lite-BFUWiWZP.js"
         ],
         "mainLoaded": false
       }
@@ -282,7 +282,7 @@
       "name": "lite: no Three.js / main bundle request",
       "pass": true,
       "detail": [
-        "http://127.0.0.1:4173/assets/lite-BLhWh-9-.js"
+        "http://127.0.0.1:4173/assets/lite-BFUWiWZP.js"
       ]
     },
     {
@@ -311,7 +311,7 @@
               "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
               "volume": 0.62,
               "loop": true,
-              "duration": 53
+              "duration": null
             },
             "memory": {
               "title": "长夜常青 · 给你的回忆",
@@ -324,7 +324,7 @@
           "active": [
             "memory"
           ],
-          "currentTime": 2.2213333333333334
+          "currentTime": 2.10140589569161
         }
       }
     },
@@ -350,7 +350,7 @@
             "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
             "volume": 0.62,
             "loop": true,
-            "duration": 53
+            "duration": null
           },
           "memory": {
             "title": "长夜常青 · 给你的回忆",
@@ -363,7 +363,7 @@
         "active": [
           "memory"
         ],
-        "currentTime": 2.2213333333333334
+        "currentTime": 2.10140589569161
       }
     },
     {

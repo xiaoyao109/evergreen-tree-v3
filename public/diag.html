@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#04121a" />
     <meta name="robots" content="noindex,nofollow" />
-    <title>长夜常青 V9 · 独立诊断</title>
+    <title>长夜常青 V__EVERGREEN_VERSION__ · 独立诊断</title>
     <style>
       :root {
         color-scheme: dark;
@@ -50,6 +50,7 @@
       .status-ok { color: var(--ok); }
       .status-warn { color: var(--warn); }
       .status-bad { color: var(--bad); }
+      .status-pending { color: var(--dim); }
       .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
       button {
         appearance: none;
@@ -83,11 +84,17 @@
   <body>
     <main>
       <div class="top">
-        <p class="kicker">EVERGREEN · NOCTURNE</p>
+        <p class="kicker">EVERGREEN · NOCTURNE · V__EVERGREEN_VERSION__</p>
         <a href="./">回到圣诞树</a>
       </div>
       <h1>独立诊断</h1>
-      <p class="lede">这个页面不依赖 Three.js 主程序。即使主画面打不开，也可以用它判断是连接、静态资源、JavaScript 还是 WebGL 的问题。</p>
+      <p class="lede">这个页面不依赖 Three.js 主程序。它会把「页面可达 / 脚本加载 / 3D 首帧 / 发生降级」分开检测，避免把静态资源 200 误当成 3D 已经可用。</p>
+
+      <section class="card">
+        <h2>主站分项状态</h2>
+        <dl id="statuses"></dl>
+        <p class="note" id="probe-note">3D 首帧会在同源隐藏窗口中实际运行主场景确认，最多等待 30 秒。</p>
+      </section>
 
       <section class="card">
         <h2>连接与设备</h2>
@@ -124,6 +131,8 @@
 
     <script>
       (() => {
+        const VERSION = '__EVERGREEN_VERSION__';
+        const VERSION_LABEL = `V${VERSION}`;
         const errors = [];
         window.addEventListener('error', (event) => {
           errors.push({ type: 'error', message: String(event.message || event.error || 'unknown'), source: event.filename || '', line: event.lineno || 0 });
@@ -145,6 +154,35 @@
           if (/Safari\//i.test(ua) && /Version\//i.test(ua)) return 'Safari';
           return '其他 / 系统浏览器';
         })();
+
+        const STATUS_DEFS = [
+          ['reach', '页面可达'],
+          ['script', '脚本加载'],
+          ['firstFrame', '3D 首帧'],
+          ['degraded', '发生降级'],
+        ];
+        const initialStatuses = () => ({
+          reach: { state: 'pending', text: '检测中…' },
+          script: { state: 'pending', text: '等待页面检测…' },
+          firstFrame: { state: 'pending', text: '等待脚本检查…' },
+          degraded: { state: 'pending', text: '等待主站探测…' },
+        });
+        let statusState = initialStatuses();
+        let probeInfo = null;
+        let activeFrame = null;
+        let runToken = 0;
+
+        function renderStatuses() {
+          $('statuses').innerHTML = STATUS_DEFS.map(([key, label]) => {
+            const item = statusState[key] || { state: 'pending', text: '检测中…' };
+            return row(label, esc(item.text), `status-${item.state}`);
+          }).join('');
+        }
+
+        function setStatus(key, state, text) {
+          statusState = { ...statusState, [key]: { state, text } };
+          renderStatuses();
+        }
 
         function webglInfo() {
           const canvas = document.createElement('canvas');
@@ -185,23 +223,143 @@
           };
         }
 
-        async function fetchResource(name, url) {
+        async function fetchResource(name, url, { text = false } = {}) {
           const started = performance.now();
           try {
             const response = await fetch(url, { cache: 'no-store' });
-            return { name, url, ok: response.ok, status: response.status, contentType: response.headers.get('content-type') || '', ms: Math.round(performance.now() - started) };
+            const body = text ? await response.text() : '';
+            return {
+              name,
+              url,
+              ok: response.ok,
+              status: response.status,
+              contentType: response.headers.get('content-type') || '',
+              ms: Math.round(performance.now() - started),
+              text: body,
+            };
           } catch (error) {
-            return { name, url, ok: false, status: 0, contentType: '', ms: Math.round(performance.now() - started), error: String(error?.message || error) };
+            return { name, url, ok: false, status: 0, contentType: '', ms: Math.round(performance.now() - started), text: '', error: String(error?.message || error) };
           }
         }
 
+        function findModuleScript(html) {
+          const tags = String(html || '').match(/<script\b[^>]*>/gi) || [];
+          for (const tag of tags) {
+            if (!/\btype\s*=\s*["']module["']/i.test(tag)) continue;
+            const match = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
+            if (match) return match[1];
+          }
+          return '';
+        }
+
+        function probeMainScene(base) {
+          return new Promise((resolve) => {
+            const frame = document.createElement('iframe');
+            activeFrame = frame;
+            frame.title = '主站探测';
+            frame.setAttribute('aria-hidden', 'true');
+            frame.tabIndex = -1;
+            frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:390px;height:844px;border:0;opacity:0;pointer-events:none;';
+            let done = false;
+            const started = performance.now();
+            const timeoutMs = 30000;
+            const finish = (result) => {
+              if (done) return;
+              done = true;
+              clearInterval(poll);
+              clearTimeout(timer);
+              if (frame.parentNode) frame.parentNode.removeChild(frame);
+              if (activeFrame === frame) activeFrame = null;
+              resolve(result);
+            };
+            const inspect = () => {
+              let win;
+              try { win = frame.contentWindow; } catch { return null; }
+              if (!win) return null;
+              let href = '';
+              try { href = win.location.href; } catch { return null; }
+              if (!href || href === 'about:blank') return null;
+              const elapsedMs = Math.round(performance.now() - started);
+              if (/\/lite\.html(?:[?#]|$)/.test(href) || win.__evergreenLite?.ready) {
+                return { kind: 'lite', elapsedMs };
+              }
+              const api = win.__evergreen;
+              if (!api) {
+                try {
+                  const doc = win.document;
+                  const fallback = doc?.getElementById('fallback');
+                  const loadingDone = doc?.getElementById('loading')?.classList.contains('is-done');
+                  if (fallback && !fallback.hidden && fallback.classList.contains('is-card') && loadingDone) {
+                    return {
+                      kind: 'fallback-no-api',
+                      elapsedMs,
+                      mainLoaded: Boolean(win.__EVERGREEN_MAIN_LOADED__),
+                    };
+                  }
+                } catch { /* iframe still navigating */ }
+                return null;
+              }
+              let stats = {};
+              try { stats = api.stats?.() || {}; } catch { stats = {}; }
+              let doc = null;
+              try { doc = win.document; } catch { doc = null; }
+              const fallbackVisible = Boolean(doc?.getElementById('fallback') && !doc.getElementById('fallback').hidden);
+              const mode = stats.mode || api.mode || '';
+              const bootState = stats.bootState || '';
+              const frameCount = Number(stats.frameCount) || 0;
+              const firstFrameAt = stats.health?.firstFrameAt ?? null;
+              const ready = Boolean(api.ready || stats.ready);
+              const compatibility = stats.compatibility || {};
+              const common = {
+                elapsedMs,
+                bootState,
+                mode,
+                frameCount,
+                firstFrameAt,
+                ready,
+                offeredLite: Boolean(compatibility.offered),
+                suggestedLite: Boolean(compatibility.suggested),
+                reason: compatibility.reason || '',
+                software: Boolean(stats.software),
+              };
+              if (frameCount > 0 && (firstFrameAt != null || ready) && mode !== 'fallback') {
+                return { kind: '3d', ...common, degraded3d: bootState === 'READY_DEGRADED_3D' };
+              }
+              const loadingDone = doc?.getElementById('loading')?.classList.contains('is-done');
+              if (mode === 'fallback' || bootState === 'READY_LITE' || (ready && fallbackVisible && loadingDone)) {
+                return { kind: 'fallback', ...common };
+              }
+              return null;
+            };
+            const poll = setInterval(() => {
+              const result = inspect();
+              if (result) finish(result);
+            }, 250);
+            const timer = setTimeout(() => finish({ kind: 'timeout', elapsedMs: timeoutMs }), timeoutMs);
+            frame.src = new URL('./?quality=low&adaptive=0', base).href;
+            document.body.appendChild(frame);
+          });
+        }
+
         async function collect() {
+          const run = ++runToken;
+          if (activeFrame) {
+            activeFrame.remove();
+            activeFrame = null;
+          }
           $('toast').textContent = '';
           errors.length = 0;
+          statusState = initialStatuses();
+          probeInfo = null;
+          renderStatuses();
+          $('probe-note').textContent = '3D 首帧会在同源隐藏窗口中实际运行主场景确认，最多等待 30 秒。';
+          $('report').textContent = '正在检测…';
+
           const nav = performance.getEntriesByType('navigation')[0];
           const base = new URL('./', location.href);
           const basic = {
-            project: 'Evergreen Nocturne V9',
+            project: `Evergreen Nocturne ${VERSION_LABEL}`,
+            version: VERSION,
             url: location.href,
             online: navigator.onLine,
             ua,
@@ -229,6 +387,7 @@
           };
 
           $('basic').innerHTML = [
+            row('版本', esc(VERSION)),
             row('访问地址', esc(location.href)),
             row('在线状态', navigator.onLine ? '在线' : '离线', navigator.onLine ? 'status-ok' : 'status-bad'),
             row('浏览器', esc(browser)),
@@ -244,12 +403,81 @@
           const indexURL = new URL('./index.html', base).href;
           const posterURL = new URL('./loading-poster-mobile.webp', base).href;
           const fallbackURL = new URL('./fallback-scene.webp', base).href;
+          const indexResult = await fetchResource('index.html', indexURL, { text: true });
+          if (run !== runToken) return '';
+
+          if (!indexResult.ok) {
+            setStatus('reach', 'bad', `不可达（${indexResult.status || '网络错误'}，${indexResult.ms}ms）`);
+            setStatus('script', 'bad', '未运行（页面不可达）');
+            setStatus('firstFrame', 'bad', '未运行（页面不可达）');
+            setStatus('degraded', 'warn', '无法确认（页面不可达）');
+          } else {
+            setStatus('reach', 'ok', `可达（HTTP ${indexResult.status}，${indexResult.ms}ms）`);
+            setStatus('script', 'pending', '正在检测主脚本…');
+          }
+
+          const scriptSrc = indexResult.ok ? findModuleScript(indexResult.text) : '';
+          const scriptURL = scriptSrc ? new URL(scriptSrc, base).href : '';
+          let scriptResult = null;
+          if (indexResult.ok && scriptSrc) {
+            scriptResult = await fetchResource('main script', scriptURL, { text: true });
+            if (run !== runToken) return '';
+            const looksLikeHtml = /text\/html/i.test(scriptResult.contentType || '') || /^\s*<!doctype html/i.test(scriptResult.text || '');
+            const scriptOk = scriptResult.ok && !looksLikeHtml && scriptResult.status >= 200 && scriptResult.status < 400;
+            if (scriptOk) {
+              setStatus('script', 'ok', `成功（${scriptResult.status} · ${scriptResult.ms}ms）`);
+              setStatus('firstFrame', 'pending', '正在启动主站并等待 3D 首帧…（最多 30 秒）');
+              setStatus('degraded', 'pending', '等待主站运行结果…');
+              $('probe-note').textContent = '正在隐藏窗口中加载主站低画质模式，等待真实的 3D 首帧或降级结果…';
+              const probe = await probeMainScene(base);
+              if (run !== runToken) return '';
+              probeInfo = probe;
+              if (probe.kind === '3d') {
+                const frameNote = probe.degraded3d ? `成功（READY_DEGRADED_3D · ${probe.elapsedMs}ms）` : `成功（${probe.elapsedMs}ms，首帧已渲染）`;
+                setStatus('firstFrame', probe.degraded3d ? 'warn' : 'ok', frameNote);
+                if (probe.offeredLite || probe.suggestedLite) {
+                  setStatus('degraded', 'warn', `已建议切换轻量版${probe.reason ? `：${probe.reason}` : ''}`);
+                } else {
+                  setStatus('degraded', 'ok', '否（保持 3D 场景）');
+                }
+              } else if (probe.kind === 'fallback' || probe.kind === 'fallback-no-api') {
+                const noApi = probe.kind === 'fallback-no-api';
+                const reason = noApi ? '主脚本未执行' : (probe.bootState || probe.mode || 'READY_LITE');
+                setStatus('firstFrame', 'bad', `失败（已退回静态贺卡 · ${reason} · ${probe.elapsedMs}ms）`);
+                setStatus('degraded', 'warn', `是（${noApi ? '主脚本未加载，显示静态贺卡' : '退回静态贺卡'}）`);
+              } else if (probe.kind === 'lite') {
+                setStatus('firstFrame', 'bad', `失败（自动进入轻量版 · ${probe.elapsedMs}ms）`);
+                setStatus('degraded', 'warn', '是（自动切换到轻量版）');
+              } else {
+                setStatus('firstFrame', 'warn', '未确认（30 秒内没有收到 3D 首帧）');
+                setStatus('degraded', 'warn', '未确认（主站探测超时）');
+              }
+              $('probe-note').textContent = '分项状态按真实运行结果记录：脚本可达不等于 3D 首帧成功。';
+            } else {
+              const reason = scriptResult.ok ? '返回的是 HTML 而不是脚本' : `HTTP ${scriptResult.status || '网络错误'}`;
+              setStatus('script', 'bad', `失败（${reason} · ${scriptResult.ms}ms）`);
+              setStatus('firstFrame', 'bad', '未运行（主脚本加载失败）');
+              setStatus('degraded', 'warn', '是（主脚本失败，入口降级为轻量版或贺卡）');
+              probeInfo = { kind: 'script-failed', elapsedMs: scriptResult.ms, reason };
+            }
+          } else if (indexResult.ok) {
+            setStatus('script', 'bad', '失败（index.html 中没有找到模块脚本）');
+            setStatus('firstFrame', 'bad', '未运行（没有可执行的主脚本）');
+            setStatus('degraded', 'warn', '是（入口降级为轻量版或贺卡）');
+            probeInfo = { kind: 'no-module-script' };
+          }
+
           const resources = await Promise.all([
-            fetchResource('index.html', indexURL),
             fetchResource('loading-poster-mobile.webp', posterURL),
             fetchResource('fallback-scene.webp', fallbackURL),
           ]);
-          $('resources').innerHTML = resources.map((item) => row(
+          if (run !== runToken) return '';
+          const resourceRows = [
+            { name: 'index.html', url: indexURL, ok: indexResult.ok, status: indexResult.status, contentType: indexResult.contentType, ms: indexResult.ms, error: indexResult.error },
+            scriptResult ? { ...scriptResult, text: undefined } : { name: 'main script', url: scriptURL, ok: false, status: 0, contentType: '', ms: 0, error: scriptSrc ? 'not checked' : 'not found in index.html' },
+            ...resources,
+          ];
+          $('resources').innerHTML = resourceRows.map((item) => row(
             item.name,
             item.status ? `${item.status} · ${item.contentType || '无类型'} · ${item.ms}ms${item.error ? ` · ${esc(item.error)}` : ''}` : `失败 · ${item.ms}ms${item.error ? ` · ${esc(item.error)}` : ''}`,
             item.ok ? 'status-ok' : 'status-bad',
@@ -270,7 +498,17 @@
             ? errors.map((error, index) => row(`错误 ${index + 1}`, esc(`${error.type}: ${error.message}${error.source ? ` @ ${error.source}:${error.line}` : ''}`), 'status-bad')).join('')
             : row('页面脚本', '本次检测未捕获到错误', 'status-ok');
 
-          const report = JSON.stringify({ collectedAt: new Date().toISOString(), basic, resources, graphics: gpu, errors }, null, 2);
+          const statusSummary = Object.fromEntries(STATUS_DEFS.map(([key, label]) => [key, { label, ...statusState[key] }]));
+          const report = JSON.stringify({
+            version: VERSION,
+            collectedAt: new Date().toISOString(),
+            statusSummary,
+            probe: probeInfo,
+            basic,
+            resources: resourceRows,
+            graphics: gpu,
+            errors,
+          }, null, 2);
           $('report').textContent = report;
           return report;
         }
@@ -297,7 +535,7 @@
           const blob = new Blob([$('report').textContent || ''], { type: 'application/json' });
           const link = document.createElement('a');
           link.href = URL.createObjectURL(blob);
-          link.download = `evergreen-v9-diag-${Date.now()}.json`;
+          link.download = `evergreen-v${VERSION}-diag-${Date.now()}.json`;
           document.body.appendChild(link);
           link.click();
           setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 2000);

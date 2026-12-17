@@ -1,5 +1,6 @@
 import { config } from '../config.js';
 import { StationerySound } from '../audio/StationerySound.js';
+import { trapTabKey } from '../utils/modalFocus.js';
 
 /**
  * 私人信笺
@@ -64,10 +65,20 @@ export class Letter {
         this.onClose?.();
       }
     }, { signal });
-    window.addEventListener('keydown', (event) => {
-      if (this.open && event.key === 'Escape') this.onClose?.();
-    }, { signal });
+    // 捕获阶段监听：焦点即使跑到弹窗外，Esc 仍能合上信，Tab 也会被拉回信笺内部。
+    document.addEventListener('keydown', (event) => {
+      if (!this.open) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.onClose?.();
+        return;
+      }
+      if (event.key === 'Tab') trapTabKey(this.el.root, event);
+    }, { signal, capture: true });
     this.el.root.inert = true;
+    this.el.paper.inert = true;
+    this.el.envelope.inert = false;
   }
 
   get enabled() {
@@ -132,6 +143,9 @@ export class Letter {
     this.el.root.dataset.stage = stage;
     this.el.root.classList.toggle('is-opening', stage === 'opening');
     this.el.root.classList.toggle('is-reading', stage === 'reading');
+    const reading = stage === 'reading';
+    if (this.el.paper) this.el.paper.inert = !reading;
+    if (this.el.envelope) this.el.envelope.inert = reading;
   }
 
   show() {
@@ -176,7 +190,7 @@ export class Letter {
     this.el.root.inert = true;
     const target = this.lastFocus;
     this.lastFocus = null;
-    if (target?.isConnected && typeof target.focus === 'function') {
+    if (target?.isConnected && typeof target.focus === 'function' && target.getClientRects().length) {
       target.focus({ preventScroll: true });
     }
   }

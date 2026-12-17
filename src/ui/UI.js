@@ -134,6 +134,7 @@ export class UI {
     const blessing = config.blessing || '愿这一夜的光，留到很远的以后。';
     const base = import.meta.env.BASE_URL || '/';
     const staticSrc = window.__EVERGREEN_STATIC_SCENE__ || `${base}fallback-scene.webp`;
+    const standalone = Boolean(window.__EVERGREEN_STANDALONE__);
     this.el.fallback.hidden = false;
     this.el.fallback.classList.add('is-card');
     this.el.fallback.innerHTML = `
@@ -157,8 +158,9 @@ export class UI {
         </div>
         <p class="static-foot">MERRY CHRISTMAS &middot; ${config.year || '2026'}</p>
         <p class="static-links">
-          <a href="./lite.html">轻量版礼物</a>
-          <span aria-hidden="true">·</span>
+          ${standalone
+            ? '<span class="static-standalone-note">离线单文件 · 相册与信已内置</span><span aria-hidden="true">·</span>'
+            : '<a href="./lite.html">轻量版礼物</a><span aria-hidden="true">·</span>'}
           <a href="?diag=1">查看诊断</a>
         </p>
       </div>
@@ -201,13 +203,16 @@ export class UI {
   setSoundState(state) {
     const playing = Boolean(state?.playing);
     const loading = Boolean(state?.loading);
+    const failed = Boolean(state?.error) && !playing && !loading;
+    const label = playing ? '音乐开启' : loading ? '正在开启' : failed ? '音乐加载失败 · 重试' : '开启声音';
     this.el.sound.setAttribute('aria-pressed', String(playing));
     this.el.sound.classList.toggle('is-on', playing);
     this.el.sound.classList.toggle('is-loading', loading);
-    this.el.soundLabel.textContent = playing ? '音乐开启' : loading ? '正在开启' : '开启声音';
+    this.el.sound.classList.toggle('is-error', failed);
+    this.el.soundLabel.textContent = label;
 
     const showCue = Boolean(
-      state?.enabled && !playing && !loading && (state?.blocked || !state?.unlocked),
+      state?.enabled && !playing && !loading && !failed && (state?.blocked || !state?.unlocked),
     );
 
     this.el.soundCue.hidden = !showCue;
@@ -215,8 +220,9 @@ export class UI {
 
     const staticSound = document.getElementById('static-sound');
     if (staticSound) {
-      staticSound.textContent = playing ? '音乐开启' : loading ? '正在开启声音' : '开启声音';
+      staticSound.textContent = failed ? '音乐加载失败 · 重试' : label;
       staticSound.setAttribute('aria-pressed', String(playing));
+      staticSound.classList.toggle('is-error', failed);
     }
 
     if (state && Number.isFinite(state.volume)) {

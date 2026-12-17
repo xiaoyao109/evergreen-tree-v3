@@ -274,6 +274,16 @@ body.is-booting .foot {
   color: rgba(255, 242, 211, 0.9);
 }
 
+.static-links .static-standalone-note {
+  color: rgba(244, 232, 212, 0.52);
+}
+
+.sound.is-error .sound-label,
+#static-sound.is-error,
+.lite-actions button.is-error {
+  color: #efb9a4;
+}
+
 /* 点星后：金色星尘、树冠呼吸、光带从树顶落下 */
 .fallback.is-card .static-star span {
   animation: static-star-breathe 2.8s ease-in-out infinite;

@@ -1,0 +1,391 @@
+{
+  "generatedAt": "2026-12-17T09:52:57.796Z",
+  "checks": [
+    {
+      "name": "16 张样本：丝带读屏标签跟随真实数量",
+      "pass": true,
+      "detail": {
+        "dynamic16": "16 张回忆照片",
+        "dynamic12": "12 张回忆照片",
+        "fixedText": false
+      }
+    },
+    {
+      "name": "Lite 相册：Tab / Shift+Tab 焦点始终留在弹窗内",
+      "pass": true,
+      "detail": {
+        "focusTrace": [
+          {
+            "id": "viewer-prev",
+            "inside": true
+          },
+          {
+            "id": "viewer-next",
+            "inside": true
+          },
+          {
+            "id": "viewer-close",
+            "inside": true
+          },
+          {
+            "id": "viewer-prev",
+            "inside": true
+          },
+          {
+            "id": "viewer-next",
+            "inside": true
+          },
+          {
+            "id": "viewer-close",
+            "inside": true
+          }
+        ],
+        "shiftTabInside": true
+      }
+    },
+    {
+      "name": "Lite 相册：焦点外逃后 Esc 仍关闭相册",
+      "pass": true,
+      "detail": {
+        "activeBeforeEsc": "lite-star"
+      }
+    },
+    {
+      "name": "Lite 相册：焦点外逃后下一次 Tab 被拉回弹窗",
+      "pass": true
+    },
+    {
+      "name": "Lite 信件：信封阶段 Tab 焦点留在弹窗内且信纸 inert",
+      "pass": true,
+      "detail": {
+        "letterInit": {
+          "active": "letter-seal",
+          "paperInert": true,
+          "envelopeInert": false
+        },
+        "letterTrace": [
+          {
+            "id": "letter-envelope",
+            "inside": true
+          },
+          {
+            "id": "letter-seal",
+            "inside": true
+          },
+          {
+            "id": "letter-envelope",
+            "inside": true
+          },
+          {
+            "id": "letter-seal",
+            "inside": true
+          },
+          {
+            "id": "letter-envelope",
+            "inside": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lite 信件：焦点外逃后 Esc 仍关闭信件",
+      "pass": true
+    },
+    {
+      "name": "Lite 信件：阅读阶段信纸可聚焦、Tab 仍圈禁",
+      "pass": true,
+      "detail": {
+        "readingState": {
+          "active": "letter-close",
+          "paperInert": false,
+          "envelopeInert": true
+        },
+        "readingTabInside": [
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "name": "Lite 焦点回归：无页面脚本错误",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "照片失败：明确提示、保留配文与下一张",
+      "pass": true,
+      "detail": {
+        "errorTitle": "这张照片暂时没有加载出来",
+        "errorHint": "配文和下一张都还在，可以重新加载或继续浏览。",
+        "retryVisible": true,
+        "hardClass": true,
+        "title": "十二月的窗",
+        "note": "窗上起了雾，屋里刚好有一盏灯。",
+        "index": "01",
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "照片失败：重试按钮会再次请求并重新给出失败提示",
+      "pass": true,
+      "detail": {
+        "beforeRetry": 3,
+        "afterRetry": 5,
+        "retryErrorVisible": true
+      }
+    },
+    {
+      "name": "照片失败：切到下一张恢复正常且错误提示消失",
+      "pass": true,
+      "detail": {
+        "index": "02",
+        "title": "第一场雪",
+        "errorHidden": true,
+        "hardClass": false,
+        "loaded": true
+      }
+    },
+    {
+      "name": "音乐失败：按钮显示重试文案并提示用户",
+      "pass": true,
+      "detail": {
+        "label": "音乐加载失败 · 重试",
+        "toast": "音乐暂时没有加载出来，可以点声音按钮重试",
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": false,
+          "loading": false,
+          "blocked": false,
+          "hidden": false,
+          "scene": "open",
+          "desiredTrack": "memory",
+          "currentTrack": null,
+          "volume": 1,
+          "error": "Failed to fetch",
+          "contextState": "running",
+          "tracks": {
+            "christmas": {
+              "title": "长夜常青 · 圣诞夜",
+              "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
+              "volume": 0.62,
+              "loop": true,
+              "duration": null
+            },
+            "memory": {
+              "title": "长夜常青 · 给你的回忆",
+              "src": "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+              "volume": 0.56,
+              "loop": true,
+              "duration": null
+            }
+          },
+          "active": [],
+          "currentTime": 0.040634920634920635
+        }
+      }
+    },
+    {
+      "name": "音乐失败：点击重试后恢复播放",
+      "pass": true,
+      "detail": {
+        "label": "音乐开启",
+        "music": {
+          "enabled": true,
+          "unlocked": true,
+          "playing": true,
+          "loading": false,
+          "blocked": false,
+          "hidden": false,
+          "scene": "open",
+          "desiredTrack": "memory",
+          "currentTrack": "memory",
+          "volume": 1,
+          "error": null,
+          "contextState": "running",
+          "tracks": {
+            "christmas": {
+              "title": "长夜常青 · 圣诞夜",
+              "src": "http://127.0.0.1:4173/assets/christmas-nocturne-D8H-c14g.m4a",
+              "volume": 0.62,
+              "loop": true,
+              "duration": null
+            },
+            "memory": {
+              "title": "长夜常青 · 给你的回忆",
+              "src": "http://127.0.0.1:4173/assets/memory-nocturne-BbzbD2xk.m4a",
+              "volume": 0.56,
+              "loop": true,
+              "duration": 52
+            }
+          },
+          "active": [
+            "memory"
+          ],
+          "currentTime": 1.8604988662131519
+        }
+      }
+    },
+    {
+      "name": "Lite 弱网：点星后只请求当前需要的回忆曲，不预先拉另一首",
+      "pass": true,
+      "detail": [
+        "memory-nocturne-BbzbD2xk.m4a",
+        "memory-nocturne-BbzbD2xk.m4a"
+      ]
+    },
+    {
+      "name": "丢 WebGL 后：已打开的相册仍盖在静态贺卡之上",
+      "pass": true,
+      "detail": {
+        "viewerOpen": true,
+        "viewerZ": 40,
+        "fallbackZ": 30,
+        "topInsideViewer": true,
+        "mode": "fallback"
+      }
+    },
+    {
+      "name": "静态贺卡：打开相册时相册在贺卡之上",
+      "pass": true,
+      "detail": {
+        "inside": true,
+        "viewerZ": 40,
+        "index": "01",
+        "loaded": true
+      }
+    },
+    {
+      "name": "静态贺卡：打开信件时信件在贺卡之上",
+      "pass": true,
+      "detail": {
+        "letterZ": 42,
+        "fallbackZ": 30,
+        "topInsideLetter": true,
+        "stage": "envelope"
+      }
+    },
+    {
+      "name": "独立诊断：版本号统一为 9.3.0",
+      "pass": true,
+      "detail": {
+        "title": "长夜常青 V9.3.0 · 独立诊断",
+        "kicker": "EVERGREEN · NOCTURNE · V9.3.0",
+        "version": "9.3.0",
+        "project": "Evergreen Nocturne V9.3.0"
+      }
+    },
+    {
+      "name": "独立诊断：三项静态资源通过时能确认真实 3D 首帧",
+      "pass": true,
+      "detail": {
+        "statuses": "页面可达\n可达（HTTP 200，10ms）\n脚本加载\n成功（200 · 33ms）\n3D 首帧\n成功（1908ms，首帧已渲染）\n发生降级\n否（保持 3D 场景）",
+        "probe": {
+          "kind": "3d",
+          "elapsedMs": 1908,
+          "bootState": "READY_3D",
+          "mode": "idle",
+          "frameCount": 2,
+          "firstFrameAt": 1730,
+          "ready": true,
+          "offeredLite": false,
+          "suggestedLite": false,
+          "reason": "",
+          "software": false,
+          "degraded3d": false
+        }
+      }
+    },
+    {
+      "name": "独立诊断：主脚本被拦时不再全绿，分项显示脚本失败/首帧未运行/发生降级",
+      "pass": true,
+      "detail": {
+        "statuses": "页面可达\n可达（HTTP 200，20ms）\n脚本加载\n失败（HTTP 网络错误 · 2ms）\n3D 首帧\n未运行（主脚本加载失败）\n发生降级\n是（主脚本失败，入口降级为轻量版或贺卡）",
+        "probe": {
+          "kind": "script-failed",
+          "elapsedMs": 2,
+          "reason": "HTTP 网络错误"
+        }
+      }
+    },
+    {
+      "name": "standalone 离线无 WebGL：不显示 lite.html / diag.html 死链",
+      "pass": true,
+      "detail": {
+        "standaloneFlag": true,
+        "anchors": [
+          {
+            "text": "查看诊断",
+            "href": "?diag=1"
+          }
+        ],
+        "deadAnchors": [],
+        "mode": "fallback",
+        "note": "离线单文件 · 相册与信已内置",
+        "stallWebOnly": 0
+      }
+    },
+    {
+      "name": "standalone 离线无 WebGL：内置相册仍可打开照片",
+      "pass": true,
+      "detail": {
+        "title": "十二月的窗",
+        "loaded": true,
+        "errorHidden": true,
+        "viewerOpen": true
+      }
+    },
+    {
+      "name": "standalone 离线无 WebGL：内置信件仍可打开",
+      "pass": true,
+      "detail": {
+        "letterOpen": "envelope"
+      }
+    },
+    {
+      "name": "standalone 离线无 WebGL：无页面错误与失败请求",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "failed": []
+      }
+    },
+    {
+      "name": "Lite 分享封面：og:image / twitter:image 指向独立封面且文件可达",
+      "pass": true,
+      "detail": {
+        "ogImage": "https://xiaoyao109.github.io/evergreen-tree-v6/v9.3/lite-share.webp",
+        "twitterImage": "https://xiaoyao109.github.io/evergreen-tree-v6/v9.3/lite-share.webp",
+        "ogTitle": "长夜常青 · 轻量礼物",
+        "ariaLabelBeforeJs": "回忆照片",
+        "shareStatus": 200,
+        "shareType": "image/webp"
+      }
+    }
+  ],
+  "shots": [
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\lite-focus-tabs.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\lite-photo-failed.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\lite-music-failed.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\main-before-context-lost.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\main-context-lost-viewer.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\main-static-card-revealed.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\main-static-letter.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\diag-normal.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\diag-main-script-blocked.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\standalone-offline-webgl-off.png",
+    "C:\\Users\\Lenovo\\Doubao\\chats\\2026-12-08\\new-chat\\evergreen-tree-v3\\shots\\v9.3\\review-fixes\\standalone-offline-album.png"
+  ],
+  "metrics": {
+    "audioRequestsOnFailureThenRetry": [
+      "memory-nocturne-BbzbD2xk.m4a",
+      "memory-nocturne-BbzbD2xk.m4a"
+    ]
+  },
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0
+  }
+}

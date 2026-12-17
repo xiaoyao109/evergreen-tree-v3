@@ -201,9 +201,9 @@
           <div class="loading-track" aria-hidden="true"><i id="loading-bar"></i></div>
           <p class="loading-detail" id="loading-detail">正在准备第一束灯光</p>
           <p class="loading-stall">
-            如果画面迟迟没有出现，<a href="./">重新打开</a>
-            <span>·</span>
-            <a href="./lite.html">打开轻量版</a>
+            如果画面迟迟没有出现，<a href="./" data-stall-reload>重新打开</a>
+            <span data-stall-web-only>·</span>
+            <a href="./lite.html" data-stall-web-only>打开轻量版</a>
             <span>·</span>
             <a href="?diag=1">查看诊断</a>
           </p>
@@ -237,6 +237,21 @@
       // poster and a complete lite gift must still be reachable. This inline
       // script has no Three.js dependency and is intentionally tiny.
       window.__EVERGREEN_MAIN_LOADED__ = false;
+      // 单文件（standalone.html）旁边没有 lite.html / diag.html，
+      // 静态兜底只显示这份文件里真实可用的入口。
+      (function () {
+        if (!window.__EVERGREEN_STANDALONE__) return;
+        var webOnly = document.querySelectorAll('[data-stall-web-only]');
+        for (var i = 0; i < webOnly.length; i += 1) webOnly[i].remove();
+        var reload = document.querySelector('[data-stall-reload]');
+        if (reload) {
+          reload.setAttribute('href', '#');
+          reload.addEventListener('click', function (event) {
+            event.preventDefault();
+            window.location.reload();
+          });
+        }
+      })();
       window.setTimeout(function () {
         if (window.__EVERGREEN_MAIN_LOADED__) return;
         var fallback = document.getElementById('fallback');
@@ -245,14 +260,25 @@
         if (loading) loading.classList.add('is-done');
         fallback.hidden = false;
         fallback.classList.add('is-card');
+        var standalone = Boolean(window.__EVERGREEN_STANDALONE__);
         fallback.innerHTML = '<div class="fallback-inner">'
           + '<p class="eyebrow">EVERGREEN &middot; NOCTURNE</p>'
           + '<h1>长夜常青</h1>'
           + '<p>主场景暂时没有抵达这台设备。<br>礼物还有一份更轻、同样完整的版本。</p>'
-          + '<p class="fallback-actions"><a class="static-link" href="./lite.html">打开轻量版礼物</a>'
-          + '<a class="static-link" href="./">重新打开</a>'
-          + '<a class="static-link" href="./diag.html">查看诊断</a></p>'
+          + '<p class="fallback-actions">'
+          + (standalone ? '' : '<a class="static-link" href="./lite.html">打开轻量版礼物</a>')
+          + (standalone
+            ? '<a class="static-link" href="#" data-standalone-reload>重新打开</a>'
+            : '<a class="static-link" href="./">重新打开</a>')
+          + '<a class="static-link" href="' + (standalone ? '?diag=1' : './diag.html') + '">查看诊断</a></p>'
           + '</div>';
+        var reloadLink = fallback.querySelector('[data-standalone-reload]');
+        if (reloadLink) {
+          reloadLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            window.location.reload();
+          });
+        }
       }, 12000);
     </script>
     <script type="module" src="/src/main.js"></script>

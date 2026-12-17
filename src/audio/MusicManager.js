@@ -62,7 +62,7 @@ function equalPowerCurve(from, to, steps = 32, direction = 'in') {
 }
 
 export class MusicManager {
-  constructor({ enabled = true, volume = 1, onState = null } = {}) {
+  constructor({ enabled = true, volume = 1, onState = null, preloadNext = true } = {}) {
     const storedSound = storageGet(audioConfig.storageKey);
     const storedVolume = storageGet(audioConfig.volumeStorageKey);
 
@@ -83,7 +83,8 @@ export class MusicManager {
     this.onState = onState;
     this.disposed = false;
     this.attempted = false;
-    this.preloaded = false;
+    this.preloadNext = preloadNext !== false;
+    this.prefetchTimer = 0;
     this._playToken = 0;
 
     this.emit();
@@ -163,8 +164,7 @@ export class MusicManager {
 
     if (running) {
       this.state.blocked = false;
-      await this.playDesired();
-      return true;
+      return Boolean(await this.playDesired());
     }
     return false;
   }
@@ -371,19 +371,30 @@ export class MusicManager {
     this.state.blocked = false;
     this.emit();
 
-    if (!this.preloaded) {
-      this.preloaded = true;
-      const timer = setTimeout(() => {
-        this.timers.delete(timer);
-        if (!this.disposed) {
-          for (const other of Object.keys(audioConfig.tracks)) {
-            if (other !== id) this._load(other).catch(() => {});
-          }
-        }
-      }, 650);
-      this.timers.add(timer);
-    }
+    // 优先保证当前需要的音轨先完整播放；之后只预取“下一首”这一首，
+    // 不再一次性把两首都拉下来。独立 Lite 传入 preloadNext=false，
+    // 只加载当前场景真正会用到的回忆曲。
+    this.schedulePrefetch(id);
     return true;
+  }
+
+  schedulePrefetch(currentId) {
+    if (!this.preloadNext || this.prefetchTimer) return;
+    const order = audioConfig.prefetchOrder || Object.keys(audioConfig.tracks);
+    const index = order.indexOf(currentId);
+    const nextId = index >= 0 ? order[(index + 1) % order.length] : null;
+    if (!nextId || nextId === currentId) return;
+    if (this.buffers.has(nextId) || this.bufferPromises.has(nextId)) return;
+    const delay = audioConfig.prefetchDelay ?? 2400;
+    const timer = setTimeout(() => {
+      this.prefetchTimer = 0;
+      this.timers.delete(timer);
+      if (this.disposed || !this.state.enabled) return;
+      if (this.buffers.has(nextId) || this.bufferPromises.has(nextId)) return;
+      this._load(nextId).catch(() => {});
+    }, delay);
+    this.prefetchTimer = timer;
+    this.timers.add(timer);
   }
 
   fail(error) {
@@ -405,6 +416,7 @@ export class MusicManager {
   async enable() {
     if (this.disposed) return false;
     this.state.enabled = true;
+    this.state.error = null;
     storageSet(audioConfig.storageKey, '1');
     this.emit();
     const ctx = this.ensureContext();
@@ -415,6 +427,17 @@ export class MusicManager {
       this.master.gain.linearRampToValueAtTime(this.targetVolume, now + 0.7);
     }
     return this.unlock();
+  }
+
+  /**
+   * 音乐加载失败后的显式重试入口：清掉错误、重新解锁并重新请求当前音轨。
+   * 失败的 bufferPromise 在 _load 里已经删除，所以这里会真的重新下载。
+   */
+  async retry() {
+    if (this.disposed) return false;
+    this.state.error = null;
+    this.emit();
+    return this.enable();
   }
 
   disable() {
@@ -477,6 +500,8 @@ export class MusicManager {
   dispose() {
     if (this.disposed) return;
     this.disposed = true;
+    clearTimeout(this.prefetchTimer);
+    this.prefetchTimer = 0;
     for (const timer of this.timers) clearTimeout(timer);
     this.timers.clear();
     for (const node of this.active.values()) {

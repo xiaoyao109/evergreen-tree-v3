@@ -31,7 +31,7 @@
 
 .compat-prompt {
   position: absolute;
-  z-index: 30;
+  z-index: 35;
   left: 50%;
   bottom: max(24px, 5vh);
   width: min(430px, calc(100vw - 32px));
